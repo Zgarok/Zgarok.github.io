@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как я собрал конвейер видеоподсказок для кабинета клиента: ролик собирается из одного файла сценария за 1–2 часа вместо рабочего дня."><link rel="canonical" href="https://zgarok.github.io/case-video-hints.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Видеоподсказки кабинета: ролик из сценария за 1–2 часа — Сергей Степанов"><meta property="og:description" content="Как я собрал конвейер видеоподсказок для кабинета клиента: ролик собирается из одного файла сценария за 1–2 часа вместо рабочего дня."><meta property="og:url" content="https://zgarok.github.io/case-video-hints.html"><meta property="og:image" content="https://zgarok.github.io/img/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Видеоподсказки кабинета: ролик из сценария за 1–2 часа — Сергей Степанов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#1D23CD;--brand-soft:#E7E8F9;--ink:#0F172A;--ink-2:#475569;--ink-3:#64748B;--soft:#F5F6FB;--line:#E2E8F0;--green:#047857;--green-soft:#ECFDF5;--amber:#B45309;--amber-soft:#FFFBEB}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Golos Text',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+a{color:var(--brand)}
+.back{display:inline-block;margin:28px 0 0;font-size:15px;text-decoration:none}
+.hero{padding:40px 0 28px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--brand);letter-spacing:.04em;text-transform:uppercase}
+h1,h2,h3{font-weight:500}
+h1{font-size:44px;line-height:1.12;margin:12px 0 16px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink-2);max-width:760px;margin:0}
+.tldr{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:28px 0 8px}
+.tldr div{background:#fff;padding:20px 22px}
+.tldr b{display:block;font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;font-weight:600}
+section{padding:44px 0 8px}
+.kicker{font-size:14px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+h2{font-size:30px;line-height:1.2;margin:8px 0 16px}
+h3{font-size:20px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:780px}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.g{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
+.g .gt{font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.metric{border:1px solid var(--line);border-radius:14px;padding:18px}
+.metric .n{font-size:34px;font-weight:700;color:var(--brand);line-height:1}
+.metric .l{font-size:14px;color:var(--ink-2);margin-top:8px}
+.callout{background:var(--brand-soft);border-radius:14px;padding:18px 20px;margin:18px 0;max-width:820px}
+.callout.warn{background:var(--amber-soft)}
+figure{margin:22px 0 10px;border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+figcaption{font-size:14px;color:var(--ink-2);margin-top:14px}
+figcaption b{color:var(--ink)}
+/* bars */
+.bars{display:grid;grid-template-columns:minmax(150px,230px) 1fr 40px;gap:8px 12px;align-items:center;font-size:15px}
+.bars .lab{color:var(--ink)}
+.bars .track{height:14px;border-radius:0 4px 4px 0;background:transparent}
+.bars .bar{height:14px;border-radius:0 4px 4px 0;background:var(--brand)}
+.bars .bar.muted{background:#b9bccb}
+.bars .bar.ok{background:var(--green)}
+.bars .v{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right}
+.bars .row{display:contents}
+.bars .row:hover .lab{color:var(--brand)}
+/* flow */
+.flow{display:grid;grid-template-columns:1fr 24px 1.1fr 24px 1.1fr 24px 1.2fr;align-items:stretch;gap:0}
+.col{display:flex;flex-direction:column;gap:8px}
+.col h4{margin:0 0 4px;font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.node{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:#fff}
+.node.main{border-color:var(--brand);background:var(--brand-soft)}
+.node .c{float:right;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+.node.ok{border-color:var(--green);background:var(--green-soft)}
+.node.ok .c{color:var(--green)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:18px}
+.loop{margin-top:14px;border:1px dashed var(--green);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink-2)}
+/* cluster */
+.cluster{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center}
+.reqs{display:flex;flex-direction:column;gap:6px}
+.req{font-size:13.5px;background:var(--soft);border-radius:8px;padding:7px 10px}
+.req i{font-style:normal;color:var(--ink-3);font-size:12px;display:block}
+.outs{display:flex;flex-direction:column;gap:10px}
+.out{border-radius:10px;padding:12px 14px;font-size:14.5px;border:1px solid var(--line)}
+.out.dev{border-color:var(--brand);background:var(--brand-soft)}
+.out.ok{border-color:var(--green);background:var(--green-soft)}
+.out.pause{border-color:#FDE68A;background:var(--amber-soft)}
+.fan{color:var(--ink-3);font-size:28px;text-align:center}
+/* lag */
+.lag{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lagbox{border-radius:14px;padding:18px;background:var(--soft)}
+.lagbox .big{font-size:40px;font-weight:700;line-height:1}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.dot{width:14px;height:14px;border-radius:4px;background:#c9ccd8}
+.dot.d0{background:var(--green)} .dot.d1{background:#7cc8a0}
+.dot.d2{background:#f0c36a} .dot.d6{background:#e59a4b} .dot.d8{background:#d9703a} .dot.d9{background:#c4502b}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .dot{width:10px;height:10px}
+/* mock row */
+.mock{border:1px solid var(--line);border-radius:12px;overflow-x:auto;font-size:13px}
+.mock .bar{background:#f0f1f4;padding:8px 12px;display:flex;gap:6px;align-items:center}
+.mock .bar i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#ff5f57}
+.mock .bar i:nth-child(2){background:#febc2e}.mock .bar i:nth-child(3){background:#28c840}
+.mock .bar .url{margin-left:10px;color:var(--ink-3)}
+.mock table{border-collapse:collapse;width:100%}
+.mock th,.mock td{border-bottom:1px solid var(--line);padding:8px 7px;text-align:left;vertical-align:top}
+.mock th{background:var(--soft);font-weight:600;color:var(--ink-2);white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap}
+.p-dev{background:var(--brand-soft);color:var(--brand)} .p-ok{background:var(--green-soft);color:var(--green)} .p-q{background:var(--amber-soft);color:var(--amber)}
+.principles{counter-reset:p;display:grid;gap:14px;margin-top:10px}
+.principle{border-left:3px solid var(--brand);padding:4px 0 4px 18px}
+.principle b{display:block;font-size:18px;margin-bottom:4px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.r-card{border:1px solid var(--line);border-radius:14px;padding:18px}
+.r-card .big{font-size:32px;font-weight:700;color:var(--green);line-height:1}
+.r-card p{font-size:14.5px;color:var(--ink-2);margin:8px 0 0}
+.role-recap{background:var(--soft);border-radius:16px;padding:22px 24px;margin:40px 0 16px}
+.disclaimer{font-size:13.5px;color:var(--ink-3);max-width:820px;margin:0 0 40px}
+@media (max-width:760px){
+ h1{font-size:32px}.tldr,.gloss,.lag,.res{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}
+ .flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:28px}
+ .cluster{grid-template-columns:1fr}.fan{transform:rotate(90deg)}
+ .bars{grid-template-columns:120px 1fr 32px;font-size:14px}
+ .mock{overflow-x:auto}.mock table{min-width:720px}
+}
+
+/* video-hints */
+.tl{display:grid;gap:14px}
+.tl-row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.tl-lab{font-size:14px;color:var(--ink-2)}.tl-lab b{display:block;font-size:16px;color:var(--ink)}
+.tl-track{display:flex;gap:3px;min-width:0}
+.tl-track.short{width:28%;min-width:120px}
+.tl-seg{border-radius:6px;height:30px;min-width:0}
+.tl-steps{grid-column:2;font-size:13px;color:var(--ink-2);margin-top:-6px}
+.s-text{background:var(--brand-soft)}.s-ok{background:var(--amber-soft);border:1px solid #FDE68A}.s-hand{background:#E2E4EC}.s-auto{background:var(--green-soft);border:1px solid #A7F3D0}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px}
+.code{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0F172A;color:#E2E8F0;border-radius:12px;padding:18px 20px;white-space:pre;overflow-x:auto}
+.code .c-k{color:#93C5FD}.code .c-s{color:#FDE68A}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.st{border:1px solid var(--line);border-radius:14px;padding:18px}
+.st-n{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px}
+.st b{display:block;margin-bottom:6px}.st p{font-size:15px;color:var(--ink-2);margin:0}
+figure.shot{padding:0;overflow:hidden}figure.shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+figure.shot figcaption{padding:0 20px 18px}
+@media (max-width:760px){.tl-row{grid-template-columns:1fr}.tl-track.short{width:28%;min-width:90px}.steps3{grid-template-columns:1fr}.tl-steps{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Все работы</a>
+
+<header class="hero">
+  <div class="eyebrow">Нескучные финансы · кабинет клиента · видеоподсказки</div>
+  <h1>Как я превратил сборку видеоподсказки из рабочего дня в конвейер на 1–2 часа</h1>
+  <p class="lede">Каждый раздел кабинета клиента нужно было объяснять коротким роликом, и каждый ролик съедал день: сценарий, запись экрана, голос, субтитры, монтаж. Я собрал конвейер, в котором ролик собирается из одного файла сценария, а моя работа сводится к тексту и его согласованию.</p>
+  <div class="tldr">
+    <div><b>Роль</b>Продуктовый дизайнер кабинета клиента. Придумал и собрал конвейер сам, код писал вместе с ИИ-агентами (Claude и Antigravity).</div>
+    <div><b>Задача</b>Делать ролик к каждому разделу кабинета быстро и одинаково по качеству, без ручного монтажа и перезаписи голоса при каждой правке.</div>
+    <div><b>Что сделал</b>Сценарий в одном файле: реплики, действия в кабинете, произношение. Из него скрипты сами пишут экран, озвучивают, накладывают субтитры, делают обложку и собирают MP4.</div>
+    <div><b>Результат</b>Ролик от сценария до готового файла собирается за 1–2 часа вместо рабочего дня. Большая часть этого времени уходит на согласование сценария.</div>
+  </div>
+</header>
+
+<section>
+  <div class="kicker">Словарь</div>
+  <h2>Четыре термина проекта</h2>
+  <div class="gloss">
+    <div class="g"><span class="gt">ФД</span> — финансовый директор, который ведёт клиентов «Нескучных финансов» и работает с ними в кабинете.</div>
+    <div class="g"><span class="gt">Кабинет клиента</span> — раздел платформы, где ФД и клиент ведут задачи, встречи, цели, отчёты и права доступа.</div>
+    <div class="g"><span class="gt">Видеоподсказка</span> — ролик на 1–4 минуты про один раздел кабинета: что в нём есть и куда нажимать.</div>
+    <div class="g"><span class="gt">Сценарий</span> — файл ролика: по шагам реплика диктора, что показываем на экране и что нажимаем в кабинете.</div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Контекст</div>
+  <h2>Разделов становилось больше, а ролик по-прежнему делался руками</h2>
+  <p>В кабинете клиента почти одновременно появились новые разделы: «Отчёты», «Встречи и задачи», «Цели и УР» в меню отмечены как новые. К ним добавились уведомления и права доступа. Каждый нужно объяснить ФД и клиентам, и короткий ролик показывает это быстрее текста.</p>
+  <p>Ролики для платформы делались и раньше, но вручную: например, «Новичкам» на 6 минут или «Все подборки» на 3 минуты, записанные в 2024 году. На один ролик уходил рабочий день.</p>
+  <figure>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-lab"><b>Было</b>≈ 1 рабочий день</div>
+        <div class="tl-track">
+          <div class="tl-seg s-text" style="flex:2"></div>
+          <div class="tl-seg s-ok" style="flex:1"></div>
+          <div class="tl-seg s-hand" style="flex:2"></div>
+          <div class="tl-seg s-hand" style="flex:1.5"></div>
+          <div class="tl-seg s-hand" style="flex:1.5"></div>
+        </div>
+        <div class="tl-steps">Сценарий → согласование → запись экрана и дубли → голос → монтаж, субтитры, обложка</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-lab"><b>Стало</b>1–2 часа</div>
+        <div class="tl-track short">
+          <div class="tl-seg s-text" style="flex:1"></div>
+          <div class="tl-seg s-ok" style="flex:2"></div>
+          <div class="tl-seg s-auto" style="flex:.9"></div>
+        </div>
+        <div class="tl-steps">Сценарий → согласование → скрипты собирают ролик</div>
+      </div>
+    </div>
+    <div class="legend" style="margin-top:14px">
+      <span><i class="lg s-text"></i>текст, моя работа</span><span><i class="lg s-ok"></i>согласование</span><span><i class="lg s-hand"></i>ручная работа</span><span><i class="lg s-auto"></i>делают скрипты</span>
+    </div>
+    <figcaption><b>Из чего складывалось время ролика до и после.</b> Общая длительность — по моей оценке: день раньше и 1–2 часа сейчас. Доли этапов внутри полосы показаны схематично, по каждому этапу время отдельно не замерял.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="kicker">Проблема</div>
+  <h2>Дорого было не записать ролик, а переделать его</h2>
+  <p>Записать экран один раз несложно. Время уходило на всё вокруг: дубли, когда курсор промахнулся или реплика не совпала с действием, перезапись голоса после правки одной фразы, субтитры вручную, обложка в отдельном редакторе. Любая правка текста после согласования означала новую запись и новый монтаж.</p>
+  <p>Интерфейс кабинета при этом продолжает меняться. Ролик, который нельзя быстро пересобрать, устаревает вместе с ним.</p>
+  <div class="callout warn"><b>Ограничение.</b> Ролик пишется в рабочем кабинете, а часть сценариев меняет данные: например, кнопка «Добавить» создаёт пользователя и отправляет ему приглашение на почту. Автоматизация не должна делать это при каждом прогоне.</div>
+</section>
+
+<section>
+  <div class="kicker">Решение</div>
+  <h2>Ролик собирается из одного файла сценария</h2>
+  <figure>
+    <div class="flow">
+      <div class="col">
+        <h4>Вход</h4>
+        <div class="node">Встреча о разделе: запись и автоматическая расшифровка</div>
+        <div class="node">Сам раздел в кабинете</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col">
+        <h4>Моя работа</h4>
+        <div class="node main"><b>Сценарий</b><br>шаги: реплика, что показываем, что нажимаем</div>
+        <div class="node ok"><b>Согласование</b><br>таблица шагов, работа начинается только после «ок»</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col">
+        <h4>Делают скрипты</h4>
+        <div class="node">Озвучка: синтез речи по репликам</div>
+        <div class="node">Запись экрана: браузер сам проходит шаги в кабинете</div>
+        <div class="node">Обложка в шрифте кабинета, 2 размера</div>
+        <div class="node">Субтитры из текста и таймингов</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col">
+        <h4>Выход</h4>
+        <div class="node ok"><b>MP4 1920×1080</b><br>30 fps, субтитры вшиты, громкость −16 LUFS, первые 2 с — обложка</div>
+      </div>
+    </div>
+    <div class="loop">↺ <b>Правка после согласования:</b> меняю реплику в сценарии и пересобираю. Голос, запись, тайминги и субтитры обновляются сами, монтаж вручную не нужен.</div>
+    <figcaption><b>Схема конвейера.</b> Запись экрана — Playwright, сборка — ffmpeg, голос — синтез речи. Расшифровка встречи как источник — пример ролика про уведомления, для других разделов источником был сам раздел.</figcaption>
+  </figure>
+
+  <h3>Как устроен один шаг сценария</h3>
+  <figure>
+    <div class="code"><span class="c-k">"id"</span>: <span class="c-s">"06"</span>,
+<span class="c-k">"text"</span>: <span class="c-s">"Выберите роль. У Владельца и Админа полный доступ, у Собственника, Ген. дира и Фин. менеджера — частичный…"</span>,
+<span class="c-k">"actions"</span>: [
+  { <span class="c-k">"do"</span>: <span class="c-s">"click"</span>,     <span class="c-k">"sel"</span>: <span class="c-s">"form [class^=\"FinalSelect-inputWrap-\"]"</span> },
+  { <span class="c-k">"do"</span>: <span class="c-s">"hoverEach"</span>, <span class="c-k">"sel"</span>: <span class="c-s">"[class^=\"Option-option-\"]"</span>, <span class="c-k">"ms"</span>: <span class="c-s">650</span> },
+  { <span class="c-k">"do"</span>: <span class="c-s">"click"</span>,     <span class="c-k">"sel"</span>: <span class="c-s">"[class^=\"Option-option-\"]"</span>, <span class="c-k">"hasText"</span>: <span class="c-s">"Фин. менеджер"</span> }
+]</div>
+    <figcaption><b>Шаг сценария «Добавить пользователя в кабинет».</b> Реплика идёт и в озвучку, и в субтитры, а действия выполняет браузер. Пауза шага равна длине реплики, поэтому курсор и голос совпадают без ручной подгонки. Курсор открывает список ролей, проходит по каждой и выбирает «Фин. менеджер», пока диктор их перечисляет.</figcaption>
+  </figure>
+
+  <h3>Принципы, на которых держится конвейер</h3>
+  <div class="principles">
+    <div class="principle"><b>1. Сценарий — единственный источник</b>Голос, субтитры, паузы и действия на экране берутся из одного текста. Нет отдельного файла субтитров или монтажного проекта, которые могут разойтись со сценарием.</div>
+    <div class="principle"><b>2. Согласование до любой работы</b>Сначала согласовывается таблица шагов: реплика, что на экране, что нажимаем. Озвучка, обложка и запись начинаются только после «ок». Это правило записано прямо в инструкции к конвейеру.</div>
+    <div class="principle"><b>3. Пишется как для зрителя, произносится как для диктора</b>У шага может быть отдельное поле для произношения. На экране «HTML» и «БДДС», а синтезатор читает «эйч-ти-эм-эл» и «бэ-дэ-дэ-эс».</div>
+    <div class="principle"><b>4. Рабочий кабинет без побочных эффектов</b>Пробная запись не нажимает кнопки, которые меняют данные. Финальная с нажатием запускается отдельно и осознанно, а тестового пользователя после съёмки удаляем.</div>
+    <div class="principle"><b>5. Ролик должен выглядеть снятым человеком</b>Курсор нарисован поверх страницы и двигается плавно, на клике появляется круг. Ролик начинается с обложки, которая плавно переходит в запись.</div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Голос</div>
+  <h2>Три итерации озвучки: от своего голоса к синтезу</h2>
+  <div class="steps3">
+    <div class="st"><div class="st-n">1</div><b>Свой голос, одним файлом</b><p>Я начитывал все реплики подряд, а скрипт резал запись по паузам в 2–3 секунды и сопоставлял куски с репликами. Если фраза записана дважды, брался последний дубль. Правка реплики всё равно требовала начитки.</p></div>
+    <div class="st"><div class="st-n">2</div><b>Локальный синтез</b><p>Piper с русским голосом прямо на компьютере. С этого шага правка реплики больше не требует записи: скрипт озвучивает сценарий заново.</p></div>
+    <div class="st"><div class="st-n">3</div><b>Облачный синтез</b><p>Yandex SpeechKit, голос «Алёна», скорость 0,95. Реплики одного ролика занимают от 700 до 3 200 символов. По тарифу API v1 (1 342 ₽ за миллион символов) озвучка самого длинного ролика стоит около 4,3 ₽.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Результат на экране</div>
+  <h2>Как выглядят ролики</h2>
+  <figure class="shot">
+    <img src="img/vh-01.webp" width="1600" height="900" alt="Кадр ролика «Добавить пользователя в кабинет»: открыта форма нового пользователя с ролью и правами по разделам, внизу субтитры">
+    <figcaption><b>Кадр ролика «Добавить пользователя в кабинет».</b> Браузер сам заполнил форму тестовыми данными и выбрал роль, права подставились по ней. Субтитры собраны из текста сценария. Данные в таблице слева скрыты.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="img/vh-02.webp" width="1600" height="900" alt="Кадр ролика «Уведомления в личном кабинете»: главная тестового кабинета, курсор на значке уведомлений, внизу субтитры">
+    <figcaption><b>Кадр ролика «Уведомления в личном кабинете».</b> Запись идёт на тестовой компании, курсор ведёт к значку уведомлений, а реплика в субтитрах совпадает с действием.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="img/vh-03.webp" width="1968" height="756" alt="Шесть обложек роликов: Пользователи и права, Отчёты, Встречи и задачи, Цели и управленческие решения, Уведомления в личном кабинете, ОНП: как подготовить данные для отчёта">
+    <figcaption><b>Обложки роликов, собранные скриптом.</b> Одинаковая сетка, логотип и шрифт кабинета. Для нового ролика меняется только заголовок и подзаголовок, обложку рисовать не нужно.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="kicker">Результаты</div>
+  <h2>Ролик стал дешёвым, и узким местом осталось только согласование</h2>
+  <div class="res">
+    <div class="r-card"><div class="big">1–2 часа</div><p>от сценария до готового файла вместо рабочего дня раньше.</p></div>
+    <div class="r-card"><div class="big">7 роликов</div><p>по разделам кабинета собраны конвейером с 19 ноября по 1 декабря 2026 года, по датам файлов.</p></div>
+    <div class="r-card"><div class="big">0</div><p>ручного монтажа: правка текста — это правка сценария и пересборка ролика.</p></div>
+  </div>
+  <div class="callout">Главный эффект не в том, что ролик собирается быстро. Ролик теперь можно пересобрать, когда меняется интерфейс или формулировка, и это почти ничего не стоит. Поэтому подсказки можно держать актуальными, а не записывать один раз и забывать.</div>
+</section>
+
+<div class="role-recap">
+  <b>Что здесь моё.</b> Увидел, что ролики можно собирать из текста, и придумал формат сценария: шаг, реплика, действие, произношение. Сформулировал правила: согласование до работы, пробная запись без побочных эффектов, тестовые данные. Пишу сценарии, согласовываю их и принимаю готовые ролики. Код конвейера написан вместе с ИИ-агентами Claude и Antigravity по моим постановкам.
+</div>
+<p class="disclaimer">Время «было» и «стало» — моя оценка, отдельных замеров по этапам нет. Количество роликов и даты взяты из папки проекта. Ролики записаны в тестовом кабинете, личные данные на кадрах скрыты.</p>
+<a class="back" href="index.html" style="margin:0 0 48px">← Все работы</a>
+</div>
+</body>
+</html>
