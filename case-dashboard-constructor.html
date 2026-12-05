@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Конструктор дашборда: виджет из Google-таблицы без адресов ячеек — Сергей Степанов</title><meta name="description" content="Пошаговый сценарий из четырёх шагов вместо пяти полей с адресами ячеек, свой показатель — в диалоге с ИИ. С дашбордом клиенты остаются в 2,25 раза дольше."><link rel="canonical" href="https://zgarok.github.io/case-dashboard-constructor.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Конструктор дашборда: виджет из Google-таблицы без адресов ячеек — Сергей Степанов"><meta property="og:description" content="Пошаговый сценарий из четырёх шагов вместо пяти полей с адресами ячеек, свой показатель — в диалоге с ИИ. С дашбордом клиенты остаются в 2,25 раза дольше."><meta property="og:url" content="https://zgarok.github.io/case-dashboard-constructor.html"><meta property="og:image" content="https://zgarok.github.io/img/og-dashboard.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Конструктор дашборда: виджет из Google-таблицы без адресов ячеек — Сергей Степанов</title><meta name="description" content="Пошаговый сценарий из четырёх шагов вместо пяти полей с адресами ячеек, свой показатель — в диалоге с ИИ. Клиенты с дашбордом остаются в среднем 14,25 мес. против 6,33 без него."><link rel="canonical" href="https://zgarok.github.io/case-dashboard-constructor.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Конструктор дашборда: виджет из Google-таблицы без адресов ячеек — Сергей Степанов"><meta property="og:description" content="Пошаговый сценарий из четырёх шагов вместо пяти полей с адресами ячеек, свой показатель — в диалоге с ИИ. Клиенты с дашбордом остаются в среднем 14,25 мес. против 6,33 без него."><meta property="og:url" content="https://zgarok.github.io/case-dashboard-constructor.html"><meta property="og:image" content="https://zgarok.github.io/img/og-dashboard.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
 <style>
@@ -173,7 +173,7 @@ table.opts th:nth-child(1){width:18%}table.opts th:nth-child(2),table.opts th:nt
   <dl class="facts">
     <div><dt>Роль</dt><dd>Продуктовый дизайнер проекта</dd></div>
     <div><dt>Команда</dt><dd>Продакт-менеджер и я</dd></div>
-    <div><dt>Срок</dt><dd>2 дня</dd></div>
+    <div><dt>Прототип</dt><dd>2 дня, больше 15 версий</dd></div>
     <div><dt>Статус</dt><dd>В разработке, прототип — основа ТЗ</dd></div>
   </dl>
   <div class="scores">
@@ -193,11 +193,11 @@ table.opts th:nth-child(1){width:18%}table.opts th:nth-child(2),table.opts th:nt
 <main>
 <section class="wrap" id="context">
   <div class="sec-label"><i>01</i>Контекст</div>
-  <h2>Дашборд удваивает жизнь клиента, но каждый собирают вручную</h2>
-  <p>Дашборд собирает финансовый директор (ФД), у которого десятки клиентов. Живёт он в кабинете клиента, рядом с инструментами, встречами и задачами: собственник и его команда смотрят его каждый день, часто с телефона, и могут сами добавить виджет. Чем дороже сборка, тем меньше клиентов получают дашборд — и тем меньше эффект на срок жизни.</p>
+  <h2>Клиенты с дашбордом остаются дольше, но каждый дашборд собирают вручную</h2>
+  <p>Дашборд собирает финансовый директор (ФД). Сейчас один ФД ведёт 3 клиента, цель — 10, и ручная сборка дашборда для каждого этому мешает. Живёт он в кабинете клиента, рядом с инструментами, встречами и задачами: собственник и его команда смотрят его каждый день, часто с телефона, и могут сами добавить виджет. Чем дороже сборка, тем меньше клиентов получают дашборд — и тем меньше эффект на срок жизни.</p>
   <p>Любое продуктовое решение сервиса сводится к трём North Star-метрикам:</p>
   <div class="nsm">
-    <div class="on"><b>LT клиентов</b>Как долго клиент остаётся с сервисом. С дашбордом — в 2,25 раза дольше.</div>
+    <div class="on"><b>LT клиентов</b>Как долго клиент остаётся с сервисом. Клиенты с дашбордом остаются в среднем 14,25 мес. против 6,33 без него. Это сравнение групп, а не доказанный эффект дашборда: причину будем проверять после запуска.</div>
     <div><b>Норма управляемости</b>Сколько клиентов ведёт один ФД без потери качества. Дешёвая сборка дашборда снимает с ФД ручную работу.</div>
     <div><b>LT финдиров</b>Как долго ФД остаются в сервисе. Зависит от загрузки, а значит от дохода.</div>
   </div>
@@ -387,7 +387,7 @@ table.opts th:nth-child(1){width:18%}table.opts th:nth-child(2),table.opts th:nt
     </tbody>
   </table>
   </div>
-  <div class="callout"><p><b>Открытые вопросы.</b> Где граница между «читаем названия строк» и «разбираем таблицу». Как переносить настройку дашборда между клиентами — у ФД их десятки. Мобильная версия — отдельной задачей.</p></div>
+  <div class="callout"><p><b>Открытые вопросы.</b> Где граница между «читаем названия строк» и «разбираем таблицу». Как переносить настройку дашборда между клиентами — при цели в 10 клиентов на ФД это станет частой задачей. Мобильная версия — отдельной задачей.</p></div>
 </section>
 
 <section class="wrap" id="me">
