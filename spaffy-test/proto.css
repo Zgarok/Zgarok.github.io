@@ -1,0 +1,70 @@
+/* Spaffy-like app shell used by all three prototypes. Tokens from the source Figma file:
+   Golos Text; brand #6c8cfc; text #010b13; radius 14/24/32/42; glass cards. Text-on-white blue darkened to #4563e0 (WCAG 1.4.3). */
+.app{--a-bg:#eef1fb;--a-card:#ffffffe6;--a-solid:#fff;--a-ink:#010b13;--a-sub:#5f6168;--a-hint:#6b6b6d;--a-line:#0000000d;
+--a-brand:#6c8cfc;--a-brand-ink:#3f5ddb;--a-soft:#e9eeff;--a-field:#f2f3f7;--a-danger:#c2141a;--a-danger-soft:#fff0f0;--a-warn:#b04f00;--a-warn-soft:#fff1e3;--a-ok:#2c7a3d;
+position:relative;height:720px;border-radius:28px;overflow:hidden;background:var(--a-bg);color:var(--a-ink);
+display:grid;grid-template-columns:72px minmax(0,1fr);font-size:15px;line-height:1.4;box-shadow:0 20px 60px #2a356d29}
+.app[data-dark]{--a-bg:#0e1121;--a-card:#181c2fe6;--a-solid:#1c2136;--a-ink:#eef0f8;--a-sub:#a9afc4;--a-hint:#9aa0b6;--a-line:#ffffff14;
+--a-brand:#7d98ff;--a-brand-ink:#9bb0ff;--a-soft:#232b4d;--a-field:#232842;--a-danger:#ff8a8c;--a-danger-soft:#3a1f26;--a-warn:#ffb36b;--a-warn-soft:#3a2a1a;--a-ok:#7fd795}
+.app button{cursor:pointer}
+.app :focus-visible{outline:3px solid var(--a-brand-ink);outline-offset:2px}
+.side{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 0}
+.logo{width:48px;height:48px;border-radius:50%;background:var(--a-brand);display:grid;place-items:center;overflow:hidden;flex:none}
+.logo img{width:56px;height:56px;object-fit:cover}
+.nav{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:6px;background:var(--a-card);border-radius:32px;padding:8px}
+.nav button,.ib{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:#85878e}
+.app[data-dark] .nav button{color:#9aa0b6}
+.nav button[aria-current=page]{background:var(--a-solid);color:var(--a-brand-ink);box-shadow:0 1px 4px #0000000f}
+.ib{background:var(--a-solid);color:var(--a-ink)}
+.ib:hover{background:var(--a-soft)}
+.badge{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e0262c;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.main{position:relative;padding:16px 16px 16px 0;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--a-card);border-radius:24px;box-shadow:0 2px 8px #0000000a,0 0 2px #00000008}
+.btn{border:0;border-radius:999px;min-height:40px;padding:0 16px;font-weight:500;font-size:14px;background:var(--a-field);color:var(--a-ink)}
+.btn:hover{filter:brightness(.96)}
+.btn.pri{background:var(--a-brand-ink);color:#fff}
+.app[data-dark] .btn.pri{background:#3f5ddb}
+.btn.dng{background:var(--a-danger-soft);color:var(--a-danger)}
+.btn.link{background:transparent;color:var(--a-brand-ink);padding:0 8px}
+.sub{color:var(--a-sub)}
+.hint{color:var(--a-hint);font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;border-radius:999px;padding:2px 8px;background:var(--a-soft);color:var(--a-brand-ink)}
+.scrim{position:absolute;inset:0;background:#0b0f2633;backdrop-filter:blur(8px);display:grid;place-items:center;z-index:30;padding:16px}
+.dlg{background:var(--a-solid);border-radius:32px;padding:24px;width:min(440px,100%);max-height:100%;overflow:auto;box-shadow:0 20px 60px #0000002e;position:relative}
+.dlg h4{font-size:20px;margin:0 0 8px}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:var(--a-field);display:grid;place-items:center;color:var(--a-ink)}
+.toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;background:#151a33;color:#fff;border-radius:18px;padding:10px 10px 10px 16px;font-size:14px;box-shadow:0 10px 30px #0000003d;max-width:calc(100% - 32px);animation:up .25s ease-out}
+.toast .btn{background:#ffffff26;color:#fff;min-height:36px}
+.toast:empty{display:none}
+@keyframes up{from{transform:translate(-50%,16px);opacity:0}}
+.sw{position:relative;width:46px;height:28px;border-radius:14px;border:0;background:#c9ccd6;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.sw[aria-checked=true]{background:var(--a-brand-ink)}
+.sw[aria-checked=true]::after{transform:translateX(18px)}
+.app[data-dark] .sw{background:#4a4f66}
+.menu{position:absolute;z-index:35;background:var(--a-solid);border-radius:16px;padding:6px;min-width:200px;box-shadow:0 10px 30px #00000029;display:flex;flex-direction:column}
+.menu button{border:0;background:transparent;text-align:left;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;min-height:44px;font-size:14px;color:var(--a-ink)}
+.menu button:hover,.menu button:focus-visible{background:var(--a-soft)}
+/* the .device wrapper is the size container */
+.device{container:app/inline-size}
+/* phone: sidebar becomes a bottom tab bar */
+@container app (max-width:640px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.side{grid-row:2;flex-direction:row;padding:8px 12px 14px;justify-content:space-between;background:var(--a-card)}
+.side .logo,.side .ava{display:none}
+.nav{flex-direction:row;margin:0;background:transparent;padding:0;gap:4px}
+.main{padding:12px 12px 0;grid-row:1}
+}
+/* motion: short, tied to the user's action; all of it is switched off by prefers-reduced-motion in app.css */
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+@keyframes slideL{from{opacity:0;transform:translateX(28px)}}
+@keyframes slideR{from{opacity:0;transform:translateX(-28px)}}
+@keyframes bump{35%{transform:scale(1.28)}65%{transform:scale(.94)}}
+@keyframes flash{0%,30%{background:var(--a-soft)}}
+.dlg{animation:popIn .26s cubic-bezier(.2,.8,.2,1)}
+.menu{animation:popIn .16s ease-out;transform-origin:top right}
+
+/* focus ring only for keyboard users: after a pointer click the programmatic refocus stays quiet */
+:root[data-input=mouse] .app :focus-visible{outline:none}

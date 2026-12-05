@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спаффи: тестовое задание</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brandmark"><img src="mascot.png" alt="">Спаффи · тестовое задание</div>
+ <nav class="tabs" aria-label="Разделы">
+  <a href="#approach">Подход</a><a href="#streak">1. Стрик</a><a href="#settings">2. Настройки</a><a href="#archive">3. Архив чатов</a><a href="#a11y">Доступность</a>
+ </nav>
+</div></header>
+
+<!-- ============ ПОДХОД ============ -->
+<style>
+.au{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:28px 32px 0;margin-top:8px;border-radius:32px;background:linear-gradient(135deg,var(--brand-soft),var(--card));border:1px solid var(--line);overflow:hidden}
+.aut{padding-bottom:28px}
+.eyebrow{margin:0;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--brand-ink)}
+.au h1{margin:8px 0 10px}
+.au .lead{margin:0 0 18px}
+.tg{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:100px;background:#2aabee;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.tg:hover{background:#1e96d4}
+.fgl{display:inline-flex;align-items:center;height:40px;padding:0 18px;margin-left:8px;border-radius:100px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.fgl:hover{border-color:var(--brand)}
+.auimg{width:177px;height:auto;flex:none;align-self:flex-end}
+@media(max-width:640px){.au{padding:22px 20px 0}.auimg{display:none}}
+.basis{display:grid;gap:16px}
+.frame{background:linear-gradient(135deg,#4357e0,#7b5cf0);color:#fff;border:0}
+.bzm{display:flex;gap:20px;align-items:flex-start;padding:28px}
+.bzm p{margin:0 0 12px;font-size:16px;max-width:70ch}.bzm p:last-child{margin:0}
+.bzk{font-size:14px!important;font-weight:600;opacity:.8;letter-spacing:.02em}
+.quote{font-size:clamp(20px,2.4vw,26px)!important;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.bzs{opacity:.85}
+.bzi{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--brand-soft);color:var(--brand-ink)}
+.bzi.inv{background:rgba(255,255,255,.18);color:#fff}
+.bzi.sm{width:40px;height:40px;border-radius:12px}
+.bzg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.bzg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bzg{grid-template-columns:minmax(0,1fr)}.bzm{flex-direction:column}}
+.bz{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.bz h3{margin:4px 0 0;font-size:18px}
+.bz p{margin:0;font-size:15px;color:var(--sub)}
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}}
+.how li{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.how li div{display:grid;gap:2px;font-size:14px;color:var(--sub)}.how li b{font-size:15px;color:var(--ink)}
+.tasks a{display:grid;align-content:start;gap:6px;text-decoration:none;color:inherit}
+.tasks a:hover h3{text-decoration:underline}
+.tasks .n{font-size:40px;font-weight:700;color:var(--brand);line-height:1}
+.ul{margin:0;padding-left:20px}.ul li{margin-bottom:6px}
+/* task brief: задача → ограничения → решение */
+.tbr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:960px){.tbr{grid-template-columns:minmax(0,1fr)}}
+.tbc{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.tbh{display:flex;align-items:center;gap:12px}.tbh h3{margin:0;font-size:18px}
+.tbh .bzi{width:40px;height:40px;border-radius:12px}
+.tbc p{margin:0;font-size:15px}.tbq{color:var(--sub)}
+.tbg b{font-weight:600}
+.tbc ul{margin:0;padding-left:18px;font-size:15px;color:var(--sub)}.tbc li{margin-bottom:6px}.tbc li:last-child{margin:0}
+.tbs{background:linear-gradient(135deg,#4357e0,#7b5cf0);border:0;color:#fff}
+.tbs ul{color:rgba(255,255,255,.92)}
+.tbcost{margin-top:auto!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.22);font-size:14px!important;color:rgba(255,255,255,.85)}
+.tbnote{margin:12px 0 0;font-size:14px;color:var(--sub)}
+.seen{margin-top:12px;padding:14px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.seen summary{cursor:pointer;font-weight:600}
+.seen ul{margin:12px 0 0;padding-left:20px;font-size:15px;color:var(--sub)}.seen li{margin-bottom:6px}
+.srcs{margin-top:32px;font-size:14px;color:var(--sub)}
+.srcs summary{cursor:pointer;font-weight:600;color:var(--ink);width:max-content}
+.srcs ol{margin-top:10px}
+.src li{margin-bottom:6px}
+</style>
+<main>
+<section class="view wrap" id="approach" aria-labelledby="t0">
+ <div class="au">
+  <div class="aut">
+   <p class="eyebrow">Тестовое задание · UX/UI-дизайнер · Спаффи</p>
+   <h1 id="t0">Сергей Степанов</h1>
+   <p class="lead">Три задачи — три живых прототипа: стрик ученика, настройки учителя и архив чатов. Ключевые экраны, состояния и компоненты перенесены в Figma: страница «Решение · Сергей Степанов» в файле с заданием.</p>
+   <a class="tg" href="https://t.me/zgarok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.4 4.1 2.9 11.3c-1.1.4-1.1 1.1-.2 1.4l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.8-1.5-1.4Zm-3.6 3.6-8.6 7.8-.3 3.6-1.6-5 10.1-6.4c.5-.3.9 0 .4 0Z"/></svg>Telegram: @zgarok</a>
+   <a class="fgl" href="https://www.figma.com/design/f6XiA9I7YV4MyS6cCRBcoR/%D0%A1%D0%BF%D0%B0%D1%84%D1%84%D0%B8?node-id=5028-2916&amp;t=eSBezRbhWc197GiB-1">Макеты в Figma</a>
+  </div>
+  <img class="auimg" src="a/bn_mascot.png" alt="" width="177" height="161">
+ </div>
+
+ <h2>Из чего исходили решения</h2>
+ <div class="basis">
+  <div class="card frame bzm">
+   <span class="bzi inv"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.2h.01"/></svg></span>
+   <div>
+    <p class="bzk">Исходные данные</p>
+    <p>В задании нет метрик, гипотез и статистики, и не описано, какую проблему пользователей нужно решить. Поэтому я принял запрос как «улучшить существующее» и держался одной рамки:</p>
+    <p class="quote">Не меняю продукт и его логику, а упрощаю и обогащаю опыт.</p>
+    <p class="bzs">Такие изменения дешевле в разработке, и их легче проверить.</p>
+   </div>
+  </div>
+  <div class="bzg">
+   <article class="bz"><span class="bzi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><h3>Ближе к макетам</h3><p>Десктоп собран один в один по кадрам Figma: тот же шрифт, цвета, радиусы и тени. Отличия — только мои решения. Телефон — моя адаптация, в макетах его нет.</p></article>
+   <article class="bz"><span class="bzi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5Z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M9 7h6"/></svg></span><h3>Принципы, а не вкус</h3><p>Опора — мой опыт, 10 эвристик Нильсена, законы UX и WCAG 2.2. У каждого решения указан принцип со ссылкой.</p></article>
+   <article class="bz"><span class="bzi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Сначала «зачем»</h3><p>В работе я начинаю с метрики, на которую хотим повлиять. Точки роста ищу через интервью, аналитику, гипотезы, юзабилити-тесты и опросы. Поэтому в каждой задаче есть план «Как бы я проверял».</p></article>
+   <article class="bz"><span class="bzi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1"/><path d="M12 9.5V14l-3 7"/><path d="m12 14 3 7"/></svg></span><h3>Доступно всем</h3><p>Всё проходится с клавиатуры, статусы озвучиваются скринридером, анимации выключаются при «уменьшить движение». Подробно — во вкладке «Доступность».</p></article>
+  </div>
+ </div>
+
+ <h2>Как смотреть</h2>
+ <ol class="how">
+  <li><span class="bzi sm"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18"/><path d="M8 5v4"/></svg></span><div><b>Вкладки сверху</b><span>ведут к задачам и разбору доступности</span></div></li>
+  <li><span class="bzi sm"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h2"/><path d="M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 18h12"/><circle cx="18" cy="18" r="2"/></svg></span><div><b>Панель над прототипом</b><span>сценарий, десктоп или телефон, на весь экран</span></div></li>
+  <li><span class="bzi sm"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="8" height="12" rx="2"/><rect x="13" y="6" width="8" height="12" rx="2"/></svg></span><div><b>Карусель под прототипом</b><span>остальные состояния, листается стрелками</span></div></li>
+  <li><span class="bzi sm"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span><div><b>Клавиатура</b><span>Tab, Enter, Esc и стрелки в меню</span></div></li>
+ </ol>
+
+ <h2>Что сделано</h2>
+ <div class="grid3 tasks">
+  <a class="card" href="#streak"><span class="n">1</span><h3>Стрик</h3><span class="sub">Прогресс дня виден прямо в ленте, огонёк зовёт начать, у серии 7 понятных состояний, модалка-праздник — только на вехах. Логика начисления не менялась.</span></a>
+  <a class="card" href="#settings"><span class="n">2</span><h3>Настройки</h3><span class="sub">Навигация по разделам, тариф и подписка в одном блоке, редактирование на месте с понятными ошибками, опасные действия в конце.</span></a>
+  <a class="card" href="#archive"><span class="n">3</span><h3>Архив чатов</h3><span class="sub">Архив — отдельный раздел за кнопкой в шапке списка, действия в меню чата, отмена через уведомление, новое сообщение возвращает чат.</span></a>
+ </div>
+
+ <details class="srcs"><summary>Источники</summary><ol class="ul src">
+  <li><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Jakob Nielsen. 10 Usability Heuristics for User Interface Design</a> — Nielsen Norman Group, 1994, обновлено 30.01.2024.</li>
+  <li><a href="https://lawsofux.com/">Jon Yablonski. Laws of UX</a> — каталог законов и принципов, ссылки ведут на страницы конкретных законов.</li>
+  <li><a href="https://www.w3.org/TR/WCAG22/">W3C. Web Content Accessibility Guidelines (WCAG) 2.2</a> — Recommendation от 12.12.2024.</li>
+  <li><a href="https://telegram.org/blog/folders">Telegram. Chat Folders, Archive, Channel Stats and More</a> — поведение архива при новом сообщении.</li>
+ </ol></details>
+</section>
+
+<!-- ============ СТРИК ============ -->
+<style>
+/* ===== 1440×900 frame, scaled to the stand width ===== */
+.fit{position:relative;width:100%;overflow:hidden;border-radius:12px;box-shadow:0 20px 60px #2a356d29}
+.scr{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;font-family:"Golos Text",sans-serif;color:#010b13;
+ background:linear-gradient(222deg,rgb(240,246,254) 10.026%,rgb(245,246,255) 92.008%)}
+.scr *{box-sizing:border-box}
+.scr button{font-family:inherit;cursor:pointer}
+.scr .ab{position:absolute;display:block;max-width:none}
+.scr .hit{position:absolute;width:48px;height:48px;border:0;background:transparent;border-radius:100px;padding:0}
+.scr .hit:focus-visible,.scr button:focus-visible{outline:3px solid #6c8cfc;outline-offset:2px}
+:root[data-input=mouse] .scr :focus-visible{outline:none}
+.scr .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fi{display:block;max-width:none}
+.fi.warn,.prt img.warn{filter:hue-rotate(155deg) saturate(1.5) brightness(1.05)}
+/* sidebar bottom pill: source grp-down-part (bg white 50 %, r 42, p 8, gap 16, shadow 0 0 7 #B0B0B029) */
+.sbdown{position:absolute;left:16px;bottom:16px;width:64px;display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px;border-radius:42px;background:rgba(255,255,255,.5);box-shadow:0 0 7px rgba(176,176,176,.16);backdrop-filter:blur(20px)}
+.sbdown img{display:block;border-radius:100px}
+.stb{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;padding:0;width:48px;border-radius:24px}
+.stb-ic{position:relative;width:48px;height:48px;display:grid;place-items:center}
+.stb-ic .ring{position:absolute;inset:0}
+/* number sits on the lower part of the flame, as in the source asset-fire */
+.stb-n{position:absolute;left:0;right:0;top:26px;z-index:1;text-align:center;font-size:14px;font-weight:600;line-height:17px;color:#fff;-webkit-text-stroke:3px var(--fc,#5577f0);paint-order:stroke fill;text-shadow:0 0 4.65px rgba(76,76,76,.25);pointer-events:none}
+.stb-warn{position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:#ff8a3d;color:#fff;font:700 11px/16px "Golos Text",sans-serif;text-align:center;font-style:normal}
+@keyframes ringf{from{stroke-dashoffset:var(--from)}}
+/* popover: source cmp-pop-up (w 412, bg white 60 %, r 32, px 24 pb 24, gap 20, shadow 0 2 16 #7A7A7A1A) */
+.shadow{position:absolute;inset:0;background:rgba(0,0,0,.05);z-index:20;animation:fade .2s}
+.ptr{position:absolute;left:63.5px;top:755.7px;width:49px;height:55px;z-index:21}
+.pop{position:absolute;left:96.73px;bottom:72.8px;width:412px;z-index:21;display:flex;flex-direction:column;gap:20px;padding:0 24px 24px;border-radius:32px;background:rgba(255,255,255,.6);backdrop-filter:blur(50px);box-shadow:0 2px 16px rgba(122,122,122,.1);animation:popIn .24s cubic-bezier(.2,.8,.2,1);transform-origin:0 100%}
+.ph{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0 21px;border-bottom:1px solid rgba(255,255,255,.3);text-align:center}
+.pt{margin:0;font-size:20px;font-weight:600;line-height:normal;color:#010b13;width:100%}
+.ps{margin:0;font-size:15px;font-weight:500;line-height:normal;color:rgba(0,0,0,.5);width:100%}
+.ph .ps{margin-top:0}
+.ph .pt+.ps{margin-top:0}
+.mini{list-style:none;margin:0;display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:24px;background:rgba(255,255,255,.3);box-shadow:0 0 7px rgba(176,176,176,.16)}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}
+.dc{position:relative;width:28px;height:28px;border-radius:100px;background:rgba(0,0,0,.02);display:grid;place-items:center}
+.dc svg{position:absolute;inset:0}
+.dc b{position:relative;font-size:9px;font-weight:600;color:#6c8cfc;letter-spacing:-.2px}
+.dl{font-size:14px;font-weight:500;line-height:normal;color:rgba(0,0,0,.3);white-space:nowrap}
+.day.dn .dc{background:#6c8cfc}
+.day.t .dc{background:#fff}
+.day.dn.t .dc{background:#6c8cfc}
+.day.t .dl{color:#010b13}
+.day.ms .dc{background:transparent;border:1.5px dashed rgba(0,0,0,.18)}
+.pa{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.bbtn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border:0;border-radius:100px;background:#6c8cfc;color:#fff;font-size:14px;font-weight:500;line-height:20px}
+.bbtn:hover{background:#5f80f5}
+.lbtn{border:0;background:transparent;padding:0;font-size:16px;font-weight:500;line-height:normal;color:#6c8cfc;text-align:center}
+.lbtn.l{text-align:left;align-self:flex-start}
+/* calendar / milestone: source cmp-blur (blur 21, bg black 10 %) + cmp-pop-up 528 */
+.blur{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.1);backdrop-filter:blur(21px);display:grid;place-items:center;animation:fade .2s}
+.cpop{width:528px;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 24px 24px;border-radius:32px;background:rgba(255,255,255,.6);box-shadow:0 2px 16px rgba(122,122,122,.1);animation:popIn .26s cubic-bezier(.2,.8,.2,1)}
+.ch{width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:12px;padding:20px 0 21px;border-bottom:1px solid rgba(255,255,255,.3)}
+.mile .ch{border:0;padding-bottom:0}
+.xb{width:36px;height:36px;border:0;border-radius:100px;background:rgba(255,255,255,.5);box-shadow:0 0 7px rgba(176,176,176,.16);display:grid;place-items:center;padding:0}
+.cab{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.cmini{width:100%;display:flex;flex-direction:column;gap:20px;padding:24px;border-radius:24px;background:rgba(255,255,255,.3);box-shadow:0 0 7px rgba(176,176,176,.16)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.stats div{padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.6)}
+.stats dt{font-size:12px;font-weight:500;color:rgba(0,0,0,.5)}
+.stats dd{margin:2px 0 0;font-size:16px;font-weight:600;color:#010b13}
+.cmonth{width:100%;display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px;border-radius:32px;background:rgba(255,255,255,.6);box-shadow:0 0 7px rgba(176,176,176,.16)}
+.slider{width:222px;height:35px;display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:100px;background:rgba(0,0,0,.03)}
+.slider b{font-size:14px;font-weight:500}
+.slider button{border:0;background:transparent;padding:0;width:18px;height:18px;display:grid;place-items:center}
+.slider button:disabled{opacity:.3;cursor:default}
+.slider .nx2 img{transform:scaleX(-1)}
+.cal{width:100%;padding:8px;border-radius:20px}
+.cal .hd{display:flex}
+.cal .hd span{flex:1;padding:2px 8px 4px;border-radius:100px;background:#6c8cfc;color:#fff;font-size:12px;font-weight:500;text-align:center}
+.cal .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cd{position:relative;height:48px;display:flex;justify-content:center;padding-top:8px}
+.cd .ci{position:relative;z-index:1;width:32px;height:32px;border-radius:18px;display:grid;place-items:center;font-size:14px;font-weight:500;color:#010b13}
+.cd.out .ci{color:rgba(0,0,0,.35)}
+.cd.on::before{content:"";position:absolute;top:8px;height:32px;left:4px;right:4px;border-radius:100px;background:rgba(108,140,252,.16)}
+.cd.on.pv::before{left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.cd.on.nx::before{right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.cd.on .ci{color:#6c8cfc;font-weight:600}
+.cd.td .ci{box-shadow:inset 0 0 0 1.5px #6c8cfc;border-radius:100px}
+.rule{margin:0;font-size:13px;font-weight:500;color:rgba(0,0,0,.5);text-align:center}
+.minfo{width:100%;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.minfo .pt+.ps{margin-top:-12px}
+.mimg{display:block;border-radius:50%;animation:mascot .8s cubic-bezier(.3,1.5,.5,1)}
+/* feed header: source sec-streak hint (h 51, counter 35 white 80 %, text 14/500 black 50 %) */
+.spill{position:absolute;left:120px;top:40px;height:51px;display:flex;align-items:center;gap:12px;padding:0 24px 0 8px;border:0;border-radius:100px;background:rgba(0,0,0,.02);color:#010b13;font-size:14px;font-weight:500;text-align:left}
+.spill .cnt{width:35px;height:35px;border-radius:100px;background:rgba(255,255,255,.8);display:grid;place-items:center}
+.spill b{font-weight:500;white-space:nowrap}
+.segs{display:flex;gap:4px}
+.segs i{display:block;width:24px;height:6px;border-radius:100px;background:rgba(0,0,0,.08)}
+.segs i.f{background:#6c8cfc}
+.segs i.grow{animation:fillseg .6s ease-out;transform-origin:left}
+.tx{color:rgba(0,0,0,.5);white-space:nowrap}
+.spill.risk{background:rgba(255,138,61,.12)}.spill.risk .tx{color:#b94f00}
+.spill.done .tx{color:#2c7a3d}
+.vid{position:absolute;left:505.5px;top:99px;width:439px;height:777px}
+.vid>img{display:block;border-radius:0}
+.vid .play{left:142px;top:260px;width:155px;height:250px}
+.vline{position:absolute;left:7px;top:771px;width:428px;height:6px;background:rgba(0,0,0,.1)}
+.vline i{display:block;height:100%;border-radius:100px;background:rgba(255,255,255,.9);transition:width .6s ease-in-out}
+.vid.vin{animation:slideUpV .35s cubic-bezier(.2,.8,.2,1)}
+.scr .toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:100px;background:rgba(0,0,0,.8);color:#fff;font-size:14px;font-weight:500;white-space:nowrap;animation:upT .25s ease-out}
+.scr .toast:empty{display:none}
+.scr .toast .btn{border:0;border-radius:100px;background:rgba(255,255,255,.2);color:#fff;padding:6px 12px;font-size:14px;font-weight:500}
+@keyframes upT{from{transform:translate(-50%,12px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes fillseg{from{transform:scaleX(.2)}60%{transform:scaleX(1.15)}}
+@keyframes slideUpV{from{opacity:0;transform:translateY(40px)}}
+@keyframes mascot{from{transform:scale(.3) rotate(-14deg);opacity:0}}
+/* ===== phone (our adaptation, no source frame) ===== */
+.stage[data-device=phone] .fit{border-radius:40px}
+.scr.mob{width:390px;height:780px}
+.mob .spill{position:absolute;left:12px;right:12px;top:12px;height:auto;display:grid;grid-template-columns:auto auto minmax(0,1fr);row-gap:2px;padding:8px 16px 10px 8px;border-radius:24px;background:rgba(255,255,255,.5);box-shadow:0 0 7px rgba(176,176,176,.16)}
+.mob .spill .segs{justify-self:end}
+.mob .spill .tx{grid-column:2/-1;white-space:normal;font-size:13px;margin-top:-6px}
+.pvid{position:absolute;left:12px;right:12px;top:96px;bottom:92px;border-radius:28px;overflow:hidden;background:#cfc6bc}
+.pvid>img:first-child{display:block;width:100%;height:100%;object-fit:cover}
+.pvid .play{left:30%;top:30%;width:40%;height:35%}
+.pvid .vline{left:0;right:0;top:auto;bottom:0;width:auto}
+.pact{position:absolute;right:6px;bottom:24px;width:49px;height:282px}
+.pbar{position:absolute;left:12px;right:12px;bottom:12px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:8px 14px 8px 8px;border-radius:42px;background:rgba(255,255,255,.5);box-shadow:0 0 7px rgba(176,176,176,.16);backdrop-filter:blur(20px)}
+.pbar>button:not(.stb){width:48px;height:48px;border:0;border-radius:100px;background:transparent;display:grid;place-items:center}
+.pbar>button.on{background:rgba(255,255,255,.5);box-shadow:0 0 7px rgba(176,176,176,.16)}
+.pbar .stb{flex-direction:row;width:auto;gap:4px}
+.pbar img{border-radius:100px}
+.mob .shadow{z-index:20}
+.mob .ptr{display:none}
+.mob .pop{left:8px;right:8px;bottom:8px;width:auto;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
+.mob .mini{padding:8px 4px}.mob .day{padding:6px 2px}
+.mob .blur{place-items:end center}
+.mob .cpop{width:calc(100% - 16px);margin-bottom:8px;max-height:calc(100% - 16px);overflow:auto;padding:0 16px 16px;gap:14px}
+.mob .cmini,.mob .cmonth{padding:16px}
+.mob .slider{width:100%}
+.mob .mimg{width:200px;height:200px}
+.mob .cal{padding:0}
+.mob .toast{white-space:normal;width:max-content;max-width:calc(100% - 24px);bottom:96px;text-align:center}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+/* attention: the flame calls until the first video starts */
+.stb.call .stb-ic::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;animation:callP 1.8s ease-out infinite}
+.stb.call .fw .fi{transform-origin:50% 85%;animation:callF 1.8s ease-in-out infinite}
+.stb.crisk .stb-ic::after{animation-name:callR}
+.stb.crisk .fw .fi{animation-duration:1.2s}
+.stb.crisk .stb-warn{animation:bump 1.2s ease-in-out infinite}
+.scr .hit.cue{animation:callP 1.8s ease-out infinite}
+@keyframes callP{0%{box-shadow:0 0 0 0 rgba(108,140,252,.6)}70%,100%{box-shadow:0 0 0 16px rgba(108,140,252,0)}}
+@keyframes callR{0%{box-shadow:0 0 0 0 rgba(255,138,61,.7)}70%,100%{box-shadow:0 0 0 16px rgba(255,138,61,0)}}
+@keyframes callF{0%,55%,100%{transform:none}15%{transform:scale(1.18) rotate(-7deg)}35%{transform:scale(1.1) rotate(6deg)}}
+.shot.loop .fw.burn .fi{animation:flick .4s ease-in-out infinite alternate}
+.shot.loop .fw.burn::before{animation:halo .7s ease-in-out infinite alternate}
+.shot.loop .lp .mimg{animation:mascotL 2.4s ease-in-out infinite!important}
+@keyframes mascotL{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.stb.call .stb-ic::after,.stb.call .fw .fi,.stb.crisk .stb-warn,.scr .hit.cue,.shot.loop .fw.burn .fi,.shot.loop .fw.burn::before,.shot.loop .lp .mimg{animation:none!important}}
+/* celebration: burning flame + particles */
+.fw{position:relative;display:inline-grid;place-items:center;isolation:isolate}
+.fw.burn .fi{transform-origin:50% 85%;animation:flick .32s ease-in-out 8 alternate,popF .5s cubic-bezier(.2,.8,.2,1)}
+.fw.burn::before{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(circle,#6c8cfc55,#6c8cfc22 45%,transparent 70%);animation:halo .5s ease-in-out 5 alternate;z-index:-1}
+.fw.burn .fi:not(.warn){animation:flick .32s ease-in-out 8 alternate,hue 2.6s ease-in-out}
+@keyframes flick{0%{transform:scale(1.15,1.2) skewX(-4deg)}50%{transform:scale(1.05,1.32) skewX(3deg)}100%{transform:scale(1.2,1.12) skewX(-2deg)}}
+@keyframes popF{0%{transform:scale(.4)}60%{transform:scale(1.6)}}
+@keyframes hue{0%,100%{filter:none}30%{filter:hue-rotate(40deg) saturate(1.5)}60%{filter:hue-rotate(-25deg) saturate(1.3)}}
+@keyframes halo{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1.15)}}
+.stb-n.bump{animation:bump .7s .3s 2}
+.prt{position:absolute;z-index:45;pointer-events:none;width:var(--z);height:var(--z);margin:calc(var(--z) / -2) 0 0 calc(var(--z) / -2);opacity:0;animation:fly var(--d) cubic-bezier(.12,.7,.3,1) var(--w) forwards}
+.prt.dot{border-radius:50%}
+.prt.star{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.prt.fl img{display:block}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.3) rotate(0)}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(var(--s)) rotate(var(--r))}}
+.stbl{width:100%;border-collapse:collapse;font-size:15px}
+.stbl th,.stbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.stbl th{font-size:13px;color:var(--sub);font-weight:500}
+.stbl td:first-child{font-weight:600;white-space:nowrap}
+.was{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:0;padding:0;list-style:none}
+.was li{padding-left:22px;position:relative;font-size:15px}
+.was li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:#e0262c}
+@media(max-width:720px){.was{grid-template-columns:minmax(0,1fr)}}
+.chk2{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.chk2 li{padding-left:26px;position:relative}
+.chk2 li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.ver h3{margin-top:14px}.ver h3:first-child{margin-top:0}
+.ver p{margin:0 0 6px}
+</style>
+<section class="view wrap" id="streak" aria-labelledby="t1">
+ <span class="pill">Задача 1 · кабинет ученика</span>
+ <h1 id="t1">Стрик: прогресс дня там, где его набирают</h1>
+ 
+ <div class="tbr">
+  <article class="tbc"><div class="tbh"><span class="bzi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6"/><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="m9 13 2 2 4-4"/></svg></span><h3>Задача</h3></div>
+   <p class="tbq">В брифе: сделать механику стрика понятной, привлекательной и мотивирующей, чтобы ученик понимал текущий прогресс и условия получения и сохранения серии.</p><p class="tbg"><b>Что я решаю:</b> ученик в любой момент видит, сколько осталось до цели дня и что будет с серией, а интерфейс сам зовёт её продолжить.</p></article>
+  <article class="tbc"><div class="tbh"><span class="bzi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Ограничения</h3></div><ul><li>Логика начисления та же: 3 новых видеоурока за день, пропуск обнуляет серию.</li><li>Стилистика и компоненты продукта, десктоп 1:1 по макетам.</li><li>Нет метрик и данных о поведении учеников.</li></ul></article>
+  <article class="tbc tbs"><div class="tbh"><span class="bzi inv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7V16h5.6v-.5c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/></svg></span><h3>Решение</h3></div><ul><li>Огонёк в сайдбаре пульсирует, пока не начато первое видео дня, и зовёт открыть серию.</li><li>Кнопки называют действие: «Смотреть видеоуроки», «Календарь серии».</li><li>Прогресс дня — в ленте и кольцом вокруг огонька.</li><li>7 состояний серии, включая «под угрозой» и «прервалась».</li><li>Праздник с модалкой — только на вехах.</li></ul><p class="tbcost">Всё это правки интерфейса на данных, которые продукт уже считает: бэкенд и логика не меняются. Стоит недорого, а вовлечь в серию должно сразу — это и проверил бы первым.</p></article>
+ </div>
+ <p class="tbnote">Это решение в рамках тестового, без данных и пользователей. В продукте я бы прошёл полный цикл: метрика, исследование, гипотеза, проверка. План — в блоке «Как бы я проверял» ниже.</p>
+ <details class="seen"><summary>Что заметил в исходных макетах</summary><ul class="was">
+  <li>Заголовок «3 дня в ударе!», а под ним «…чтобы <i>снова</i> войти в ударный режим». Тексты противоречат друг другу.</li>
+  <li>В поповере отмечены Пн–Ср, в календаре 5–7 июня (Пт–Вс). Сегодняшний день не отличить от выполненного.</li>
+  <li>В ленте цифра «2» без подписи. Смысл понятен только из подсказки.</li>
+  <li>На огоньке в сайдбаре «0», а в поповере «3 дня в ударе!».</li>
+  <li>Нет состояний «под угрозой», «серия прервалась», «рекорд».</li>
+  <li>Модалка на весь экран после каждой выполненной цели перекрывает ленту.</li>
+ </ul></details>
+
+
+ <div class="proto">
+ <div class="ctlp" id="streakCtl" role="region" aria-label="Управление прототипом стрика">
+  <div class="cgrp"><span class="clab">Сценарий</span><div class="crow2"><div class="seg" role="group" aria-label="Сценарий"><button type="button" data-sc="idle" aria-pressed="true">Серия идёт</button><button type="button" data-sc="risk" aria-pressed="false">Серия под угрозой</button></div></div></div>
+  <div class="cgrp vw"><span class="clab">Вид</span><div class="crow2"><div class="seg" role="group" aria-label="Устройство"><button type="button" data-device="desktop" aria-pressed="true">Десктоп</button><button type="button" data-device="phone" aria-pressed="false">Телефон</button></div></div></div>
+ </div>
+ <div class="stage" data-device="desktop"><div class="device"><div class="fit"><div class="scr" id="streakApp" aria-label="Прототип: главная и видеолента ученика со стриком"></div></div></div></div>
+ </div>
+  <p class="note">Два сценария на панели: «Серия идёт» днём и «Серия под угрозой» вечером. Путь одинаковый: главная, огонёк в сайдбаре зовёт открыть серию → поповер → «Смотреть видеоуроки» → видео играет само → стрелка вниз → следующее видео. Три досмотренных видео выполняют цель дня. Клик по видео досматривает его сразу. Сегодня в примере четверг, 11 июня 2026.</p>
+ <div class="states" id="streakStates"></div>
+
+ <h2>Решения</h2>
+ <div class="grid2">
+  <article class="card dec"><h3>Кнопки называют действие</h3><p class="pr"><b>Было:</b> в поповере одна ссылка «Подробнее», из названия неясно, что откроется.<br><b>Стало:</b> «Смотреть видеоуроки» ведёт в ленту, где и растёт серия, «Календарь серии» открывает календарь с рекордом. Глагол и объект в названии говорят, что будет после нажатия.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 2 · язык пользователя</a><a href="https://www.nngroup.com/articles/link-promise/">NN/g · Link promise</a><a href="https://www.w3.org/TR/WCAG22/#link-purpose-in-context">WCAG 2.4.4 · Link Purpose</a></div></article>
+  <article class="card dec"><h3>Огонёк зовёт начать</h3><p class="pr"><b>Было:</b> на главной ничто не напоминает о серии, пока не нажмёшь на огонёк.<br><b>Стало:</b> пока первое видео дня не началось, огонёк пульсирует фирменным синим. Вечером, если серия под угрозой, пульс оранжевый и чаще. Пульс останавливается при «уменьшить движение» в системе.</p>
+   <div class="refs"><a href="https://lawsofux.com/von-restorff-effect/">Von Restorff effect</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 1 · видимость состояния системы</a><a href="https://www.w3.org/TR/WCAG22/#animation-from-interactions">WCAG 2.3.3 · Animation from Interactions</a></div></article>
+  <article class="card dec"><h3>Прогресс дня — в ленте</h3><p class="pr"><b>Было:</b> в шапке ленты кружок с «2» и подсказка «Посмотрите еще 1 видео сегодня, чтобы сохранить серию». Остаток назван, но неясно, что значит «2»: дни серии или видео за сегодня.<br><b>Стало:</b> дни серии и прогресс дня разведены: огонёк с «3 дня» и три сегмента по числу видео, рядом та же подсказка. Обновляется сразу после досмотра. Чем ближе цель и чем конкретнее остаток, тем охотнее её добивают.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 1 · видимость состояния системы</a><a href="https://lawsofux.com/goal-gradient-effect/">Goal-gradient effect</a><a href="https://lawsofux.com/zeigarnik-effect/">Zeigarnik effect</a></div></article>
+  <article class="card dec"><h3>Сегменты вместо числа</h3><p class="pr"><b>Было:</b> правило «3 видео в день» нужно держать в голове.<br><b>Стало:</b> три сегмента по числу видео и текст рядом. Видно, сколько осталось, вспоминать правило не нужно.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 6 · узнавание вместо припоминания</a><a href="https://lawsofux.com/chunking/">Chunking</a></div></article>
+  <article class="card dec"><h3>Один текст — одно состояние</h3><p class="pr"><b>Было:</b> «3 дня в ударе!» рядом с «чтобы снова войти».<br><b>Стало:</b> заголовок и подзаголовок берутся из одного из 7 состояний (таблица ниже). Тексты одинаковы в поповере, ленте и сайдбаре.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 2 · язык пользователя</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 4 · последовательность</a></div></article>
+  <article class="card dec"><h3>Неделя с четырьмя видами дней</h3><p class="pr"><b>Было:</b> выполненные дни отмечены точкой, сегодня не выделено.<br><b>Стало:</b> галочка — выполнено, кольцо «2/3» — сегодня, пунктирный круг — пропуск, пустой кружок — впереди. Различие держится на форме, а не только на цвете.</p>
+   <div class="refs"><a href="https://www.w3.org/TR/WCAG22/#use-of-color">WCAG 1.4.1 · Use of Color</a><a href="https://lawsofux.com/law-of-similarity/">Law of Similarity</a></div></article>
+  <article class="card dec"><h3>Огонёк в сайдбаре: кольцо прогресса</h3><p class="pr"><b>Было:</b> огонь с числом серии, прогресс дня не виден.<br><b>Стало:</b> кольцо вокруг огня заполняется по видео за день. Число серии осталось на огне, как в исходной иконке. Когда серия под угрозой, огонь оранжевый со знаком «!».</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 1 · видимость состояния системы</a><a href="https://www.w3.org/TR/WCAG22/#non-text-contrast">WCAG 1.4.11 · Non-text Contrast</a></div></article>
+  <article class="card dec"><h3>Предупреждение до потери</h3><p class="pr"><b>Было:</b> ученик узнаёт о потере, когда серия уже обнулилась.<br><b>Стало:</b> вечером, если цель не выполнена, плашка и огонь меняют вид, а текст называет остаток: «Досмотрите 2 видео, чтобы сохранить 3 дня подряд». Время 21:00 — допущение.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 5 · предотвращение ошибок</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 1 · видимость состояния системы</a></div></article>
+  <article class="card dec"><h3>Понятная потеря серии</h3><p class="pr"><b>Было:</b> такого состояния нет.<br><b>Стало:</b> «Серия прервалась», причина одной фразой, рекорд сохраняется и показывается, есть кнопка «Смотреть видеоуроки». Без укора, с ясным следующим шагом.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 9 · помочь понять, что произошло</a></div></article>
+  <article class="card dec"><h3>Праздник — на вехах</h3><p class="pr"><b>Было:</b> модалка на весь экран после каждой выполненной цели.<br><b>Стало:</b> в обычный день цель празднует сам огонёк: горит, переливается, разлетаются искры. Лента не перекрывается. Модалка с маскотом показывается на 3, 7, 14, 30, 50 и 100 днях. Пиковый момент остаётся особенным.</p>
+   <div class="refs"><a href="https://lawsofux.com/peak-end-rule/">Peak-end rule</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 8 · эстетика и минимализм</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 3 · контроль и свобода</a></div></article>
+  <article class="card dec"><h3>История серии лентами</h3><p class="pr"><b>Было:</b> месяц с подписью недели «1–7 июня», дни отмечены мелкими точками.<br><b>Стало:</b> дни подряд соединены общей подложкой, сегодня обведено, сверху «Сейчас / Рекорд / Всего», внизу правило начисления одной строкой.</p>
+   <div class="refs"><a href="https://lawsofux.com/law-of-uniform-connectedness/">Law of Uniform Connectedness</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 10 · помощь и документация</a></div></article>
+  <article class="card dec"><h3>Доступность</h3><p class="pr">Уведомления о засчитанном видео озвучиваются скринридером, всё работает с клавиатуры (Esc закрывает поповер и окна), анимации отключаются при настройке «уменьшить движение».</p>
+   <div class="refs"><a href="https://www.w3.org/TR/WCAG22/#status-messages">WCAG 4.1.3 · Status Messages</a><a href="https://www.w3.org/TR/WCAG22/#keyboard">WCAG 2.1.1 · Keyboard</a><a href="https://www.w3.org/TR/WCAG22/#animation-from-interactions">WCAG 2.3.3 · Animation</a></div></article>
+ </div>
+
+ <h2>Состояния</h2>
+ <div class="card scroll"><table class="stbl stack"><thead><tr><th>Состояние</th><th>Что видит ученик</th><th>Когда наступает</th></tr></thead><tbody>
+  <tr><td>Нет серии</td><td>Серый огонь, «Серии пока нет», условие старта</td><td>Серия 0 дней, сегодня 0 видео</td></tr>
+  <tr><td>Серия идёт</td><td>Синий огонь, «3 дня подряд», сегменты пустые</td><td>Вчера цель выполнена, сегодня видео ещё нет</td></tr>
+  <tr><td>В процессе</td><td>Заполнено 1–2 сегмента, «Ещё 1 видео сегодня»</td><td>Досмотрено 1–2 видео за день</td></tr>
+  <tr><td>Под угрозой</td><td>Оранжевый огонь со знаком «!», остаток видео</td><td>После 21:00 (допущение), цель не выполнена, серия больше 0</td></tr>
+  <tr><td>Цель выполнена</td><td>Полное кольцо, «Цель дня выполнена», уведомление</td><td>Досмотрено 3 видео</td></tr>
+  <tr><td>Веха</td><td>Модалка с маскотом и следующей отметкой</td><td>Серия достигла 3, 7, 14, 30, 50 или 100 дней</td></tr>
+  <tr><td>Серия прервалась</td><td>Серый огонь, причина, рекорд</td><td>Вчерашний день пропущен</td></tr>
+ </tbody></table></div>
+
+ <h2>Как бы я проверял</h2>
+ <div class="grid2">
+  <div class="card ver"><h3>Гипотеза</h3><p>Если ученик видит в ленте, сколько видео осталось до цели дня, доля дней с выполненной целью вырастет: цель становится конкретной и близкой.</p>
+   <h3>Метрики</h3><p>Главная: доля учеников, которые после первого досмотренного видео дошли до третьего в тот же день. Доля учеников в ленте, выполнивших цель дня. Где останавливаются: после 1-го, 2-го или 3-го видео. Средняя длина серии и доля серий длиннее 7 дней. Доля учеников, начавших новую серию в течение 2 дней после потери.</p></div>
+  <div class="card ver"><h3>Методы</h3><p>Аналитика текущей воронки досмотров. 5–7 юзабилити-тестов с вопросами «Сколько ещё нужно сегодня?» и «Что будет, если завтра не зайти?», засчитываем правильные ответы. A/B-тест: исходная шапка ленты против новой, празднование в обеих группах одинаковое. Способ празднования — отдельным тестом. Короткий опрос после потери серии.</p>
+   <p class="note">Это план проверки, а не результаты: данных в задании нет.</p></div>
+ </div>
+</section>
+
+<!-- ============ НАСТРОЙКИ ============ -->
+<style>
+/* ===== settings: frame 9:8471, content column 840 px at x 345 as in the source ===== */
+:is(#setApp,.setx){background:linear-gradient(243.4deg,rgb(240,246,254) 10.026%,rgb(245,246,255) 92.008%)}
+:is(#setApp,.setx) .sscr{position:absolute;left:115px;top:0;width:1328px;height:900px;overflow:auto;scrollbar-width:thin}
+:is(#setApp,.setx) .scol{width:840px;margin:0 0 0 230px;padding:24px 0 48px;display:flex;flex-direction:column;gap:24px}
+:is(#setApp,.setx) .phd{display:flex;margin-top:7px}
+:is(#setApp,.setx) .bk{display:flex;align-items:center;gap:8px;padding:10px 24px;border:0;border-radius:100px;background:rgba(255,255,255,.5);box-shadow:0 0 7px rgba(176,176,176,.16);color:#6c8cfc;font:500 16px/24px "Golos Text",sans-serif;cursor:pointer}
+:is(#setApp,.setx) .bk:hover{background:rgba(255,255,255,.8)}
+:is(#setApp,.setx) .ptl{margin:-8px 0 0 16px;font-size:24px;font-weight:600;letter-spacing:-.5px;line-height:normal;color:#010b13}
+:is(#setApp,.setx) .snv{position:absolute;z-index:2;left:111px;top:92px;width:224px;display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:24px;background:rgba(0,0,0,.02)}
+:is(#setApp,.setx) .snv a{display:block;padding:10px 14px;white-space:nowrap;border-radius:100px;font-size:15px;font-weight:500;line-height:1.2;color:rgba(0,0,0,.35);text-decoration:none;transition:background .2s,color .2s}
+:is(#setApp,.setx) .snv a:hover{color:#010b13}
+:is(#setApp,.setx) .snv a[aria-current]{background:rgba(255,255,255,.6);box-shadow:0 0 7px rgba(176,176,176,.16);color:#010b13}
+:is(#setApp,.setx) .ss{display:flex;flex-direction:column;gap:16px}
+:is(#setApp,.setx) .sh3{margin:0;padding:0 16px;font-size:18px;font-weight:500;line-height:normal;color:#010b13;outline-offset:4px}
+:is(#setApp,.setx) .smc{display:flex;flex-direction:column;gap:20px;padding:20px;border-radius:32px;background:rgba(255,255,255,.6);box-shadow:0 0 7px rgba(176,176,176,.16)}
+:is(#setApp,.setx) .smc.row1{flex-direction:row;align-items:center;gap:16px}
+:is(#setApp,.setx) .sep{height:4px;position:relative}
+:is(#setApp,.setx) .sep::after{content:"";position:absolute;left:0;right:0;top:1.5px;border-top:1px solid rgba(0,0,0,.03)}
+:is(#setApp,.setx) .srow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0}
+:is(#setApp,.setx) .srow>*,:is(#setApp,.setx) .arow>*{position:relative;z-index:1}
+:is(#setApp,.setx) .gt2{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+:is(#setApp,.setx) .gt2.w{gap:12px}
+:is(#setApp,.setx) .gt2.g6{gap:6px}
+:is(#setApp,.setx) .lb{margin:0;font-size:16px;font-weight:500;line-height:normal;color:rgba(0,0,0,.8)}
+:is(#setApp,.setx) .vl{margin:0;font-size:15px;font-weight:400;line-height:normal;color:rgba(0,0,0,.6)}
+:is(#setApp,.setx) .vl img{display:block;margin:6px 0}
+:is(#setApp,.setx) .sm13{font-size:13px;color:rgba(0,0,0,.5)}
+:is(#setApp,.setx) .sm13 a{color:#6c8cfc;text-decoration:underline}
+:is(#setApp,.setx) .mirr{display:inline-flex;align-items:center;gap:12px}
+:is(#setApp,.setx) .mirr img{display:block;margin:0}
+:is(#setApp,.setx) .meter{display:block;width:320px;height:6px;margin-top:10px;border-radius:100px;background:rgba(0,0,0,.05);overflow:hidden}
+:is(#setApp,.setx) .meter i{display:block;height:100%;border-radius:100px;background:#6c8cfc}
+/* buttons from the source */
+:is(#setApp,.setx) .b1{height:40px;padding:0 16px;border:0;border-radius:100px;background:#6c8cfc;color:#fff;font-size:16px;font-weight:500;white-space:nowrap}
+:is(#setApp,.setx) .b2{height:36px;padding:0 16px;border:0;border-radius:100px;background:rgba(0,0,0,.02);color:rgba(0,0,0,.6);font-size:14px;font-weight:500;white-space:nowrap;flex:none}
+:is(#setApp,.setx) .b2.w111{height:40px;width:111px}
+:is(#setApp,.setx) .b2:hover{background:rgba(0,0,0,.04)}
+:is(#setApp,.setx) .b3{border:0;background:transparent;padding:0;font-size:14px;font-weight:500;color:rgba(0,0,0,.35)}
+:is(#setApp,.setx) .b3:hover{color:rgba(0,0,0,.6)}
+:is(#setApp,.setx) .b4{height:40px;padding:0 16px;border:0;border-radius:100px;background:rgba(233,238,255,.6);color:#6c8cfc;font-size:14px;font-weight:500;flex:none}
+:is(#setApp,.setx) .b5{height:40px;padding:0 16px;border:0;border-radius:100px;background:#fff0f0;color:#d1171a;font-size:14px;font-weight:500;white-space:nowrap;flex:none}
+:is(#setApp,.setx) button:disabled{opacity:.45;cursor:default}
+:is(#setApp,.setx) .lo{width:100%;padding:16px;border:0;border-radius:32px;background:rgba(255,255,255,.6);box-shadow:0 0 7px rgba(176,176,176,.16);font-size:14px;font-weight:500;color:#010b13}
+:is(#setApp,.setx) .lo:hover{background:rgba(255,255,255,.8)}
+/* input + toggle from the source */
+:is(#setApp,.setx) .inp{width:100%;padding:16px;border:1.3px solid rgba(0,0,0,.02);border-radius:100px;background:rgba(0,0,0,.03);font:400 15px/normal "Golos Text",sans-serif;color:#010b13;outline:0}
+:is(#setApp,.setx) .inp:focus{border-color:#6c8cfc}
+:is(#setApp,.setx) .inp[aria-invalid=true]{border-color:#d1171a}
+:is(#setApp,.setx) .err{margin:-4px 0 0 16px;font-size:13px;color:#d1171a;animation:popIn .2s}
+:is(#setApp,.setx) .eb{display:flex;gap:8px}
+:is(#setApp,.setx) .eb .b2{height:40px}
+:is(#setApp,.setx) .ed{animation:popIn .22s cubic-bezier(.2,.8,.2,1)}
+:is(#setApp,.setx) .tgl{position:relative;width:39px;height:24px;flex:none;border:0;padding:0;border-radius:100px;background:rgba(0,0,0,.05);transition:background .2s}
+:is(#setApp,.setx) .tgl i{position:absolute;top:2px;right:17px;width:20px;height:20px;border-radius:100px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06);transition:right .2s}
+:is(#setApp,.setx) .tgl[aria-checked=true]{background:#6c8cfc}
+:is(#setApp,.setx) .tgl[aria-checked=true] i{right:2px}
+/* banner: source 9:8482 */
+:is(#setApp,.setx) .subw{display:flex;flex-direction:column;gap:12px}
+:is(#setApp,.setx) .bnr{position:relative;height:161px;border-radius:32px;overflow:hidden;background:linear-gradient(to top,#5c49a8,#7066ff)}
+:is(#setApp,.setx) .bnr>img{position:absolute;display:block;max-width:none}
+:is(#setApp,.setx) .bt{position:absolute;left:20px;top:20px;width:520px;display:flex;flex-direction:column;gap:4px}
+:is(#setApp,.setx) .b-t{margin:0;font-size:22px;font-weight:500;line-height:normal;color:#fff}
+:is(#setApp,.setx) .b-s{margin:0;font-size:16px;font-weight:400;line-height:normal;color:rgba(255,255,255,.8)}
+:is(#setApp,.setx) .bb{position:absolute;left:20px;top:101px;width:257px}
+/* linked accounts: source cmp-vk */
+:is(#setApp,.setx) .smc.acc{gap:16px;padding:16px}
+:is(#setApp,.setx) .arow{position:relative;display:flex;align-items:center;justify-content:space-between}
+:is(#setApp,.setx) .ad{display:flex;align-items:center;gap:16px}
+:is(#setApp,.setx) .ad img{display:block}
+:is(#setApp,.setx) .at{display:flex;flex-direction:column;gap:6px}
+:is(#setApp,.setx) .at b{font-size:15px;font-weight:600;color:#010b13}
+:is(#setApp,.setx) .at span{font-size:13px;color:rgba(0,0,0,.5)}
+:is(#setApp,.setx) .ln{border-top:1px solid rgba(0,0,0,.03)}
+/* flash after save */
+:is(#setApp,.setx) .flash::before{content:"";position:absolute;inset:-8px -12px;border-radius:20px;background:rgba(233,238,255,.9);opacity:0;animation:tint 1.8s ease-out;z-index:0}
+@keyframes tint{0%,35%{opacity:1}}
+/* dialogs reuse the source pop-up */
+:is(#setApp,.setx) .sdlg .ch{border:0;padding-bottom:0}
+:is(#setApp,.setx) .sdlg{gap:0}
+:is(#setApp,.setx) .dbody{width:100%;display:flex;flex-direction:column;gap:12px;padding:0 8px 4px}
+:is(#setApp,.setx) .dbody .pt{text-align:left}
+:is(#setApp,.setx) .da{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+:is(#setApp,.setx) .pwf{display:flex;flex-direction:column;gap:10px}
+:is(#setApp,.setx) .chk{display:flex;gap:10px;align-items:center;font-size:15px;color:#010b13;cursor:pointer}
+:is(#setApp,.setx) .chk input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(0,0,0,.2);background:#fff;display:grid;place-items:center;cursor:pointer}
+:is(#setApp,.setx) .chk input::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .15s}
+:is(#setApp,.setx) .chk input:checked{background:#d1171a;border-color:#d1171a}
+:is(#setApp,.setx) .chk input:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+/* phone (our adaptation) */
+:is(#setApp,.setx).mob .snv{left:12px;right:12px;top:12px;width:auto;flex-direction:row;overflow-x:auto;scrollbar-width:none;z-index:2;background:rgba(255,255,255,.6);backdrop-filter:blur(20px)}
+:is(#setApp,.setx).mob .snv a{flex:none;white-space:nowrap;padding:8px 12px;font-size:14px}
+:is(#setApp,.setx).mob .sscr{left:0;top:0;width:390px;height:780px}
+:is(#setApp,.setx).mob .scol{width:auto;margin:0;padding:12px 12px 32px}
+:is(#setApp,.setx).mob .snv{display:none}
+:is(#setApp,.setx).mob .phd{margin-top:0}
+:is(#setApp,.setx).mob .ptl{margin:-8px 0 0 8px}
+:is(#setApp,.setx).mob .smc{padding:16px;border-radius:24px}
+:is(#setApp,.setx).mob .srow{flex-wrap:wrap;gap:10px}
+:is(#setApp,.setx).mob .smc.row1{flex-direction:column;align-items:flex-start}
+:is(#setApp,.setx).mob .bnr{height:180px}
+:is(#setApp,.setx).mob .bnr>img[src*=mascot]{left:auto!important;right:-34px;top:19px!important;width:130px!important;height:118px!important}
+:is(#setApp,.setx).mob .bt{width:220px}
+:is(#setApp,.setx).mob .b-s{font-size:14px}
+:is(#setApp,.setx).mob .bb{top:auto;bottom:16px;width:auto}
+:is(#setApp,.setx).mob .meter{width:100%}
+:is(#setApp,.setx).mob .cpop{width:calc(100% - 16px)}
+:is(#setApp,.setx).mob .toast{white-space:normal;max-width:calc(100% - 24px);width:max-content;text-align:center}
+</style>
+<section class="view wrap" id="settings" aria-labelledby="t2">
+ <span class="pill">Задача 2 · кабинет учителя</span>
+ <h1 id="t2">Настройки: короче путь к нужному разделу</h1>
+ 
+ <div class="tbr">
+  <article class="tbc"><div class="tbh"><span class="bzi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6"/><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="m9 13 2 2 4-4"/></svg></span><h3>Задача</h3></div>
+   <p class="tbq">В брифе: провести UX-анализ страницы настроек и переработать её, сохранив существующую функциональность.</p><p class="tbg"><b>Что я решаю:</b> учитель быстро находит нужный раздел и до нажатия понимает, что произойдёт.</p></article>
+  <article class="tbc"><div class="tbh"><span class="bzi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Ограничения</h3></div><ul><li>Все функции исходной страницы остаются.</li><li>Компоненты и тексты продукта, десктоп 1:1 по макету.</li><li>Нет данных о том, что учителя меняют чаще всего.</li></ul></article>
+  <article class="tbc tbs"><div class="tbh"><span class="bzi inv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7V16h5.6v-.5c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/></svg></span><h3>Решение</h3></div><ul><li>Заголовок «Настройки» и навигация по разделам слева, «Назад» как в исходнике.</li><li>Тариф, списание, карта и чеки — одним блоком подписки.</li><li>Почта и телефон правятся на месте, ошибки — своими словами.</li><li>Выход перед удалением, у опасных действий — подтверждение.</li></ul><p class="tbcost">Это перестановка блоков и исходные компоненты, новых экранов и API не нужно. Недорого, а путь к нужной настройке становится короче.</p></article>
+ </div>
+ <p class="tbnote">Это решение в рамках тестового, без данных и пользователей. В продукте я бы прошёл полный цикл: метрика, исследование, гипотеза, проверка. План — в блоке «Как бы я проверял» ниже.</p>
+ <details class="seen"><summary>Что заметил в исходном макете</summary><ul class="was">
+  <li>Нет заголовка «Настройки», в сайдбаре не выделен текущий раздел.</li>
+  <li>Тариф показан дважды: баннер «Все тарифы» и блок «Подписка / Сменить».</li>
+  <li>«Отменить подписку» — серая ссылка в заголовке секции, далеко от самой подписки.</li>
+  <li>Почта, телефон и пароль выглядят как поля ввода, но правятся через отдельный карандаш.</li>
+  <li>«Рассылки» лежат в карточке почты, «Удалить аккаунт» стоит выше «Выйти».</li>
+  <li>Одна колонка около 800 px на экране 1440, высота около 2000 px, навигации по странице нет.</li>
+ </ul></details>
+
+
+ <div class="proto">
+ <div class="ctlp" id="setCtl" role="region" aria-label="Управление прототипом настроек">
+  <div class="cgrp vw"><span class="clab">Вид</span><div class="crow2"><div class="seg" role="group" aria-label="Устройство"><button type="button" data-device="desktop" aria-pressed="true">Десктоп</button><button type="button" data-device="phone" aria-pressed="false">Телефон</button></div></div></div>
+ </div>
+ <div class="stage" data-device="desktop"><div class="device"><div class="fit"><div class="scr" id="setApp" aria-label="Прототип: настройки учителя"></div></div></div></div>
+ </div>
+ <p class="note">Попробуйте изменить почту на адрес без «@», переключить тумблеры, отвязать ВКонтакте и вернуть привязку через «Отменить».</p>
+ <div class="states" id="setStates"></div>
+
+ <h2>Решения</h2>
+ <div class="grid2">
+  <article class="card dec"><h3>Где я: заголовок и активный раздел</h3><p class="pr"><b>Было:</b> только кнопка «Назад», непонятно, где ты.<br><b>Стало:</b> «Назад» остаётся, под ним заголовок «Настройки», а слева подсвечен раздел, который сейчас на экране.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 1 · видимость состояния системы</a><a href="https://www.w3.org/TR/WCAG22/#headings-and-labels">WCAG 2.4.6 · Headings and Labels</a></div></article>
+  <article class="card dec"><h3>Навигация по разделам</h3><p class="pr"><b>Было:</b> длинная лента без оглавления.<br><b>Стало:</b> слева 6 разделов, при прокрутке подсвечивается текущий. На телефоне навигации нет: экран узкий, разделы идут лентой с заголовками.</p>
+   <div class="refs"><a href="https://lawsofux.com/jakobs-law/">Jakob's Law</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 6 · узнавание вместо припоминания</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 7 · гибкость и эффективность</a></div></article>
+  <article class="card dec"><h3>Один блок подписки</h3><p class="pr"><b>Было:</b> «Все тарифы» в баннере и «Сменить» ниже вели к одному действию.<br><b>Стало:</b> карточка тарифа открывает раздел «Подписка», в ней одна кнопка «Сменить тариф», под ней списание, карта и чеки.</p>
+   <div class="refs"><a href="https://lawsofux.com/hicks-law/">Hick's Law</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 8 · эстетика и минимализм</a></div></article>
+  <article class="card dec"><h3>Честная отмена подписки</h3><p class="pr"><b>Было:</b> серая ссылка в заголовке.<br><b>Стало:</b> ссылка в конце блока подписки и диалог: до какого числа работает Pro, что перестанет быть доступно, основная кнопка — «Оставить Pro». После отмены есть «Возобновить». Тексты последствий — допущение.</p>
+   <div class="refs"><a href="https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data">WCAG 3.3.4 · Error Prevention</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 3 · контроль и свобода</a></div></article>
+  <article class="card dec"><h3>Данные — текстом, правка — на месте</h3><p class="pr"><b>Было:</b> поле ввода, которое нельзя редактировать, и карандаш рядом.<br><b>Стало:</b> строка «значение + Изменить». По нажатию появляется поле с «Сохранить» и «Отмена», ошибка выводится под полем вместе с примером правильного ввода.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 4 · последовательность</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 9 · понятные ошибки</a><a href="https://www.w3.org/TR/WCAG22/#error-suggestion">WCAG 3.3.3 · Error Suggestion</a></div></article>
+  <article class="card dec"><h3>Уведомления вместе</h3><p class="pr"><b>Было:</b> рассылки в карточке почты, напоминания о конспектах в другом блоке.<br><b>Стало:</b> раздел «Уведомления»: всё, что продукт присылает учителю, в одном месте.</p>
+   <div class="refs"><a href="https://lawsofux.com/law-of-common-region/">Law of Common Region</a><a href="https://lawsofux.com/law-of-proximity/">Law of Proximity</a></div></article>
+  <article class="card dec"><h3>Опасное — в конце и с подтверждением</h3><p class="pr"><b>Было:</b> «Удалить аккаунт» выше частого «Выйти».<br><b>Стало:</b> последний раздел «Выход и удаление», сначала «Выйти». Удаление требует отметить «Я понимаю последствия». Красный цвет только у удаления.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 5 · предотвращение ошибок</a><a href="https://lawsofux.com/von-restorff-effect/">Von Restorff Effect</a></div></article>
+  
+  <article class="card dec"><h3>Тумблеры сохраняются сразу</h3><p class="pr">Переключение тумблера сохраняется сразу и подтверждается уведомлением, которое слышит скринридер. Тумблеры размечены как переключатели с состоянием.</p>
+   <div class="refs"><a href="https://www.w3.org/TR/WCAG22/#status-messages">WCAG 4.1.3 · Status Messages</a><a href="https://www.w3.org/TR/WCAG22/#name-role-value">WCAG 4.1.2 · Name, Role, Value</a></div></article>
+  <article class="card dec"><h3>Контраст текста — рекомендация</h3><p class="pr">Синий #6c8cfc на белом даёт 3,09:1, а для обычного текста нужно 4,5:1. В прототипах оставлены исходные цвета, чтобы не расходиться с макетом. Для текста и кнопок предлагаю #3f5ddb (5,53:1), исходный синий оставить в иконках и заливках. Расчёт — во вкладке «Доступность».</p>
+   <div class="refs"><a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">WCAG 1.4.3 · Contrast (Minimum)</a></div></article>
+ </div>
+
+ <h2>Как бы я проверял</h2>
+ <div class="grid2">
+  <div class="card ver"><h3>Гипотеза</h3><p>Если отмену подписки, смену карты и чеки собрать в одном блоке и подписать последствия, учителя будут реже писать в поддержку по оплате.</p>
+   <h3>Метрики</h3><p>Обращения в поддержку по темам: отмена, списание, карта, пароль. Успешность и время выполнения задач. Ошибки ввода при смене почты и телефона.</p></div>
+  <div class="card ver"><h3>Методы</h3><p>Тест первого клика или tree-test по структуре разделов. 5 юзабилити-тестов с задачами «замените карту», «отключите рекламные рассылки», «узнайте, сколько минут конспектов осталось». Карточная сортировка с учителями, если группировка вызывает споры.</p>
+   <p class="note">Это план проверки, а не результаты.</p></div>
+ </div>
+</section>
+
+<!-- ============ АРХИВ ============ -->
+<style>
+/* ===== chats: frame 10:13528, tokens from the source ===== */
+:is(#arcApp,.arcx) .wrap2{position:absolute;left:96px;top:16px;width:1328px;height:868px;display:flex;gap:8px;align-items:flex-end}
+:is(#arcApp,.arcx) .smenu{width:320px;height:868px;flex:none;display:flex;flex-direction:column;gap:20px;padding:20px;border-radius:32px;background:rgba(255,255,255,.5);box-shadow:0 0 7px rgba(176,176,176,.16);backdrop-filter:blur(20px)}
+:is(#arcApp,.arcx) .sh2{position:relative;display:flex;align-items:center;justify-content:center;padding:8px 0;margin-bottom:-12px}
+:is(#arcApp,.arcx) .ttl{margin:0;font-size:18px;font-weight:500;line-height:1.6;color:#010b13}
+:is(#arcApp,.arcx) .hb{position:absolute;top:50%;transform:translateY(-50%);width:37px;height:37px;border-radius:100px;border:1px solid rgba(255,255,255,.9);background:rgba(250,252,255,.98);box-shadow:0 0 2px rgba(0,0,0,.03),0 2px 8px rgba(0,0,0,.04);display:grid;place-items:center;padding:0}
+:is(#arcApp,.arcx) .hb.l{left:0}:is(#arcApp,.arcx) .hb.r{right:0}
+:is(#arcApp,.arcx) .hb:hover{background:#fff}
+:is(#arcApp,.arcx) .smn{display:flex;flex-direction:column;gap:12px}
+:is(#arcApp,.arcx) .srch{height:45px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:100px;background:rgba(0,0,0,.02)}
+:is(#arcApp,.arcx) .srch input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:400 16px/1.3 "Golos Text",sans-serif;color:#010b13}
+:is(#arcApp,.arcx) .srch input::placeholder{color:rgba(0,0,0,.35)}
+:is(#arcApp,.arcx) .srch:focus-within,:is(#arcApp,.arcx) .srch.fx{box-shadow:0 0 0 2px #6c8cfc}
+:is(#arcApp,.arcx) .srch .fq{flex:1;display:flex;align-items:center;font:400 16px/1.3 "Golos Text",sans-serif;color:#010b13}
+:is(#arcApp,.arcx) .srch .fq i{display:inline-block;width:1.5px;height:19px;margin-left:1px;background:#010b13;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+:is(#arcApp,.arcx) .dlg-row.back .t1 b{flex:0 1 auto}
+:is(#arcApp,.arcx) .bic{flex:none;margin-right:auto;width:16px;height:16px}
+:is(#arcApp,.arcx) .tog{display:flex;padding:4px;border-radius:100px;background:rgba(0,0,0,.02)}
+:is(#arcApp,.arcx) .tog button{flex:1;border:0;background:transparent;border-radius:100px;padding:8px;font:500 15px/1.2 "Golos Text",sans-serif;color:rgba(0,0,0,.35)}
+:is(#arcApp,.arcx) .tog button[aria-pressed=true]{background:rgba(255,255,255,.6);box-shadow:0 0 7px rgba(176,176,176,.16);color:#010b13}
+:is(#arcApp,.arcx) .lsc{flex:1;min-height:0;overflow:auto;margin:0 -8px;padding:0 8px}
+:is(#arcApp,.arcx) .dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+:is(#arcApp,.arcx) .dlg-row{position:relative;border-radius:14px;max-height:120px}
+:is(#arcApp,.arcx) .dlg-row.sel{background:rgba(233,238,255,.6)}
+:is(#arcApp,.arcx) .dmain{width:100%;display:flex;gap:8px;align-items:center;padding:8px;border:0;border-radius:14px;background:transparent;text-align:left;color:#010b13}
+:is(#arcApp,.arcx) .dmain:hover{background:rgba(233,238,255,.6)}
+:is(#arcApp,.arcx) .dlg-row:is(:hover,:focus-within) .tm,:is(#arcApp,.arcx) .dlg-row:has(.dmenu[aria-expanded=true]) .tm{visibility:hidden}
+:is(#arcApp,.arcx) .cav{position:relative;width:49px;height:49px;flex:none}
+:is(#arcApp,.arcx) .cav img{position:absolute;left:-7px;top:-7px;width:63px;height:63px;max-width:none}
+:is(#arcApp,.arcx) .cav.s37{width:37px;height:37px}
+:is(#arcApp,.arcx) .cav.s37 img{left:-5.3px;top:-5.3px;width:47.6px;height:47.6px}
+:is(#arcApp,.arcx) .gt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+:is(#arcApp,.arcx) .t1{display:flex;align-items:center;justify-content:space-between;gap:4px}
+:is(#arcApp,.arcx) .t1 b{flex:1;min-width:0;font-size:14px;font-weight:500;line-height:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#arcApp,.arcx) .tm{font-size:12px;font-weight:400;color:rgba(0,0,0,.35);white-space:nowrap}
+:is(#arcApp,.arcx) .t2{display:flex;align-items:center;gap:12px}
+:is(#arcApp,.arcx) .t2.one{height:18px}
+:is(#arcApp,.arcx) .tb{flex:1;min-width:0;display:flex;flex-direction:column}
+:is(#arcApp,.arcx) .who{font-size:12px;color:#6c8cfc;line-height:normal}
+:is(#arcApp,.arcx) .it{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+:is(#arcApp,.arcx) .pi{flex:none;display:block}
+:is(#arcApp,.arcx) .pi.thp{border-radius:1px}
+:is(#arcApp,.arcx) .pv{flex:1;min-width:0;font-size:12px;line-height:normal;color:rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#arcApp,.arcx) .ub{flex:none;padding:1px 6px 3px;border-radius:100px;background:#6c8cfc;color:#fff;font-size:12px;line-height:normal}
+:is(#arcApp,.arcx) .atag{flex:none;padding:1px 8px 3px;border-radius:100px;background:rgba(0,0,0,.05);color:rgba(0,0,0,.5);font-size:12px;line-height:normal}
+:is(#arcApp,.arcx) .dmenu{position:absolute;right:6px;top:4px;width:28px;height:28px;border:0;border-radius:100px;background:rgba(255,255,255,.8);display:grid;place-items:center;padding:0;opacity:0}
+:is(#arcApp,.arcx) .dlg-row:hover .dmenu,:is(#arcApp,.arcx) .dlg-row:focus-within .dmenu,:is(#arcApp,.arcx) .dmenu[aria-expanded=true]{opacity:1}
+/* touch: no hover, the row menu opens with a long press; the chat header keeps its own ⋮ */
+:is(#arcApp,.arcx).mob .dmenu{display:none}
+@media (hover:none){:is(#arcApp,.arcx) .dmenu{display:none}}
+:is(#arcApp,.arcx) .dlg-row.press .dmain{background:rgba(233,238,255,.9);transform:scale(.98);transition:transform .2s,background .2s}
+:is(#arcApp,.arcx) .empty{margin:24px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;color:rgba(0,0,0,.5)}
+:is(#arcApp,.arcx) .empty b{font-size:16px;font-weight:500;color:#010b13}
+:is(#arcApp,.arcx) .eic{width:56px;height:56px;border-radius:100px;background:rgba(255,255,255,.8);box-shadow:0 0 7px rgba(176,176,176,.16);display:grid;place-items:center}
+/* chat column */
+:is(#arcApp,.arcx) .cmain{flex:1;min-width:0;height:868px;display:flex;flex-direction:column;justify-content:space-between;padding:8px 0;border-radius:32px;overflow:hidden}
+:is(#arcApp,.arcx) .nh{display:flex;align-items:center;gap:12px;padding:0 12px}
+:is(#arcApp,.arcx) .nh .pb{display:none}
+:is(#arcApp,.arcx) .ng{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:4px;border-radius:100px;border:1px solid rgba(255,255,255,.9);background:rgba(250,252,255,.98);box-shadow:0 0 2px rgba(0,0,0,.03),0 2px 8px rgba(0,0,0,.04)}
+:is(#arcApp,.arcx) .nt{display:flex;flex-direction:column;gap:4px}
+:is(#arcApp,.arcx) .nt b{font-size:14px;font-weight:500;line-height:1.1}
+:is(#arcApp,.arcx) .nt span{font-size:11px;line-height:1.1;color:rgba(0,0,0,.35)}
+:is(#arcApp,.arcx) .sm{display:flex;gap:4px;padding:4px 8px;border-radius:100px;border:1px solid rgba(255,255,255,.9);background:rgba(250,252,255,.98);box-shadow:0 0 2px rgba(0,0,0,.03),0 2px 8px rgba(0,0,0,.04)}
+:is(#arcApp,.arcx) .sm button{width:37px;height:37px;border:0;background:transparent;border-radius:100px;display:grid;place-items:center;padding:0}
+:is(#arcApp,.arcx) .sm button:hover{background:rgba(0,0,0,.03)}
+:is(#arcApp,.arcx) .dg{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0}
+:is(#arcApp,.arcx) .day{position:sticky;top:0;padding:4px 12px;border-radius:100px;background:rgba(255,255,255,.8);font-size:11px;font-weight:500;line-height:1.5;color:rgba(0,0,0,.6)}
+:is(#arcApp,.arcx) .ms{width:100%;display:flex;flex-direction:column;gap:8px}
+:is(#arcApp,.arcx) .mw{display:flex;padding:0 12px}
+:is(#arcApp,.arcx) .mw.out{justify-content:flex-end}
+:is(#arcApp,.arcx) .bub{max-width:590px;display:flex;align-items:flex-end;flex-wrap:wrap;column-gap:6px;padding:12px 16px 12px 12px;border-radius:24px 24px 24px 5px;background:rgba(250,252,255,.98)}
+:is(#arcApp,.arcx) .bub.out{padding:12px 12px 12px 16px;border-radius:24px 24px 5px 24px;background:#e9eeff}
+:is(#arcApp,.arcx) .bub p{margin:0;flex:0 1 auto;font-size:15px;line-height:1.4;color:#010b13}
+:is(#arcApp,.arcx) .mt{margin-left:auto;display:flex;align-items:center;gap:4px;padding:0 4px;font-size:12px;line-height:normal;color:rgba(0,0,0,.35)}
+:is(#arcApp,.arcx) .abn{margin:0 12px 12px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:100px;border:1px solid rgba(255,255,255,.9);background:rgba(233,238,255,.6);font-size:14px;font-weight:500;color:#010b13;animation:popIn .25s}
+:is(#arcApp,.arcx) .abn span{flex:1}
+:is(#arcApp,.arcx) .abn button{border:0;border-radius:100px;padding:8px 16px;background:#6c8cfc;color:#fff;font:500 14px/20px "Golos Text",sans-serif}
+:is(#arcApp,.arcx) .iw{display:flex;align-items:center;gap:12px;padding:0 12px}
+:is(#arcApp,.arcx) .iw input{flex:1;min-width:0;padding:12px 16px;border-radius:100px;border:1px solid rgba(255,255,255,.9);background:rgba(250,252,255,.98);box-shadow:0 0 2px rgba(0,0,0,.03),0 2px 8px rgba(0,0,0,.04);font:400 15px/1.4 "Golos Text",sans-serif;color:#010b13;outline:0}
+:is(#arcApp,.arcx) .iw input::placeholder{color:#acacad}
+:is(#arcApp,.arcx) .ib45{width:45px;height:45px;flex:none;border-radius:100px;border:1px solid rgba(255,255,255,.9);background:rgba(250,252,255,.98);box-shadow:0 0 2px rgba(0,0,0,.03),0 2px 8px rgba(0,0,0,.04);display:grid;place-items:center;padding:0}
+/* our menu, in the source chat style */
+:is(#arcApp,.arcx) .cmenu{position:absolute;z-index:35;min-width:220px;display:flex;flex-direction:column;padding:6px;border-radius:20px;border:1px solid rgba(255,255,255,.9);background:rgba(250,252,255,.98);box-shadow:0 0 2px rgba(0,0,0,.03),0 8px 24px rgba(0,0,0,.08);animation:popIn .16s ease-out}
+:is(#arcApp,.arcx) .cmenu button{display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:14px;background:transparent;font:500 14px "Golos Text",sans-serif;color:#010b13;text-align:left}
+:is(#arcApp,.arcx) .cmenu button:hover,:is(#arcApp,.arcx) .cmenu button:focus-visible{background:rgba(233,238,255,.6)}
+/* motion */
+:is(#arcApp,.arcx) .abtn.bump{animation:abump .8s cubic-bezier(.2,.8,.2,1)}
+:is(#arcApp,.arcx) .abtn.bump img{animation:icw .8s}
+:is(#arcApp,.arcx) .abtn.bump::after{content:"";position:absolute;inset:-1px;border-radius:50%;animation:ripple .8s ease-out}
+@keyframes abump{0%{transform:translateY(-50%) scale(1)}25%{transform:translateY(-50%) scale(1.3);background:#6c8cfc}55%{transform:translateY(-50%) scale(.92);background:#8ea4ff}100%{transform:translateY(-50%) scale(1)}}
+@keyframes icw{25%,55%{filter:brightness(0) invert(1)}}
+@keyframes ripple{from{box-shadow:0 0 0 0 #6c8cfccc}to{box-shadow:0 0 0 18px #6c8cfc00}}
+:is(#arcApp,.arcx) .flyer{position:absolute;z-index:45;pointer-events:none;max-width:none;border-radius:50%}
+:is(#arcApp,.arcx) .dlg-row.leaving{animation:leave .5s ease-in forwards;overflow:hidden;pointer-events:none}
+@keyframes leave{0%{background:rgba(233,238,255,.9)}35%{background:rgba(233,238,255,.9);transform:none;opacity:1;max-height:120px}100%{opacity:0;transform:translateX(56px);max-height:0;background:rgba(233,238,255,.9)}}
+:is(#arcApp,.arcx) .dlg-row.arrive{animation:arrive .5s cubic-bezier(.2,.8,.2,1)}
+:is(#arcApp,.arcx) .dlg-row.arrive .dmain{animation:flash 1.6s ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(-14px);max-height:0}}
+:is(#arcApp,.arcx) .vfwd{animation:slideL .26s cubic-bezier(.2,.8,.2,1)}
+:is(#arcApp,.arcx) .vback{animation:slideR .26s cubic-bezier(.2,.8,.2,1)}
+:is(#arcApp,.arcx) .cmain.enter{animation:slideL .28s cubic-bezier(.2,.8,.2,1)}
+/* phone (our adaptation) */
+:is(#arcApp,.arcx).mob .wrap2{left:0;top:0;width:390px;height:780px;padding:12px}
+:is(#arcApp,.arcx).mob .smenu{width:100%;height:100%}
+:is(#arcApp,.arcx).mob .cmain{height:100%;width:100%}
+:is(#arcApp,.arcx).mob .wrap2[data-phone=list] .cmain{display:none}
+:is(#arcApp,.arcx).mob .wrap2[data-phone=chat] .smenu{display:none}
+:is(#arcApp,.arcx).mob .nh .pb{display:grid;position:static;transform:none;flex:none}
+:is(#arcApp,.arcx).mob .nh{padding:0 4px;gap:8px}
+:is(#arcApp,.arcx).mob .sm button:first-child{display:none}
+:is(#arcApp,.arcx).mob .bub{max-width:300px}
+:is(#arcApp,.arcx).mob .bub[style]{width:auto!important}
+:is(#arcApp,.arcx).mob .iw{padding:0 4px}
+:is(#arcApp,.arcx).mob .abn{margin:0 4px 10px;border-radius:24px;flex-wrap:wrap}
+:is(#arcApp,.arcx).mob .toast{white-space:normal;max-width:calc(100% - 24px);width:max-content;text-align:center;bottom:84px}
+</style>
+<section class="view wrap" id="archive" aria-labelledby="t3">
+ <span class="pill">Задача 3 · кабинет ученика</span>
+ <h1 id="t3">Архив чатов: убрать лишнее и ничего не потерять</h1>
+ 
+ <div class="tbr">
+  <article class="tbc"><div class="tbh"><span class="bzi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6"/><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="m9 13 2 2 4-4"/></svg></span><h3>Задача</h3></div>
+   <p class="tbq">В брифе: спроектировать архивацию и встроить её в «Чаты» — добавление в архив, просмотр архива и возвращение чата.</p><p class="tbg"><b>Что я решаю:</b> ученик убирает старые чаты с глаз, ничего не теряет и не пропускает новое сообщение.</p></article>
+  <article class="tbc"><div class="tbh"><span class="bzi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Ограничения</h3></div><ul><li>Встроить в существующий раздел «Чаты», без новой навигации.</li><li>Стилистика и компоненты продукта.</li><li>Нет данных, сколько переписок у учеников и какие мешают.</li></ul></article>
+  <article class="tbc tbs"><div class="tbh"><span class="bzi inv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7V16h5.6v-.5c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/></svg></span><h3>Решение</h3></div><ul><li>Кнопка архива в шапке списка, архив — отдельный раздел.</li><li>Действия в меню чата: ⋮ при наведении, долгое нажатие на телефоне.</li><li>Отмена прямо в уведомлении.</li><li>Новое сообщение возвращает чат со значком «вернулся из архива» у названия.</li><li>Поиск ищет и по архиву.</li></ul><p class="tbcost">Архив — это флаг у чата и фильтр списка, переписка не трогается. Дёшево в разработке и сразу разгружает список.</p></article>
+ </div>
+ <p class="tbnote">Это решение в рамках тестового, без данных и пользователей. В продукте я бы прошёл полный цикл: метрика, исследование, гипотеза, проверка. План — в блоке «Как бы я проверял» ниже.</p>
+ <details class="seen"><summary>Логика архива</summary><ul class="chk2">
+  <li>В архив можно убрать любой чат. Переписка сохраняется, участие в группе тоже. Сообщения в нём считаются прочитанными.</li>
+  <li>Новое сообщение в архивном чате, входящее или своё, возвращает его в общий список.</li>
+  <li>Архив открывается кнопкой справа от заголовка «Чаты». Фильтры «Все / Ученики / Учителя» работают и в архиве.</li>
+  <li>Поиск ищет по всем чатам и помечает архивные.</li>
+ </ul></details>
+
+
+ <div class="proto">
+ <div class="ctlp" id="arcCtl" role="region" aria-label="Управление прототипом архива">
+  <div class="cgrp vw"><span class="clab">Вид</span><div class="crow2"><div class="seg" role="group" aria-label="Устройство"><button type="button" data-device="desktop" aria-pressed="true">Десктоп</button><button type="button" data-device="phone" aria-pressed="false">Телефон</button></div></div></div>
+ </div>
+ <div class="stage" data-device="desktop"><div class="device"><div class="fit"><div class="scr" id="arcApp" aria-label="Прототип: чаты ученика с архивом"></div></div></div></div>
+ </div>
+ <p class="note">Наведите на чат и нажмите ⋮ (или кликните правой кнопкой) → «В архив». Архив открывается кнопкой справа от заголовка «Чаты». С клавиатуры: Tab до чата, затем Shift+F10. На телефоне: долгое нажатие на чат.</p>
+ <div class="states" id="arcStates"></div>
+
+ <h2>Решения</h2>
+ <div class="grid2">
+  <article class="card dec"><h3>Архив — отдельный раздел за кнопкой</h3><p class="pr"><br><b>Стало:</b> кнопка с иконкой архива справа от заголовка «Чаты», в стиле кнопок шапки чата. Список не получает лишней строки и остаётся про текущие разговоры. Когда чат уходит в архив, он «улетает» из списка, а кнопка коротко пульсирует: видно, куда он делся.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 8 · эстетика и минимализм</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 1 · видимость состояния системы</a></div></article>
+  <article class="card dec"><h3>Не четвёртая вкладка</h3><p class="pr">Вкладки «Все / Ученики / Учителя» фильтруют по собеседнику, а архив — это статус чата. Если сделать его вкладкой, в архиве нельзя будет отфильтровать учителей. Поэтому фильтры работают и в списке, и в архиве.</p>
+   <div class="refs"><a href="https://lawsofux.com/mental-model/">Mental Model</a><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 4 · последовательность</a></div></article>
+  <article class="card dec"><h3>Действие рядом с чатом</h3><p class="pr">На десктопе ⋮ появляется при наведении и фокусе на месте времени, поэтому счётчик и текст не сдвигаются. На телефоне наведения нет: меню открывается долгим нажатием на чат, как принято в мессенджерах, а в открытом чате остаётся ⋮ в шапке. Ещё меню открывается правой кнопкой мыши и клавишей меню.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 7 · гибкость и эффективность</a><a href="https://lawsofux.com/fittss-law/">Fitts's Law</a></div></article>
+  <article class="card dec"><h3>Отмена вместо «Вы уверены?»</h3><p class="pr">Архивация обратима, поэтому без диалога. Вместо него — уведомление с «Отменить» на 8 секунд, которое не исчезает, пока на нём курсор или фокус.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 3 · контроль и свобода</a><a href="https://www.w3.org/TR/WCAG22/#timing-adjustable">WCAG 2.2.1 · Timing Adjustable</a></div></article>
+  <article class="card dec"><h3>Новое сообщение возвращает чат</h3><p class="pr">Ученик не пропустит сообщение учителя в «забытом» чате. Telegram ведёт себя так же: архивный чат с уведомлением возвращается в список. Своё сообщение тоже возвращает чат.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 5 · предотвращение ошибок</a><a href="https://telegram.org/blog/folders">Telegram: Archive</a></div></article>
+  <article class="card dec"><h3>Видно, что чат в архиве</h3><p class="pr">В открытом архивном чате над полем ввода стоит плашка «Чат в архиве» с кнопкой «Вернуть». В поиске архивные чаты отмечены меткой.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 1 · видимость состояния системы</a></div></article>
+  <article class="card dec"><h3>Пустой архив объясняет себя</h3><p class="pr">Пустое состояние объясняет, зачем нужен архив, что переписка сохранится и как туда что-то убрать.</p>
+   <div class="refs"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Нильсен 10 · помощь и документация</a></div></article>
+  <article class="card dec"><h3>Клавиатура и скринридер</h3><p class="pr">Меню размечено как menu: стрелки, Esc, фокус возвращается на кнопку. Кнопки 36–44 px, у фокуса видимая обводка, уведомления озвучиваются.</p>
+   <div class="refs"><a href="https://www.w3.org/TR/WCAG22/#keyboard">WCAG 2.1.1</a><a href="https://www.w3.org/TR/WCAG22/#focus-visible">WCAG 2.4.7</a><a href="https://www.w3.org/TR/WCAG22/#target-size-minimum">WCAG 2.5.8</a><a href="https://www.w3.org/TR/WCAG22/#status-messages">WCAG 4.1.3</a></div></article>
+ </div>
+
+ <h2>Как бы я проверял</h2>
+ <div class="grid2">
+  <div class="card ver"><h3>Сначала — нужен ли архив</h3><p>Посмотрел бы, сколько чатов у учеников. Если у большинства 3–5, архив не первоочередной, и это тоже вывод. Опрос: какие чаты мешают и почему.</p>
+   <h3>Метрики</h3><p>Доля учеников, убравших в архив хотя бы один чат за месяц. Доля чатов, возвращённых вручную в течение суток (признак ошибки или сожаления). Жалобы «пропал чат».</p></div>
+  <div class="card ver"><h3>Методы</h3><p>5 юзабилити-тестов с задачами «уберите чат завершённого курса», «найдите старую переписку с учителем», «верните чат». Засчитываем выполнение без подсказок и время.</p>
+   <p class="note">Это план проверки, а не результаты.</p></div>
+ </div>
+</section>
+
+<!-- ============ ДОСТУПНОСТЬ ============ -->
+<style>
+.ctab td:nth-child(4),.ctab th:nth-child(4){text-align:right}
+.sw2{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid #0002}
+.bad{color:var(--danger);font-weight:600}.good{color:var(--ok);font-weight:600}
+.formula{font-size:15px;background:var(--brand-soft);border-radius:16px;padding:14px 16px;margin:0}
+</style>
+<section class="view wrap" id="a11y" aria-labelledby="t4">
+ <h1 id="t4">Доступность: контраст и управление</h1>
+ <p class="lead">Проверил цвета исходного файла по WCAG 2.2. Несколько текстовых цветов не дотягивают до минимума 4,5:1, для них подобраны оттенки в той же гамме. В прототипах цвета оставлены как в макете, замена — отдельная рекомендация.</p>
+ <div class="card scroll"><table class="stbl ctab stack"><thead><tr><th>Где</th><th>Цвет</th><th>Фон</th><th>Контраст</th><th>Нужно</th><th>Замена</th></tr></thead><tbody>
+  <tr><td>Ссылки и синий текст</td><td><span class="sw2" style="background:#6c8cfc"></span>#6c8cfc</td><td>белый</td><td class="num bad">3,09:1</td><td>4,5:1 (1.4.3)</td><td><span class="sw2" style="background:#3f5ddb"></span>#3f5ddb — <b class="num">5,53:1</b></td></tr>
+  <tr><td>Белый текст на синей кнопке</td><td>#ffffff</td><td>#6c8cfc</td><td class="num bad">3,09:1</td><td>4,5:1 (1.4.3)</td><td>кнопка #3f5ddb — <b class="num">5,53:1</b></td></tr>
+  <tr><td>Подсказки (text/hint-dark)</td><td><span class="sw2" style="background:#a6a6a6"></span>#000 · 35% ≈ #a6a6a6</td><td>белый</td><td class="num bad">2,43:1</td><td>4,5:1 (1.4.3)</td><td>#6b6b6d — <b class="num">5,32:1</b></td></tr>
+  <tr><td>Третичный текст (text/tertiary-dark)</td><td>#000 · 50% ≈ #808080</td><td>белый</td><td class="num bad">3,95:1</td><td>4,5:1 (1.4.3)</td><td>#5f6168 — <b class="num">6,18:1</b></td></tr>
+  <tr><td>Серые иконки (icons/icon-gray)</td><td><span class="sw2" style="background:#acacad"></span>#acacad</td><td>белый</td><td class="num bad">2,27:1</td><td>3:1 (1.4.11)</td><td>#85878e — <b class="num">3,59:1</b></td></tr>
+  <tr><td>Подзаголовки (text/subtitle-dark)</td><td>#000 · 60% ≈ #666666</td><td>белый</td><td class="num good">5,74:1</td><td>4,5:1</td><td>без изменений</td></tr>
+  <tr><td>Ошибки (text/danger)</td><td><span class="sw2" style="background:#d1171a"></span>#d1171a</td><td>белый</td><td class="num good">5,46:1</td><td>4,5:1</td><td>без изменений</td></tr>
+ </tbody></table></div>
+ <p class="formula">Расчёт по формуле WCAG: контраст = (L1 + 0,05) / (L2 + 0,05), где L — относительная яркость цвета: каналы sRGB линеаризуются, L = 0,2126·R + 0,7152·G + 0,0722·B. Полупрозрачный чёрный пересчитан в сплошной цвет поверх белого. Цвета взяты из переменных исходного Figma-файла.</p>
+ <h2>Что заложено в прототипы</h2>
+ <div class="grid2">
+  <div class="card"><ul class="chk2">
+   <li>Всё работает с клавиатуры, фокус виден (<a href="https://www.w3.org/TR/WCAG22/#keyboard">2.1.1</a>, <a href="https://www.w3.org/TR/WCAG22/#focus-visible">2.4.7</a>).</li>
+   <li>Диалоги, меню, переключатели и шкала размечены ролями с состоянием (<a href="https://www.w3.org/TR/WCAG22/#name-role-value">4.1.2</a>).</li>
+   <li>Уведомления озвучиваются через role="status" (<a href="https://www.w3.org/TR/WCAG22/#status-messages">4.1.3</a>).</li>
+   <li>Уведомление с «Отменить» не исчезает при наведении и фокусе (<a href="https://www.w3.org/TR/WCAG22/#timing-adjustable">2.2.1</a>).</li>
+  </ul></div>
+  <div class="card"><ul class="chk2">
+   <li>Состояния различаются формой и текстом, не только цветом (<a href="https://www.w3.org/TR/WCAG22/#use-of-color">1.4.1</a>).</li>
+   <li>Кнопки от 36 px, основные 44 px, при минимуме 24 px (<a href="https://www.w3.org/TR/WCAG22/#target-size-minimum">2.5.8</a>).</li>
+   <li>Анимации выключаются при настройке «уменьшить движение» (<a href="https://www.w3.org/TR/WCAG22/#animation-from-interactions">2.3.3</a>).</li>
+   <li>Ошибки ввода называют проблему и подсказывают исправление (<a href="https://www.w3.org/TR/WCAG22/#error-identification">3.3.1</a>, <a href="https://www.w3.org/TR/WCAG22/#error-suggestion">3.3.3</a>).</li>
+  </ul></div>
+ </div>
+</section>
+</main>
+<script src="shared.js"></script>
+<script src="streak.js"></script>
+<script src="settings.js"></script>
+<script src="archive.js"></script>
+</body>
+</html>
