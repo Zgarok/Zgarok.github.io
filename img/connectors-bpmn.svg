@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1880 640" width="1880" height="640" font-family="Inter, system-ui, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L9 5L1 9z" fill="#fff" stroke="#1E293B" stroke-width="1.2"/></marker><marker id="ms" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7"><circle cx="5" cy="5" r="3.5" fill="#fff" stroke="#1E293B" stroke-width="1.2"/></marker></defs>
+<rect width="1880" height="640" fill="#fff"/>
+<rect x="10" y="20" width="1860" height="480" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<line x1="40" y1="20" x2="40" y2="500" stroke="#1E293B" stroke-width="1.5"/>
+<text transform="translate(29 260.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">Подключение данных клиента к платформе</text>
+<rect x="40" y="20" width="1830" height="120" fill="#F8F9FE" stroke="#1E293B" stroke-width="1"/>
+<line x1="70" y1="20" x2="70" y2="140" stroke="#1E293B"/>
+<text transform="translate(59 80.0) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Лидер обещания</text>
+<rect x="40" y="140" width="1830" height="180" fill="#FFFFFF" stroke="#1E293B" stroke-width="1"/>
+<line x1="70" y1="140" x2="70" y2="320" stroke="#1E293B"/>
+<text transform="translate(59 230.0) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Финдир</text>
+<rect x="40" y="320" width="1830" height="180" fill="#F8FAFC" stroke="#1E293B" stroke-width="1"/>
+<line x1="70" y1="320" x2="70" y2="500" stroke="#1E293B"/>
+<text transform="translate(59 410.0) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Платформа</text>
+<rect x="10" y="560" width="1860" height="50" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.5"/>
+<text x="940.0" y="590.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A">Учёт клиента: Google Таблицы, Финтабло</text>
+<circle cx="110" cy="80" r="17" fill="#fff" stroke="#047857" stroke-width="2"/>
+<rect x="160" y="48.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="228.0" y="76.5" text-anchor="middle" font-size="12" fill="#0F172A">Задать стандартный</text>
+<text x="228.0" y="91.5" text-anchor="middle" font-size="12" fill="#0F172A">набор показателей</text>
+<circle cx="350" cy="80" r="17" fill="#fff" stroke="#B91C1C" stroke-width="4"/>
+<path d="M127 80 L160 80" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M296 80 L333 80" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M470 58v34c0 6 40 6 40 0v-34" fill="#fff" stroke="#1E293B" stroke-width="1.3"/><ellipse cx="490" cy="58" rx="20" ry="5" fill="#fff" stroke="#1E293B" stroke-width="1.3"/>
+<text x="518" y="74" font-size="11" fill="#475569">Стандартный</text><text x="518" y="88" font-size="11" fill="#475569">набор: 59 кодов</text>
+<path d="M296 52.0 L470 60" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="2 4" fill="none"/>
+<circle cx="110" cy="230" r="17" fill="#fff" stroke="#047857" stroke-width="2"/>
+<text x="110" y="262" text-anchor="middle" font-size="11" fill="#475569">Новый клиент</text>
+<rect x="160" y="198.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="228.0" y="226.5" text-anchor="middle" font-size="12" fill="#0F172A">Подключить</text>
+<text x="228.0" y="241.5" text-anchor="middle" font-size="12" fill="#0F172A">источники клиента</text>
+<rect x="340" y="198.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="408.0" y="226.5" text-anchor="middle" font-size="12" fill="#0F172A">Настроить правила</text>
+<text x="408.0" y="241.5" text-anchor="middle" font-size="12" fill="#0F172A">подтягивания</text>
+<path d="M490 98 L438.0 198.0" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="2 4" fill="none"/>
+<path d="M127 230 L160 230" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M296 230 L340 230" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="470" y="378.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="538.0" y="414.0" text-anchor="middle" font-size="12" fill="#0F172A">Проверить настройку</text>
+<path d="M408.0 262.0 L408.0 410 L470 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M670 386L694 410L670 434L646 410z" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M663 403L677 417M677 403L663 417" stroke="#1E293B" stroke-width="2.5"/>
+<text x="670" y="449" text-anchor="middle" font-size="11" fill="#B45309">Правила полные?</text>
+<path d="M606 410 L646 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="602" y="198.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="670.0" y="226.5" text-anchor="middle" font-size="12" fill="#0F172A">Исправить ошибки</text>
+<text x="670.0" y="241.5" text-anchor="middle" font-size="12" fill="#0F172A">настройки</text>
+<path d="M670 386 L670 262.0" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="676" y="374" font-size="11" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="3">нет</text>
+<path d="M602 230 L538.0 230 L538.0 378.0" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="740" y="378.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="808.0" y="406.5" text-anchor="middle" font-size="12" fill="#0F172A">Сохранить правила</text>
+<text x="808.0" y="421.5" text-anchor="middle" font-size="12" fill="#0F172A">клиента</text>
+<path d="M694 410 L740 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="698" y="402" font-size="11" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="3">да</text>
+<circle cx="940" cy="410" r="17" fill="#fff" stroke="#1E293B" stroke-width="1.5"/><circle cx="940" cy="410" r="13" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+<rect x="933" y="405" width="14" height="10" fill="#fff" stroke="#1E293B" stroke-width="1.2"/><path d="M933 405L940 411L947 405" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<text x="940" y="369" text-anchor="middle" font-size="11" fill="#475569">Новые данные в</text>
+<text x="940" y="383" text-anchor="middle" font-size="11" fill="#475569">источнике</text>
+<path d="M876 410 L923 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="1000" y="378.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="1068.0" y="414.0" text-anchor="middle" font-size="12" fill="#0F172A">Загрузить данные</text>
+<path d="M957 410 L1000 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M1195 386L1219 410L1195 434L1171 410z" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M1188 403L1202 417M1202 403L1188 417" stroke="#1E293B" stroke-width="2.5"/>
+<text x="1195" y="449" text-anchor="middle" font-size="11" fill="#B45309">У всех строк есть</text>
+<text x="1195" y="463" text-anchor="middle" font-size="11" fill="#B45309">правило?</text>
+<path d="M1136 410 L1171 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="1127" y="198.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="1195.0" y="219.0" text-anchor="middle" font-size="12" fill="#0F172A">Назначить</text>
+<text x="1195.0" y="234.0" text-anchor="middle" font-size="12" fill="#0F172A">показатель новой</text>
+<text x="1195.0" y="249.0" text-anchor="middle" font-size="12" fill="#0F172A">строке</text>
+<path d="M1195 386 L1195 262.0" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1201" y="374" font-size="11" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="3">нет</text>
+<rect x="1265" y="378.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="1333.0" y="399.0" text-anchor="middle" font-size="12" fill="#0F172A">Собрать</text>
+<text x="1333.0" y="414.0" text-anchor="middle" font-size="12" fill="#0F172A">автоматический</text>
+<text x="1333.0" y="429.0" text-anchor="middle" font-size="12" fill="#0F172A">канон</text>
+<path d="M1219 410 L1265 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1223" y="402" font-size="11" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="3">да</text>
+<path d="M1263 230 L1333.0 230 L1333.0 378.0" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="1440" y="378.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="1508.0" y="406.5" text-anchor="middle" font-size="12" fill="#0F172A">Запустить</text>
+<text x="1508.0" y="421.5" text-anchor="middle" font-size="12" fill="#0F172A">автопроверки</text>
+<path d="M1401 410 L1440 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M1630 386L1654 410L1630 434L1606 410z" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<path d="M1623 403L1637 417M1637 403L1623 417" stroke="#1E293B" stroke-width="2.5"/>
+<text x="1630" y="449" text-anchor="middle" font-size="11" fill="#B45309">Проверки пройдены?</text>
+<path d="M1576 410 L1606 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="1562" y="198.0" width="136" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="1630.0" y="226.5" text-anchor="middle" font-size="12" fill="#0F172A">Исправить правило</text>
+<text x="1630.0" y="241.5" text-anchor="middle" font-size="12" fill="#0F172A">или источник</text>
+<path d="M1630 386 L1630 262.0" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1636" y="374" font-size="11" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="3">нет</text>
+<path d="M1630.0 198.0 L1630.0 160 L1068.0 160 L1068.0 378.0" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1300" y="154" font-size="11" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="3">перечитать данные</text>
+<rect x="1690" y="378.0" width="120" height="64" rx="10" fill="#fff" stroke="#1E293B" stroke-width="1.5"/>
+<text x="1750.0" y="414.0" text-anchor="middle" font-size="12" fill="#0F172A">Обновить витрины</text>
+<path d="M1654 410 L1690 410" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1658" y="402" font-size="11" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="3">да</text>
+<circle cx="1750" cy="200" r="17" fill="#fff" stroke="#B91C1C" stroke-width="4"/>
+<text x="1775" y="197" font-size="11" fill="#475569">Цифры на</text>
+<text x="1775" y="211" font-size="11" fill="#475569">дашбордах</text>
+<path d="M1750.0 378.0 L1750.0 217" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M228.0 262.0 L228.0 560" fill="none" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="6 4" marker-start="url(#ms)" marker-end="url(#mo)"/>
+<text x="236.0" y="540" font-size="11" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="3">доступ</text>
+<path d="M940 560 L940 427" fill="none" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="6 4" marker-start="url(#ms)" marker-end="url(#mo)"/>
+<text x="948" y="540" font-size="11" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="3">данные: от часа до раза в месяц</text>
+</svg>

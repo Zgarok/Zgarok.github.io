@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как я разобрал процесс подключения финансовых данных клиента к платформе «Нескучных финансов» картой процесса-опыта и BPMN-схемой."><link rel="canonical" href="https://zgarok.github.io/case-connectors.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Карта процесса подключения данных клиента — Сергей Степанов"><meta property="og:description" content="Как я разобрал процесс подключения финансовых данных клиента к платформе «Нескучных финансов» картой процесса-опыта и BPMN-схемой."><meta property="og:url" content="https://zgarok.github.io/case-connectors.html"><meta property="og:image" content="https://zgarok.github.io/img/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Карта процесса подключения данных клиента — Сергей Степанов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#1D23CD;--brand-soft:#E7E8F9;--ink:#0F172A;--ink-2:#475569;--ink-3:#64748B;--soft:#F5F6FB;--line:#E2E8F0;--green:#047857;--green-soft:#ECFDF5;--amber:#B45309;--amber-soft:#FFFBEB}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Golos Text',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+a{color:var(--brand)}
+.back{display:inline-block;margin:28px 0 0;font-size:15px;text-decoration:none}
+.hero{padding:40px 0 28px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--brand);letter-spacing:.04em;text-transform:uppercase}
+h1,h2,h3{font-weight:500}
+h1{font-size:44px;line-height:1.12;margin:12px 0 16px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink-2);max-width:760px;margin:0}
+.tldr{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:28px 0 8px}
+.tldr div{background:#fff;padding:20px 22px}
+.tldr b{display:block;font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;font-weight:600}
+section{padding:44px 0 8px}
+.kicker{font-size:14px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+h2{font-size:30px;line-height:1.2;margin:8px 0 16px}
+h3{font-size:20px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:780px}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.g{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
+.g .gt{font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.metric{border:1px solid var(--line);border-radius:14px;padding:18px}
+.metric .n{font-size:34px;font-weight:700;color:var(--brand);line-height:1}
+.metric .l{font-size:14px;color:var(--ink-2);margin-top:8px}
+.callout{background:var(--brand-soft);border-radius:14px;padding:18px 20px;margin:18px 0;max-width:820px}
+.callout.warn{background:var(--amber-soft)}
+figure{margin:22px 0 10px;border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+figcaption{font-size:14px;color:var(--ink-2);margin-top:14px}
+figcaption b{color:var(--ink)}
+/* bars */
+.bars{display:grid;grid-template-columns:minmax(150px,230px) 1fr 40px;gap:8px 12px;align-items:center;font-size:15px}
+.bars .lab{color:var(--ink)}
+.bars .track{height:14px;border-radius:0 4px 4px 0;background:transparent}
+.bars .bar{height:14px;border-radius:0 4px 4px 0;background:var(--brand)}
+.bars .bar.muted{background:#b9bccb}
+.bars .bar.ok{background:var(--green)}
+.bars .v{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right}
+.bars .row{display:contents}
+.bars .row:hover .lab{color:var(--brand)}
+/* flow */
+.flow{display:grid;grid-template-columns:1fr 24px 1.1fr 24px 1.1fr 24px 1.2fr;align-items:stretch;gap:0}
+.col{display:flex;flex-direction:column;gap:8px}
+.col h4{margin:0 0 4px;font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.node{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:#fff}
+.node.main{border-color:var(--brand);background:var(--brand-soft)}
+.node .c{float:right;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+.node.ok{border-color:var(--green);background:var(--green-soft)}
+.node.ok .c{color:var(--green)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:18px}
+.loop{margin-top:14px;border:1px dashed var(--green);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink-2)}
+/* cluster */
+.cluster{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center}
+.reqs{display:flex;flex-direction:column;gap:6px}
+.req{font-size:13.5px;background:var(--soft);border-radius:8px;padding:7px 10px}
+.req i{font-style:normal;color:var(--ink-3);font-size:12px;display:block}
+.outs{display:flex;flex-direction:column;gap:10px}
+.out{border-radius:10px;padding:12px 14px;font-size:14.5px;border:1px solid var(--line)}
+.out.dev{border-color:var(--brand);background:var(--brand-soft)}
+.out.ok{border-color:var(--green);background:var(--green-soft)}
+.out.pause{border-color:#FDE68A;background:var(--amber-soft)}
+.fan{color:var(--ink-3);font-size:28px;text-align:center}
+/* lag */
+.lag{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lagbox{border-radius:14px;padding:18px;background:var(--soft)}
+.lagbox .big{font-size:40px;font-weight:700;line-height:1}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.dot{width:14px;height:14px;border-radius:4px;background:#c9ccd8}
+.dot.d0{background:var(--green)} .dot.d1{background:#7cc8a0}
+.dot.d2{background:#f0c36a} .dot.d6{background:#e59a4b} .dot.d8{background:#d9703a} .dot.d9{background:#c4502b}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .dot{width:10px;height:10px}
+/* mock row */
+.mock{border:1px solid var(--line);border-radius:12px;overflow-x:auto;font-size:13px}
+.mock .bar{background:#f0f1f4;padding:8px 12px;display:flex;gap:6px;align-items:center}
+.mock .bar i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#ff5f57}
+.mock .bar i:nth-child(2){background:#febc2e}.mock .bar i:nth-child(3){background:#28c840}
+.mock .bar .url{margin-left:10px;color:var(--ink-3)}
+.mock table{border-collapse:collapse;width:100%}
+.mock th,.mock td{border-bottom:1px solid var(--line);padding:8px 7px;text-align:left;vertical-align:top}
+.mock th{background:var(--soft);font-weight:600;color:var(--ink-2);white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap}
+.p-dev{background:var(--brand-soft);color:var(--brand)} .p-ok{background:var(--green-soft);color:var(--green)} .p-q{background:var(--amber-soft);color:var(--amber)}
+.principles{counter-reset:p;display:grid;gap:14px;margin-top:10px}
+.principle{border-left:3px solid var(--brand);padding:4px 0 4px 18px}
+.principle b{display:block;font-size:18px;margin-bottom:4px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.r-card{border:1px solid var(--line);border-radius:14px;padding:18px}
+.r-card .big{font-size:32px;font-weight:700;color:var(--green);line-height:1}
+.r-card p{font-size:14.5px;color:var(--ink-2);margin:8px 0 0}
+.role-recap{background:var(--soft);border-radius:16px;padding:22px 24px;margin:40px 0 16px}
+.disclaimer{font-size:13.5px;color:var(--ink-3);max-width:820px;margin:0 0 40px}
+@media (max-width:760px){
+ h1{font-size:32px}.tldr,.gloss,.lag,.res{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}
+ .flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:28px}
+ .cluster{grid-template-columns:1fr}.fan{transform:rotate(90deg)}
+ .bars{grid-template-columns:120px 1fr 32px;font-size:14px}
+ .mock{overflow-x:auto}.mock table{min-width:720px}
+}
+
+/* video-hints */
+.tl{display:grid;gap:14px}
+.tl-row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.tl-lab{font-size:14px;color:var(--ink-2)}.tl-lab b{display:block;font-size:16px;color:var(--ink)}
+.tl-track{display:flex;gap:3px;min-width:0}
+.tl-track.short{width:28%;min-width:120px}
+.tl-seg{border-radius:6px;height:30px;min-width:0}
+.tl-steps{grid-column:2;font-size:13px;color:var(--ink-2);margin-top:-6px}
+.s-text{background:var(--brand-soft)}.s-ok{background:var(--amber-soft);border:1px solid #FDE68A}.s-hand{background:#E2E4EC}.s-auto{background:var(--green-soft);border:1px solid #A7F3D0}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px}
+.code{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0F172A;color:#E2E8F0;border-radius:12px;padding:18px 20px;white-space:pre;overflow-x:auto}
+.code .c-k{color:#93C5FD}.code .c-s{color:#FDE68A}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.st{border:1px solid var(--line);border-radius:14px;padding:18px}
+.st-n{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px}
+.st b{display:block;margin-bottom:6px}.st p{font-size:15px;color:var(--ink-2);margin:0}
+figure.shot{padding:0;overflow:hidden}figure.shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+figure.shot figcaption{padding:0 20px 18px}
+@media (max-width:760px){.tl-row{grid-template-columns:1fr}.tl-track.short{width:28%;min-width:90px}.steps3{grid-template-columns:1fr}.tl-steps{grid-column:1}}
+
+figure.dark{background:#19191B;border-color:#19191B;display:flex;justify-content:center;align-items:center;padding:28px}
+figure.dark img{display:block;max-width:100%;height:auto;border-radius:10px}
+.figwrap figcaption{margin:-2px 0 0;padding:0 4px}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;align-items:start}
+.cover{margin:8px 0 0;border-radius:16px;overflow:hidden;background:#19191B}
+.cover img{display:block;width:100%;height:auto}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<style>
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff;margin:22px 0 10px;-webkit-overflow-scrolling:touch}
+.scroll img{max-width:none;display:block}
+.cap{font-size:14px;color:var(--ink-2);margin:10px 0 6px;max-width:820px}
+.cap b{color:var(--ink)}
+.hint{font-size:13px;color:var(--ink-3);margin:0 0 8px}
+table.cmp{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0 8px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp th{font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+table.cmp td:first-child{font-weight:600;white-space:nowrap}
+.chg{padding-left:20px;max-width:800px}.chg li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Все работы</a>
+<header class="hero">
+  <div class="eyebrow">Нескучные финансы · 2026 · процесс</div>
+  <h1>Карта процесса: как данные клиента попадают на платформу</h1>
+  <p class="lede">У каждого финансового директора своя таблица, а дашбордам нужны одни и те же показатели. Разобрал процесс подключения данных картой процесса-опыта: кто что делает, где ждёт и где процесс может оборваться. Рядом тот же процесс в BPMN.</p>
+  <div class="tldr">
+    <div><b>Роль</b>Продуктовый дизайнер платформы. Карта, описание процесса по шагам, развилки и крайние случаи — мои. Решения о ролях и границах первой версии принимала команда продукта.</div>
+    <div><b>Задача</b>Спроектировать, как финдир подключает учёт клиента к платформе и собирает «канон» — единый набор показателей ОПиУ, ДДС и Баланса.</div>
+    <div><b>Что сделал</b>Три версии карты процесса-опыта за 03–04.12.2026, BPMN-схема, разбор барьеров на реальной таблице клиента и приоритет коннекторов по данным прода.</div>
+    <div><b>Результат</b>Команда договорилась о ролях и убрала лишнее звено с ожиданием. Продукт на стадии прототипа, метрик пока нет.</div>
+  </div>
+</header>
+<div class="cover"><img src="img/home-14.webp" width="1000" height="625" alt="Фрагмент карты процесса-опыта: дорожки финдира, платформы, лидера обещания и учёта клиента"></div>
+
+<section>
+  <div class="kicker">Контекст</div>
+  <h2>У каждого финдира своя таблица</h2>
+  <p>Финансовые директора «Нескучных финансов» ведут учёт клиентов в Google Таблицах, Финтабло, 1С, и каждый собирает таблицу по-своему. Дашборды, «Пульс» и диагноз финансового состояния на платформе требуют одних и тех же показателей.</p>
+  <p>Продукт решил ввести <b>канон</b> — один на клиента стандартный набор показателей, не зависящий от отрасли. В нём 59 кодов: 44 статьи подключает финдир, 15 итогов вроде EBITDA и чистой прибыли платформа считает сама. Данные в канон приходят через <b>коннекторы</b> к учёту клиента. За то, чтобы цифры в каноне были правдой, отвечает «лидер обещания» — роль, которая задаёт стандартный набор.</p>
+  <p>Участников много: финдир, админ платформы, лидер обещания, сама платформа и учёт клиента. Нужно было договориться, кто что делает, где процесс ждёт и где может оборваться.</p>
+</section>
+
+<section>
+  <div class="kicker">Метод</div>
+  <h2>Карта процесса-опыта: BPMN плюс опыт участника</h2>
+  <p>Взял <a href="https://ashapiro.ru/articles/xpm" target="_blank" rel="noopener">карту процесса-опыта Андрея Шапиро</a>. Она описывает процесс дорожками участников и ветвлениями, как BPMN, и добавляет то, чего в BPMN нет: где участник ждёт, какие барьеры ему мешают и какие данные входят и выходят в каждой точке.</p>
+  <table class="cmp">
+    <tr><th>Элемент</th><th>BPMN</th><th>Карта процесса-опыта</th></tr>
+    <tr><td>Участники</td><td>Пулы и дорожки</td><td>Дорожки акторов над линией сервиса и агентов под ней, людей и машин</td></tr>
+    <tr><td>Ветвление</td><td>Шлюзы</td><td>Триггеры-ромбы с вопросом: «у всех строк есть правило?»</td></tr>
+    <tr><td>Передача</td><td>Потоки сообщений</td><td>Вертикальные линии взаимодействия</td></tr>
+    <tr><td>Ожидание</td><td>Промежуточные события</td><td>Пунктир на линии: ожидание и возможный разрыв</td></tr>
+    <tr><td>Опыт</td><td>—</td><td>Барьеры и средства, каналы, вход и выход под каждой точкой</td></tr>
+  </table>
+  <p class="cap">Сопоставление моё. Сам автор метода сравнивает триггеры со шлюзами BPMN и опирается на BPMN-литературу. Своё расширение нотации — строки баз данных внизу карты: кто что пишет и читает.</p>
+</section>
+
+<section>
+  <div class="kicker">Версия 2 · 03.12.2026</div>
+  <h2>Первая карта: строки маппит админ</h2>
+  <p>Финдир — актор над линией сервиса. Админ настраивает коннектор и справочник «строка источника → код канона» заранее, на всех клиентов сразу. Если у строки нет кода, она уходит в очередь в админке, а финдир ждёт.</p>
+  <p class="hint">Карта прокручивается вбок.</p>
+  <div class="scroll"><img src="img/connectors-map-v2.webp" width="2608" height="1193" alt="Карта процесса-опыта версии 2: дорожки финдира, админа платформы, платформы и учёта клиента, 16 точек от настройки коннектора до диагноза"></div>
+  <p class="cap"><b>Карта, версия 2.</b> Пунктир на линии платформы «ожидание кода» — главный барьер: пока админ не назначит код строке, её сумма лежит в «Не сопоставлено». Под точками — каналы, вход и выход, барьеры красным и средства зелёным.</p>
+</section>
+
+<section>
+  <div class="kicker">Версия 3 · 04.12.2026</div>
+  <h2>Админ уходит из процесса, правила настраивает финдир</h2>
+  <p>Карту версии 2 обсудили на созвоне 04.12. Ожидание кода от админа и общий словарь на все клиенты не подходили: таблицы у финдиров разные. Что изменилось:</p>
+  <ul class="chg">
+    <li>Правила подтягивания настраивает финдир под каждого клиента: строку к показателю, главный источник, частоту.</li>
+    <li>Дорожку админа заменила дорожка лидера обещания: он задаёт стандартный набор показателей.</li>
+    <li>Строка без правила и непройденная автопроверка видны финдиру как ошибка прямо в интерфейсе. Очереди в админке и ожидания больше нет.</li>
+    <li>Подтверждение месяца и диагноз вынесены за границы сборки канона: месяц подтверждают в дашбордах, диагноз ставят в блоке «Финсостояние».</li>
+  </ul>
+  <p class="hint">Карта прокручивается вбок.</p>
+  <div class="scroll"><img src="img/connectors-map-v3.webp" width="2158" height="1191" alt="Карта процесса-опыта версии 3: дорожки финдира, платформы, лидера обещания и учёта клиента, 13 точек от стандартного набора до витрин"></div>
+  <p class="cap"><b>Карта, версия 3.</b> Ожидание осталось только там, где от нас не зависит: данные в источнике появляются от раза в час до раза в месяц.</p>
+</section>
+
+<section>
+  <div class="kicker">BPMN</div>
+  <h2>Тот же процесс в BPMN 2.0</h2>
+  <p>Для разработки и аналитиков тот же процесс версии 3 в классической нотации: пул с тремя дорожками, исключающие шлюзы, событие-сообщение о новых данных и поток сообщений с учётом клиента, который здесь чёрный ящик.</p>
+  <p class="hint">Схема прокручивается вбок.</p>
+  <div class="scroll"><img src="img/connectors-bpmn.svg" width="1880" height="640" alt="BPMN-схема: дорожки лидера обещания, финдира и платформы; шлюзы «Правила полные?», «У всех строк есть правило?», «Проверки пройдены?»; пул учёта клиента"></div>
+  <p class="cap"><b>Три петли исправления.</b> Каждая ошибка возвращается к финдиру и сразу видна ему: ошибки настройки, новая строка без показателя, непройденная автопроверка.</p>
+</section>
+
+<section>
+  <div class="kicker">Что дала карта</div>
+  <h2>Решения, которые стали видны на схеме</h2>
+  <div class="principles">
+    <div class="principle"><b>Минус звено с ожиданием</b>Карта показала, где финдир ждёт, пока админ назначит код строке. На созвоне 04.12 правила подтягивания передали финдиру.</div>
+    <div class="principle"><b>Ошибки там, где работают</b>Строка без правила и расхождение в отчётах показываются финдиру по ходу работы, а не копятся в очереди.</div>
+    <div class="principle"><b>Первые коннекторы по данным</b>По реестру на проде (04.12.2026) у 194 из 211 клиентов с заполненным полем отчёты на Google Таблицах и Финтабло — 91,9%. С них и начали, следом 1С: источник у 68 из 153 клиентов.</div>
+  </div>
+  <p class="cap">Расчёт: 194 / 211 = 0,919. Поле «на чём собраны отчёты» заполнено у 211 из 508 клиентов, поэтому доля посчитана по заполненным.</p>
+</section>
+
+<div class="role-recap">
+  <b>Что здесь моё.</b> Выбор метода, три версии карты, перевод решений созвонов на схему, разбор барьеров на реальной таблице клиента, BPMN-схема и описание процесса по шагам с развилками. Решения о ролях и границах первой версии принимала команда продукта.
+</div>
+<p class="disclaimer">Процесс в работе, продукт на стадии прототипа, поэтому метрик эффекта пока нет. 07.12.2026 продукт изменил порядок шагов: финдир сначала выбирает показатель, потом источник. Карту под это ещё не перестраивал. Макеты и прототип на этой странице не показаны.</p>
+<a class="back" href="index.html" style="margin:0 0 48px">← Все работы</a>
+</div>
+</body>
+</html>
