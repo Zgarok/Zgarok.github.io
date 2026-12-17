@@ -150,6 +150,42 @@ table.cmp th{font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-s
 table.cmp td:first-child{font-weight:600;white-space:nowrap}
 .chg{padding-left:20px;max-width:800px}.chg li{margin-bottom:8px}
 </style>
+<style>
+.bleed{width:100vw;margin-left:calc(50% - 50vw);padding:0 24px;box-sizing:border-box}
+.bleed .xwrap{max-width:2200px;margin:0 auto;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+.xmap{--x-fd:#047857;--x-admin:#1D23CD;--x-plat:#475569;--x-3:#94A3B8;--x-edge:#64748B;--x-data:#94A3B8;--x-gw:#B45309;--x-line:#E2E8F0;--x-strong:#CBD5E1;
+ position:relative;width:max-content;isolation:isolate;font-family:Inter,'Golos Text',system-ui,sans-serif;font-size:12px;line-height:1.35}
+.xov{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}
+.xov .xt{font-size:11px;fill:#64748B;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.xg{display:grid}
+.xbg{position:relative;z-index:0;grid-column:1 / -1;border-bottom:1px solid var(--x-line)}
+.xbg.admin,.xbg.lead{background:#F8F9FE}.xbg.plat{background:#F8FAFC}.xbg.src{background:#F1F5F9}
+.xrl{grid-column:1;position:sticky;left:0;z-index:3;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;background:#fff;border-right:1px solid var(--x-strong)}
+.xrl b{font-size:13px;color:#0F172A}.xrl span{font-size:11.5px;color:#64748B}
+.xph{position:relative;z-index:2;margin:10px 4px 6px;padding:5px 8px;border-radius:8px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.xph.a{background:#F8F9FE;color:#1D23CD;border:1px solid #797DE2}.xph.f{background:#ECFDF5;color:#047857;border:1px solid #047857}.xph.r{background:#F1F5F9;color:#1E293B;border:1px solid #CBD5E1}
+.xc{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:28px 6px 10px;min-height:84px;text-align:center}
+.xc.admin,.xc.lead{--lb:#F8F9FE}.xc.plat{--lb:#F8FAFC}.xc.src{--lb:#F1F5F9}.xc.fd{--lb:#fff}
+.xd{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px var(--lb)}
+.xd.h{background:var(--lb);border:2px solid #94A3B8}
+.xd.dia{width:15px;height:15px;border-radius:2px;transform:rotate(45deg);background:#fff;border:2px solid var(--x-gw);margin:1px 0}
+.xn{margin-top:8px;font-size:12.5px;line-height:16px;font-weight:600;color:#0F172A}.xn.q{color:var(--x-gw);font-weight:500}
+.xs{margin-top:2px;font-size:11px;line-height:14px;color:#64748B}
+.xpd{margin:6px 0 0;padding:5px 0 0;border-top:1px solid var(--x-line);text-align:left;width:100%;font-size:11px;line-height:14px}
+.xpd p{margin:2px 0 0;color:#1E293B;max-width:none}.xpd i{font-style:normal;color:#94A3B8}
+.xpd p.bar{color:#B91C1C;margin-top:4px}.xpd p.fix{color:#047857}.xpd p.fix::before{content:"→ "}
+.xsvc{grid-column:1 / -1;position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:0 12px;height:26px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#0F172A;font-weight:600}
+.xsvc::after{content:"";flex:1;border-top:2px solid #0F172A}.xsvc span,.xsep span{position:sticky;left:12px;background:#fff;padding-right:6px}
+.xsep{grid-column:1 / -1;position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:0 12px;height:26px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#64748B;font-weight:500}
+.xsep::after{content:"";flex:1;border-top:2px dashed #CBD5E1}
+.xdbbg{grid-column:1 / -1;border-bottom:1px solid var(--x-line)}
+.xdbl{grid-column:1;position:sticky;left:0;z-index:3;padding:4px 12px;background:#fff;border-right:1px solid var(--x-strong);font-size:12px;font-weight:600;color:#0F172A;display:flex;align-items:center}
+.xdbc{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;height:30px}
+.xchip{font-size:10.5px;line-height:15px;padding:1px 7px;border-radius:100px;font-weight:500;white-space:nowrap}
+.xchip.w{background:#1D23CD;color:#fff}.xchip.r{background:#fff;color:#1D23CD;border:1px solid #797DE2}
+.bleed .bpmn{max-width:1900px;margin:0 auto;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+.bleed .bpmn img{max-width:none;width:100%;min-width:1500px;display:block}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -194,9 +230,10 @@ table.cmp td:first-child{font-weight:600;white-space:nowrap}
   <div class="kicker">Версия 2 · 03.12.2026</div>
   <h2>Первая карта: строки маппит админ</h2>
   <p>Финдир — актор над линией сервиса. Админ настраивает коннектор и справочник «строка источника → код канона» заранее, на всех клиентов сразу. Если у строки нет кода, она уходит в очередь в админке, а финдир ждёт.</p>
-  <p class="hint">Карта прокручивается вбок.</p>
-  <div class="scroll"><img src="img/connectors-map-v2.webp" width="2608" height="1193" alt="Карта процесса-опыта версии 2: дорожки финдира, админа платформы, платформы и учёта клиента, 16 точек от настройки коннектора до диагноза"></div>
-  <p class="cap"><b>Карта, версия 2.</b> Пунктир на линии платформы «ожидание кода» — главный барьер: пока админ не назначит код строке, её сумма лежит в «Не сопоставлено». Под точками — каналы, вход и выход, барьеры красным и средства зелёным.</p>
+  </section>
+<div class="bleed"><div class="xwrap"><div class="xmap" id="xmap2"></div></div></div>
+<section style="padding-top:0">
+  <p class="cap"><b>Карта, версия 2.</b> Пунктир на линии платформы «ожидание кода» — главный барьер: пока админ не назначит код строке, её сумма лежит в «Не сопоставлено». Под каждой точкой её канал, вход и выход, барьер красным и средство зелёным.</p>
 </section>
 
 <section>
@@ -209,8 +246,9 @@ table.cmp td:first-child{font-weight:600;white-space:nowrap}
     <li>Строка без правила и непройденная автопроверка видны финдиру как ошибка прямо в интерфейсе. Очереди в админке и ожидания больше нет.</li>
     <li>Подтверждение месяца и диагноз вынесены за границы сборки канона: месяц подтверждают в дашбордах, диагноз ставят в блоке «Финсостояние».</li>
   </ul>
-  <p class="hint">Карта прокручивается вбок.</p>
-  <div class="scroll"><img src="img/connectors-map-v3.webp" width="2158" height="1191" alt="Карта процесса-опыта версии 3: дорожки финдира, платформы, лидера обещания и учёта клиента, 13 точек от стандартного набора до витрин"></div>
+  </section>
+<div class="bleed"><div class="xwrap"><div class="xmap" id="xmap3"></div></div></div>
+<section style="padding-top:0">
   <p class="cap"><b>Карта, версия 3.</b> Ожидание осталось только там, где от нас не зависит: данные в источнике появляются от раза в час до раза в месяц.</p>
 </section>
 
@@ -218,8 +256,9 @@ table.cmp td:first-child{font-weight:600;white-space:nowrap}
   <div class="kicker">BPMN</div>
   <h2>Тот же процесс в BPMN 2.0</h2>
   <p>Для разработки и аналитиков тот же процесс версии 3 в классической нотации: пул с тремя дорожками, исключающие шлюзы, событие-сообщение о новых данных и поток сообщений с учётом клиента, который здесь чёрный ящик.</p>
-  <p class="hint">Схема прокручивается вбок.</p>
-  <div class="scroll"><img src="img/connectors-bpmn.svg" width="1880" height="640" alt="BPMN-схема: дорожки лидера обещания, финдира и платформы; шлюзы «Правила полные?», «У всех строк есть правило?», «Проверки пройдены?»; пул учёта клиента"></div>
+  </section>
+<div class="bleed"><div class="bpmn"><img src="img/connectors-bpmn.svg" width="1880" height="640" alt="BPMN-схема: дорожки лидера обещания, финдира и платформы; шлюзы «Правила полные?», «У всех строк есть правило?», «Проверки пройдены?»; пул учёта клиента"></div></div>
+<section style="padding-top:0">
   <p class="cap"><b>Три петли исправления.</b> Каждая ошибка возвращается к финдиру и сразу видна ему: ошибки настройки, новая строка без показателя, непройденная автопроверка.</p>
 </section>
 
@@ -240,5 +279,7 @@ table.cmp td:first-child{font-weight:600;white-space:nowrap}
 <p class="disclaimer">Процесс в работе, продукт на стадии прототипа, поэтому метрик эффекта пока нет. 07.12.2026 продукт изменил порядок шагов: финдир сначала выбирает показатель, потом источник. Карту под это ещё не перестраивал. Макеты и прототип на этой странице не показаны.</p>
 <a class="back" href="index.html" style="margin:0 0 48px">← Все работы</a>
 </div>
+<script src="js/connectors-maps-data.js"></script>
+<script src="js/connectors-maps.js"></script>
 </body>
 </html>
