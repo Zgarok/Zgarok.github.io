@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Как я собрал обращения финдиров из четырёх каналов в один реестр с разметкой по темам и ответом автору: 63 обращения свелись к 23 темам, разметка — в день поступления."><link rel="canonical" href="https://zgarok.github.io/case-support-lk.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Сапорт кабинета клиента: из чатов в управляемый процесс — Сергей Степанов"><meta property="og:description" content="Как я собрал обращения финдиров из четырёх каналов в один реестр с разметкой по темам и ответом автору: 63 обращения свелись к 23 темам, разметка — в день поступления."><meta property="og:url" content="https://zgarok.github.io/case-support-lk.html"><meta property="og:image" content="https://zgarok.github.io/img/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Сапорт кабинета клиента: из чатов в управляемый процесс — Сергей Степанов</title>
+<meta name="description" content="Как я собрал обращения финдиров в единую базу, увидел массовость запросов и стал выбирать доработки по охвату, влиянию и сложности: 71 обращение, 16 задач в релизе."><link rel="canonical" href="https://zgarok.github.io/case-support-lk.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Единая база обращений и выбор доработок по массовости — Сергей Степанов"><meta property="og:description" content="Как я собрал обращения финдиров в единую базу, увидел массовость запросов и стал выбирать доработки по охвату, влиянию и сложности: 71 обращение, 16 задач в релизе."><meta property="og:url" content="https://zgarok.github.io/case-support-lk.html"><meta property="og:image" content="https://zgarok.github.io/img/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Единая база обращений и выбор доработок по массовости — Сергей Степанов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -109,232 +109,106 @@ figcaption b{color:var(--ink)}
  .bars{grid-template-columns:120px 1fr 32px;font-size:14px}
  .mock{overflow-x:auto}.mock table{min-width:720px}
 }
+
+figure+p,.formula+p{margin-top:20px}
+.reach{width:100%;border-collapse:collapse;font-size:15px}
+.reach th{text-align:left;font-size:13px;color:var(--ink-3);font-weight:600;padding:0 12px 10px 0;vertical-align:bottom}
+.reach td{padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:middle}
+.reach .t{width:34%}.reach .b{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.reach .b i{display:block;width:calc(var(--n)*18px);flex:none;height:14px;border-radius:0 4px 4px 0;background:#b9bccb}.reach .b i.p{background:var(--brand)}
+.formula{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:20px;margin:20px 0 8px}
+.formula span{border:1px solid var(--brand);background:var(--brand-soft);border-radius:12px;padding:12px 18px}
+.formula small{display:block;font-size:14px;color:var(--ink-2)}
+.dec{display:grid;gap:12px;margin:18px 0}
+.decx{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:20px;font-size:15px}
+.decx b{display:block;font-size:13px;color:var(--ink-3);font-weight:600;margin-bottom:4px}
+@media (max-width:760px){.decx{grid-template-columns:1fr;gap:12px}.reach{font-size:14px}.reach .b i{width:calc(var(--n)*7px)}.reach .t{width:40%}.formula{font-size:17px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <a class="back" href="index.html">← Все работы</a>
-
 <header class="hero">
   <div class="eyebrow">Нескучные финансы · кабинет клиента · сапорт</div>
-  <h1>Как я превратил поток обращений из чатов в управляемый процесс</h1>
-  <p class="lede">Финдиры переносили работу с клиентами на платформу, и обратная связь шла сразу из четырёх каналов. Я собрал её в один реестр с правилами разметки и петлёй обратной связи, и за 12 дней 63 обращения свелись к 23 темам и понятной очереди для дизайна и разработки.</p>
+  <h1>Как я собрал обращения в единую базу и стал выбирать доработки по массовости</h1>
+  <p class="lede">Кабинет клиента — новый большой модуль платформы со множеством разделов: задачи и встречи, цели и управленческие решения, отчёты, инструменты, уведомления. Финдиры массово переезжали в него и переводили туда свои дорожные карты. Просьбы шли в чаты, на почту и в таблицы, и я собрал их в единую базу, чтобы видеть, сколько людей просят об одном и что брать в разработку.</p>
   <div class="tldr">
-    <div><b>Роль</b>Продуктовый дизайнер кабинета клиента. Процесс сапорта выстроил и веду сам, вместе с саппортом и командой разработки.</div>
-    <div><b>Задача</b>Не потерять ни одного обращения во время переезда финдиров на платформу и не превратить каждое в отдельную доработку.</div>
-    <div><b>Что сделал</b>Единый реестр обращений, карточка на каждое, разметка по темам за 2 рабочих дня, правило «копим сигналы», ответ автору и его «ок» до закрытия, ежедневная сводка.</div>
-    <div><b>Результат</b>Время до разметки сократилось с медианы 6 дней до 0–1 дня. Все 11 закрытых обращений закрыты без новых доработок. 38 обращений привязаны к задачам разработки и дизайна.</div>
+    <div><b>Роль</b>Продуктовый дизайнер кабинета клиента. Придумал процесс, запустил его и вёл сам до середины ноября, потом передал коллеге.</div>
+    <div><b>Задача</b>Не терять обращения во время переезда и выбирать доработки по массовости, влиянию и сложности, а не по громкости просьбы.</div>
+    <div><b>Что сделал</b>Единую базу обращений, группировку похожих через чат с ИИ, правило приоритета и правило «копим сигналы».</div>
+    <div><b>Результат</b>71 обращение под контролем. 9 закрыты ответом или договорённостью, без разработки. 16 задач по обращениям вышли в релиз.</div>
   </div>
 </header>
 
 <section>
-  <div class="kicker">Словарь</div>
-  <h2>Четыре термина проекта</h2>
-  <div class="gloss">
-    <div class="g"><span class="gt">ФД</span> — финансовый директор, который ведёт клиентов «Нескучных финансов». Основной автор обращений.</div>
-    <div class="g"><span class="gt">ДК</span> — рабочий документ ФД по клиенту с задачами и встречами. Сейчас его переносят из таблиц в кабинет клиента на платформе.</div>
-    <div class="g"><span class="gt">Реестр переезда</span> — таблица, где ФД отмечают по каждому клиенту, как прошёл перенос ДК, и пишут предложения по платформе.</div>
-    <div class="g"><span class="gt">SUP, ITPLK, UXU</span> — проекты в таск-трекере: обращения, задачи разработки кабинета и задачи UX-дизайна.</div>
-  </div>
-</section>
-
-<section>
-  <div class="kicker">Контекст</div>
-  <h2>Переезд дал всплеск обращений, а каналов было четыре</h2>
-  <p>Кабинет клиента — раздел платформы, где ФД и клиент ведут задачи, встречи, цели и управленческие решения. Когда ФД начали массово переносить туда свои ДК, вопросы и пожелания посыпались сразу отовсюду: личные сообщения и рабочие чаты, почта саппорта, столбец «Предложения» в реестре переезда, заметки самого саппорта.</p>
+  <h2>Обращения приходили отовсюду, общей картины не было</h2>
+  <p>Дорожная карта — это рабочий план по клиенту: задачи, встречи, цели. Раньше финансовый директор (дальше ФД) вёл её в Google Таблицах. Осенью 2026 года карты переносили в кабинет, и просьбы пошли сразу по нескольким каналам.</p>
   <figure>
-    <div class="bars" role="img" aria-label="Источники обращений">
-      <div class="row" title="33 из 63 — 52%"><span class="lab">Чаты и личные сообщения</span><div class="track"><div class="bar" style="width:100%"></div></div><span class="v">33</span></div>
-      <div class="row" title="22 из 63 — 35%"><span class="lab">Реестр переезда</span><div class="track"><div class="bar" style="width:66.7%"></div></div><span class="v">22</span></div>
-      <div class="row" title="7 из 63 — 11%"><span class="lab">Почта саппорта</span><div class="track"><div class="bar" style="width:21.2%"></div></div><span class="v">7</span></div>
-      <div class="row" title="1 из 63 — 2%"><span class="lab">Внутреннее (саппорт)</span><div class="track"><div class="bar" style="width:3%"></div></div><span class="v">1</span></div>
-    </div>
-    <figcaption><b>Откуда пришли 63 обращения за 26.10–06.11.2026.</b> Больше половины пришло в чатах, где сообщение легко теряется в ленте. Треть была спрятана в столбце реестра переезда, который читает другой продакт и по другой задаче.</figcaption>
+    <div class="bars" role="img" aria-label="Каналы: чаты 34, реестр переезда 22, почта 12, саппорт и трекер 3"><div class="row"><span class="lab">Чаты и личные сообщения</span><div class="track"><div class="bar" style="width:100.0%"></div></div><span class="v">34</span></div><div class="row"><span class="lab">Реестр переезда</span><div class="track"><div class="bar" style="width:64.7%"></div></div><span class="v">22</span></div><div class="row"><span class="lab">Почта саппорта</span><div class="track"><div class="bar" style="width:35.3%"></div></div><span class="v">12</span></div><div class="row"><span class="lab">Саппорт и трекер</span><div class="track"><div class="bar" style="width:8.8%"></div></div><span class="v">3</span></div></div>
+    <figcaption><b>Откуда пришло 71 обращение за 20.10–20.11.2026.</b> Почти половина пришла в чатах, где сообщение легко теряется. Ещё 22 лежали в таблице, которую вёл другой продакт для другой задачи.</figcaption>
   </figure>
-  <div class="metrics">
-    <div class="metric"><div class="n">63</div><div class="l">обращения за 12 дней</div></div>
-    <div class="metric"><div class="n">21</div><div class="l">автор, в основном ФД</div></div>
-    <div class="metric"><div class="n">4</div><div class="l">канала, откуда они приходили</div></div>
-    <div class="metric"><div class="n">39</div><div class="l">обращений про один раздел: задачи и встречи</div></div>
-  </div>
+  <p>Пока просьбы лежат в разных местах, каждая выглядит единственной. Непонятно, это мнение одного человека или проблема многих, поэтому выбрать первую доработку не на чем.</p>
 </section>
 
 <section>
-  <div class="kicker">Проблема</div>
-  <h2>Каждое сообщение выглядело как отдельная доработка</h2>
-  <p>Один и тот же запрос приходил от разных ФД разными словами. Например, «уведомлений слишком много» написали семь человек, и почти каждый предлагал своё решение: отключить по клиенту, отключить на время переезда, разделить уведомления по ДК и по платформе. Если ставить задачу на каждое сообщение, бэклог заполнится дублями, а разработка будет делать то, что через неделю перестанет быть нужным.</p>
-  <p>Вторая часть проблемы — обратная сторона. ФД не видели, что стало с их сообщением, и задавали вопрос повторно или обсуждали интерфейс друг с другом в чатах.</p>
-  <div class="callout warn"><b>Ограничение.</b> Переезд временный: часть боли (например, шквал напоминаний о просроченных задачах, перенесённых из старых ДК) уйдёт сама после его окончания. Поэтому важно было отделять временный шум от настоящих проблем интерфейса.</div>
-</section>
-
-<section>
-  <div class="kicker">Решение</div>
-  <h2>Один вход, разметка по темам и обязательный ответ автору</h2>
+  <h2>Единая база: одна просьба, одна строка, один статус</h2>
   <figure>
     <div class="flow">
-      <div class="col">
-        <h4>Каналы</h4>
-        <div class="node">Чаты и ЛС <span class="c">33</span></div>
-        <div class="node">Реестр переезда <span class="c">22</span></div>
-        <div class="node">Почта саппорта <span class="c">7</span></div>
-        <div class="node">Саппорт <span class="c">1</span></div>
-      </div>
+      <div class="col"><h4>Каналы</h4><div class="node">Чаты <span class="c">34</span></div><div class="node">Реестр переезда <span class="c">22</span></div><div class="node">Почта <span class="c">12</span></div><div class="node">Саппорт <span class="c">3</span></div></div>
       <div class="arrow">→</div>
-      <div class="col">
-        <h4>Один вход</h4>
-        <div class="node main"><b>Реестр обращений</b><br>строка на каждое: дата, раздел, автор, текст, тип, источник, статус, тема</div>
-        <div class="node main"><b>Карточка в SUP</b><br>одна на обращение, со ссылкой на строку реестра</div>
-      </div>
+      <div class="col"><h4>Единая база</h4><div class="node main"><b>Строка в реестре</b><br>кто, когда, о чём, тема, статус, ответ автора</div><div class="node main"><b>Карточка в трекере</b><br>связана с задачей дизайна или разработки</div></div>
       <div class="arrow">→</div>
-      <div class="col">
-        <h4>Разметка ≤ 2 раб. дней</h4>
-        <div class="node">Тип: <b>Feature</b> 39 · <b>Bug</b> 12 · <b>Research</b> 12</div>
-        <div class="node">Тема: 63 обращения → <b>23</b> темы</div>
-        <div class="node">Связь с задачами ITPLK / UXU</div>
-      </div>
+      <div class="col"><h4>Чат с ИИ</h4><div class="node">Находит похожие обращения</div><div class="node">Предлагает тему и связь с задачей</div><div class="node ok"><b>Я подтверждаю</b> или исправляю</div></div>
       <div class="arrow">→</div>
-      <div class="col">
-        <h4>Куда ушло (на 06.11)</h4>
-        <div class="node">Передано в разработку <span class="c">19</span></div>
-        <div class="node">Дизайн <span class="c">12</span></div>
-        <div class="node">Уточнение у автора <span class="c">11</span></div>
-        <div class="node">Готовим задачу <span class="c">5</span></div>
-        <div class="node">Пауза, копим сигналы <span class="c">5</span></div>
-        <div class="node ok">Готово, автор подтвердил <span class="c">11</span></div>
-      </div>
+      <div class="col"><h4>Решение</h4><div class="node">Одна задача на всех</div><div class="node">Договориться с автором</div><div class="node">Копить сигналы</div></div>
     </div>
-    <div class="loop">↺ <b>Петля обратной связи:</b> дизайн → согласование → задачи на фронт и бэк → я пишу автору → «ок» от ФД → только тогда «Готово». Дата подтверждения автором фиксируется в отдельном столбце.</div>
-    <figcaption><b>Схема процесса и где сейчас 63 обращения.</b> «Передано в разработку» объединяет статусы «Передано (выдана задача)» — 17 и «В разработке» — 2.</figcaption>
+    <figcaption><b>Путь обращения.</b> ИИ предлагает, решаю я: без моего подтверждения он ничего не меняет ни в базе, ни в трекере.</figcaption>
   </figure>
+  <p>Похожие обращения я не склеивал в одну карточку. У каждого автора остаётся свой статус и свой ответ, а объединяет их общая тема и общая задача. Так видно и массовость, и конкретного человека, которому нужно ответить.</p>
+  <p>В первые дни работы базы новые обращения получали тему в день поступления или на следующий.</p>
+</section>
 
-  <h3>Принципы, на которых держится процесс</h3>
-  <div class="principles">
-    <div class="principle"><b>1. Одно обращение — одна карточка, объединяем только на разработке</b>Дубли не склеиваются при приёме: у каждого автора своя карточка, свой статус и свой ответ. Обращения объединяются в одну задачу, когда тема уходит в дизайн или разработку.</div>
-    <div class="principle"><b>2. Сначала уточнить, потом ставить задачу</b>Формулировки вроде «очень неудобно, много кнопок» или «детализировать отрасль» не превращаются в задачу как есть. Я пишу автору и спрашиваю, какое действие долгое и где именно. На 06.11 в уточнении 11 обращений.</div>
-    <div class="principle"><b>3. Копим сигналы: задача появляется на третьем обращении</b>Если запрос пришёл от одного-двух ФД и есть обходной путь, тема ставится на паузу с пометкой. Пример: поле «Результат» во встрече попросили два ФД из трёх нужных, свободный тип встречи — тоже два.</div>
-    <div class="principle"><b>4. Отделять временный шум от проблемы</b>Жалобы на напоминания о просроченных задачах на время переезда поставлены на паузу до 15.11, а постоянная часть (не слать уведомления в выходные) ушла одной задачей на бэкенд.</div>
-    <div class="principle"><b>5. Интерфейс вместо инструкции</b>На просьбу о видеоинструкции по кабинету решение — не писать инструкцию, а собирать вопросы и дорабатывать интерфейс, чтобы он был понятен без неё.</div>
+<section>
+  <h2>Массовость считаю по людям, а не по сообщениям</h2>
+  <p>Больше всего сообщений было про встречи и про фильтры, по девять. Но фильтры просили четыре человека, а структуру встречи шесть. Шум уведомлений по сообщениям только третий, а по людям делит первое место.</p>
+  <figure>
+    <table class="reach"><thead><tr><th>Тема</th><th>Сколько ФД просят</th><th>Сколько обращений</th></tr></thead><tbody><tr><td class="t">Структура встречи</td><td><div class="b"><i class="p" style="--n:6"></i>6</div></td><td><div class="b"><i style="--n:9"></i>9</div></td></tr><tr><td class="t">Шум уведомлений</td><td><div class="b"><i class="p" style="--n:6"></i>6</div></td><td><div class="b"><i style="--n:7"></i>7</div></td></tr><tr><td class="t">Ответственные и участники</td><td><div class="b"><i class="p" style="--n:5"></i>5</div></td><td><div class="b"><i style="--n:6"></i>6</div></td></tr><tr><td class="t">Статусы, фильтры, сортировка</td><td><div class="b"><i class="p" style="--n:4"></i>4</div></td><td><div class="b"><i style="--n:9"></i>9</div></td></tr><tr><td class="t">Инструкция и ИИ-коннектор</td><td><div class="b"><i class="p" style="--n:4"></i>4</div></td><td><div class="b"><i style="--n:4"></i>4</div></td></tr><tr><td class="t">Цели и управленческие решения</td><td><div class="b"><i class="p" style="--n:3"></i>3</div></td><td><div class="b"><i style="--n:6"></i>6</div></td></tr><tr><td class="t">Базовое редактирование</td><td><div class="b"><i class="p" style="--n:3"></i>3</div></td><td><div class="b"><i style="--n:3"></i>3</div></td></tr></tbody></table>
+    <figcaption><b>Семь самых крупных тем из 29.</b> Если считать сообщения, очередь определяет самый активный автор. Если считать людей, видно, у скольких болит.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Приоритет: скольким поможем и какой ценой</h2>
+  <div class="formula"><span>Массовость<small>сколько разных ФД</small></span>×<span>Влияние<small>мешает работать или просто неудобно</small></span>÷<span>Сложность<small>усилия команды</small></span></div>
+  <p>Главные критерии здесь массовость и сложность. Влияние нужно как поправка: без него мелкое удобство для пятерых обгонит проблему, из-за которой один человек не может работать. Баги, которые блокируют работу, идут вне очереди.</p>
+  <p>Для новых функций действует правило «копим сигналы»: задачу ставим, когда просят три разных ФД. До этого просьба не теряется, а ждёт в базе со счётчиком.</p>
+  <h3>Как это сработало на четырёх просьбах</h3>
+  <div class="dec">
+    <div class="decx"><div><b>Что просили</b>Убрать посторонних из списка ответственных. <strong>4 ФД</strong>, из трёх разных каналов.</div><div><b>Что решил</b>Свести в одну задачу: просят многие, а серверная часть, как выяснилось, уже готова.</div><div><b>Чем кончилось</b>Релиз 13.11: одна доработка на четыре обращения.</div></div>
+    <div class="decx"><div><b>Что просили</b>Свои типы встреч вместо двух готовых. <strong>3 ФД</strong>.</div><div><b>Что решил</b>Сначала пауза и «копим сигналы»: у ФД был обходной путь.</div><div><b>Чем кончилось</b>После трёх просьб вошло в общую задачу по встречам. Релиз 15.12.</div></div>
+    <div class="decx"><div><b>Что просили</b>Указывать в задачах и встречах людей без доступа к кабинету. <strong>2 ФД</strong>.</div><div><b>Что решил</b>Сначала не делать: предложил писать такого человека в комментарии. Один ФД согласился, второй остался при своей просьбе.</div><div><b>Чем кончилось</b>Решение пересмотрели, релиз 15.12. Достаточно ввести ФИО, а почту и доступ можно добавить позже.</div></div>
+    <div class="decx"><div><b>Что просили</b>Меньше уведомлений. <strong>6 ФД</strong> и саппорт.</div><div><b>Что решил</b>Отделить временный шум переезда от постоянного. Постоянное: не писать в выходные.</div><div><b>Чем кончилось</b>Семь обращений сведены в общую задачу. В релиз она пока не вышла.</div></div>
   </div>
-
-  <figure>
-    <div class="mock">
-      <div class="bar"><i></i><i></i><i></i><span class="url">Реестр обращений · лист «Обращения»</span></div>
-      <table>
-        <tr><th>Дата</th><th>SUP</th><th>Обращение</th><th>Тип</th><th>Откуда</th><th>Статус</th><th>Тема</th><th>Задачи</th><th>Проверено автором</th></tr>
-        <tr><td>04.11</td><td>SUP-460</td><td>При выборе ответственного виден список посторонних людей</td><td>Bug</td><td>Чат</td><td><span class="pill p-dev">Передано в разработку</span></td><td>Ответственные и участники</td><td>ITPLK-405</td><td>—</td></tr>
-        <tr><td>04.11</td><td>SUP-452</td><td>Можно ли отключать напоминания по отдельному клиенту</td><td>Feature</td><td>Реестр переезда</td><td><span class="pill p-ok">Готово</span></td><td>Шум уведомлений</td><td>ITPLK-421</td><td>05.11, без доработки</td></tr>
-        <tr><td>05.11</td><td>SUP-495</td><td>Очень неудобно, много кнопок, нет видимости связей</td><td>Research</td><td>Реестр переезда</td><td><span class="pill p-q">Уточнение у автора</span></td><td>Удобство работы</td><td>—</td><td>—</td></tr>
-      </table>
-    </div>
-    <figcaption><b>Строки реестра обращений.</b> Тексты сокращены. В реальной таблице 13 столбцов, в том числе комментарий с историей переписки с автором и дата разметки.</figcaption>
-  </figure>
 </section>
 
 <section>
-  <div class="kicker">Темы</div>
-  <h2>63 обращения — это 23 темы, и пять из них дают почти 60% потока</h2>
-  <figure>
-    <div class="bars" role="img" aria-label="Обращения по темам">
-      <div class="row"><span class="lab">Статусы, фильтры, сортировка</span><div class="track"><div class="bar" style="width:75.0%"></div></div><span class="v">9</span></div>
-      <div class="row"><span class="lab">Структура встречи</span><div class="track"><div class="bar" style="width:66.7%"></div></div><span class="v">8</span></div>
-      <div class="row"><span class="lab">Шум уведомлений</span><div class="track"><div class="bar" style="width:58.3%"></div></div><span class="v">7</span></div>
-      <div class="row"><span class="lab">Ответственные и участники</span><div class="track"><div class="bar" style="width:58.3%"></div></div><span class="v">7</span></div>
-      <div class="row"><span class="lab">Цели и управленческие решения</span><div class="track"><div class="bar" style="width:50.0%"></div></div><span class="v">6</span></div>
-      <div class="row"><span class="lab">Базовое редактирование</span><div class="track"><div class="bar muted" style="width:25.0%"></div></div><span class="v">3</span></div>
-      <div class="row"><span class="lab">Инструкция и MCP</span><div class="track"><div class="bar muted" style="width:25.0%"></div></div><span class="v">3</span></div>
-      <div class="row"><span class="lab">4 темы по 2 обращения</span><div class="track"><div class="bar muted" style="width:66.7%"></div></div><span class="v">8</span></div>
-      <div class="row"><span class="lab">12 тем по 1 обращению</span><div class="track"><div class="bar muted" style="width:100.0%"></div></div><span class="v">12</span></div>
-    </div>
-    <figcaption><b>Распределение по темам.</b> Пять крупных тем (фиолетовые) — 37 обращений из 63. Хвост из одиночных обращений — кандидаты в «копим сигналы» или в уточнение, а не в разработку. Последние две строки — группы тем, а не отдельные темы.</figcaption>
-  </figure>
-
-  <h3>Как это работает на одной теме</h3>
-  <figure>
-    <div class="cluster">
-      <div class="reqs">
-        <div class="req">При выборе ответственных выходит весь список ФД, а не те, кто прикреплён к клиенту<i>чат · баг</i></div>
-        <div class="req">Виден список посторонних людей, должны быть только пользователи кабинета<i>чат · баг</i></div>
-        <div class="req">При выборе участников встречи выходит вся база<i>почта саппорта · баг</i></div>
-        <div class="req">При добавлении задачи выходят все ответственные, а нужны только те, кто работает с клиентом<i>реестр переезда · баг</i></div>
-        <div class="req">Не все ответственные со стороны клиента подключены к кабинету, хочу назначать их без почты<i>чат и саппорт · 2 сообщения одного ФД</i></div>
-        <div class="req">Указывать ответственными и участниками сотрудников без доступа к кабинету<i>чат</i></div>
-      </div>
-      <div class="fan">→</div>
-      <div class="outs">
-        <div class="out dev"><b>4 обращения → 1 задача</b><br>ITPLK-405: в списке ответственных и участников только люди, привязанные к кабинету клиента.</div>
-        <div class="out ok"><b>2 закрыты договорённостью</b><br>Ответственный всегда зарегистрирован на платформе, чтобы ФД получал уведомления и мог контролировать задачу. Человека клиента без доступа указываем в комментарии. ФД согласилась, доработка не понадобилась.</div>
-        <div class="out pause"><b>1 в уточнении</b><br>Тот же запрос про людей без доступа от другого ФД. Написал автору за уточнением, ждём ответа.</div>
-      </div>
-    </div>
-    <figcaption><b>Тема «Ответственные и участники»: 7 обращений от 5 ФД.</b> Внутри одной темы оказались два противоположных запроса: сузить список (это баг, его чинит одна задача) и, наоборот, добавить в него людей без доступа. Второй запрос решён договорённостью с ФД, а не доработкой. Статусы на 06.11.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <div class="kicker">Скорость</div>
-  <h2>От шести дней ожидания к разметке в тот же день</h2>
-  <p>Реестр заработал 04.11. Обращения, которые пришли раньше, в этот день разметили одной пачкой. Сравнение показывает, сколько дней проходило от обращения до разметки до и после запуска.</p>
-  <figure>
-    <div class="lag">
-      <div class="lagbox">
-        <div class="kicker">До запуска · 22 обращения</div>
-        <div class="big">6 дней</div>
-        <div style="font-size:14px;color:var(--ink-2)">медиана, разброс 1–9 дней</div>
-        <div class="dots" aria-label="22 обращения: 1 — 1 день, 8 — 2 дня, 4 — 6 дней, 2 — 8 дней, 7 — 9 дней">
-          <span class="dot d1" title="1 день"></span>
-          <span class="dot d2" title="2 дня"></span><span class="dot d2" title="2 дня"></span><span class="dot d2" title="2 дня"></span><span class="dot d2" title="2 дня"></span><span class="dot d2" title="2 дня"></span><span class="dot d2" title="2 дня"></span><span class="dot d2" title="2 дня"></span><span class="dot d2" title="2 дня"></span>
-          <span class="dot d6" title="6 дней"></span><span class="dot d6" title="6 дней"></span><span class="dot d6" title="6 дней"></span><span class="dot d6" title="6 дней"></span>
-          <span class="dot d8" title="8 дней"></span><span class="dot d8" title="8 дней"></span>
-          <span class="dot d9" title="9 дней"></span><span class="dot d9" title="9 дней"></span><span class="dot d9" title="9 дней"></span><span class="dot d9" title="9 дней"></span><span class="dot d9" title="9 дней"></span><span class="dot d9" title="9 дней"></span><span class="dot d9" title="9 дней"></span>
-        </div>
-      </div>
-      <div class="lagbox">
-        <div class="kicker">После запуска · 41 обращение</div>
-        <div class="big" style="color:var(--green)">0–1 день</div>
-        <div style="font-size:14px;color:var(--ink-2)">25 в день поступления, 16 на следующий день</div>
-        <div class="dots" aria-label="41 обращение: 25 — в тот же день, 16 — на следующий">
-          <span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span><span class="dot d0"></span>
-          <span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span><span class="dot d1"></span>
-        </div>
-      </div>
-    </div>
-    <div class="legend" style="margin-top:12px">
-      <span><i class="dot d0"></i>0 дней</span><span><i class="dot d1"></i>1 день</span><span><i class="dot d2"></i>2 дня</span><span><i class="dot d6"></i>6 дней</span><span><i class="dot d8"></i>8 дней</span><span><i class="dot d9"></i>9 дней</span>
-    </div>
-    <figcaption><b>Каждая клетка — одно обращение.</b> Дни календарные, от даты обращения до даты разметки в реестре. Срок разметки по правилам процесса — 2 рабочих дня, после запуска его ни разу не превысили.</figcaption>
-  </figure>
-
-  <h3>Ежедневная сводка вместо ручной сверки</h3>
-  <p>Источников три: реестр обращений, доска SUP в трекере и реестр переезда. Сверять их руками каждый день долго, поэтому сводку собирает ИИ-агент по команде «сводка». Он показывает новые обращения и кандидатов из реестра переезда, просроченную разметку, расхождения статусов между таблицей и карточками, движение задач разработки и список ФД, которым пора написать за «ок». Агент только читает: любое изменение в таблице или трекере делается после моего подтверждения. Дашборд по обращениям обновляется из реестра сам.</p>
-</section>
-
-<section>
-  <div class="kicker">Результаты</div>
-  <h2>Что изменилось за первые дни</h2>
+  <h2>Что получилось</h2>
   <div class="res">
-    <div class="r-card"><div class="big">0–1 день</div><p>до разметки обращения после запуска процесса вместо медианы 6 дней до него.</p></div>
-    <div class="r-card"><div class="big">11 из 11</div><p>закрытых обращений закрыты без новой доработки: ответом, договорённостью с автором или после того, как ФД разобрался сам. Каждое подтверждено автором.</p></div>
-    <div class="r-card"><div class="big">63 → 23</div><p>обращения сведены в темы. 38 обращений привязаны к задачам разработки и дизайна, а не размножены в бэклоге.</p></div>
+    <div class="r-card"><div class="big">9 из 71</div><p>обращений закрыты без разработки: ответом, договорённостью или автор сам снял запрос.</p></div>
+    <div class="r-card"><div class="big">16 задач</div><p>по этим обращениям вышли в релиз к 15 декабря.</p></div>
+    <div class="r-card"><div class="big">≈ 20 дней</div><p>медиана от первого обращения до релиза. Разброс от 1 до 56 дней.</p></div>
   </div>
-  <figure>
-    <div class="bars" role="img" aria-label="Статусы обращений на 06.11">
-      <div class="row"><span class="lab">Передано в разработку</span><div class="track"><div class="bar" style="width:100%"></div></div><span class="v">19</span></div>
-      <div class="row"><span class="lab">Дизайн</span><div class="track"><div class="bar" style="width:63.2%"></div></div><span class="v">12</span></div>
-      <div class="row"><span class="lab">Уточнение у автора</span><div class="track"><div class="bar muted" style="width:57.9%"></div></div><span class="v">11</span></div>
-      <div class="row"><span class="lab">Готово, подтверждено автором</span><div class="track"><div class="bar ok" style="width:57.9%"></div></div><span class="v">11</span></div>
-      <div class="row"><span class="lab">Готовим задачу</span><div class="track"><div class="bar muted" style="width:26.3%"></div></div><span class="v">5</span></div>
-      <div class="row"><span class="lab">Пауза, копим сигналы</span><div class="track"><div class="bar muted" style="width:26.3%"></div></div><span class="v">5</span></div>
-    </div>
-    <figcaption><b>Статусы всех 63 обращений на 06.11.2026.</b> У каждого обращения есть статус и следующий шаг, ни одно не висит без разметки.</figcaption>
-  </figure>
-  <div class="callout">Главный эффект не в скорости, а в том, что разработка получает темы, а не сообщения. Одна задача закрывает запрос нескольких ФД, а временные или уже решённые просьбы до разработки не доходят.</div>
+  <p>Десять задач поставили, пока процесс вёл я, ещё шесть после того, как я передал саппорт коллеге. Процесс продолжил работать без меня: свои типы встреч и людей без доступа довела до релиза уже она.</p>
+  <p>Ещё три обращения сначала закрыли без разработки, но потом доработку всё же сделали. Отказ здесь не окончательный: просьба остаётся в базе, и к ней можно вернуться.</p>
+  <div class="callout warn"><b>Что не доработано.</b> По правилам обращение закрыто, когда автор проверил результат. У восьми обращений из релиза 13 ноября такой отметки пока нет. Обратная связь до решения работала, а после релиза держалась на памяти. Сейчас я бы сделал напоминание автору частью релиза.</div>
 </section>
 
-<div class="role-recap">
-  <b>Что здесь моё.</b> Придумал и запустил процесс: структуру реестра, правила разметки и срок, правило «копим сигналы», петлю «ответ автору → ок». Сам размечаю обращения, переписываюсь с ФД за уточнениями, решаю, что идёт в дизайн, что в разработку, а что закрывается договорённостью. Настроил ежедневную сводку и дашборд.
+<section>
+  <h2>Что здесь моё</h2>
+  <p>Придумал структуру базы, правила разметки, приоритета и «копим сигналы». Настроил работу с ИИ через чат. Сам разбирал обращения, переписывался с ФД, решал, что идёт в дизайн и разработку, а что закрываем договорённостью, и ставил часть задач разработке. Часть макетов нарисовал сам, часть сделал второй дизайнер. Код писали разработчики, скорость релизов — их заслуга.</p>
+</section>
+<a class="back" href="index.html" style="margin:28px 0 48px">← Все работы</a>
 </div>
-<p class="disclaimer">Данные — реестр обращений по кабинету клиента за 26.10–06.11.2026, 63 строки. Это первые дни работы процесса, долгосрочных метрик пока нет. Имена ФД, клиентов и сотрудников скрыты, тексты обращений сокращены. Медиана «до запуска» отражает ожидание до старта реестра 04.11, а не скорость прежней работы саппорта.</p>
-<a class="back" href="index.html" style="margin:0 0 48px">← Все работы</a>
-</div>
+
 </body>
 </html>
