@@ -1,0 +1,10 @@
+{
+  "name": "canon-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": { "TOTAL_USD": "15", "DAY_USD": "3" },
+  "durable_objects": { "bindings": [{ "name": "BUDGET", "class_name": "Budget" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Budget"] }],
+  "observability": { "enabled": false }
+}

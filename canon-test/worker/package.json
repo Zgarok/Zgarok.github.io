@@ -1,0 +1,15 @@
+{
+  "name": "canon-ai",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
+  "dependencies": { "@anthropic-ai/sdk": "1.24.0" },
+  "devDependencies": { "wrangler": "4.176.2" },
+  "cloudflare": {
+    "bindings": {
+      "ANTHROPIC_API_KEY": { "description": "Ключ Claude API. Хранится как секрет Cloudflare, на страницу и в код не попадает." },
+      "TOTAL_USD": { "description": "Сколько долларов можно потратить всего. Дальше ИИ выключается, правила работают." },
+      "DAY_USD": { "description": "Сколько долларов можно потратить за сутки." }
+    }
+  }
+}
