@@ -134,7 +134,7 @@ footer{padding-block:48px 72px;color:var(--muted);font-size:14px}
 .more .figure{max-width:none;padding-inline:0}
 .more .proto{border-radius:12px;overflow:hidden}
 .more.big[open]{width:min(1240px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
-.cover-pic{display:block;width:100%;height:auto;border-radius:16px;background:#C4E0E8}
+.cover-pic{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
 .cover-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
 </style>
 </head>
@@ -160,8 +160,8 @@ footer{padding-block:48px 72px;color:var(--muted);font-size:14px}
 
 <main>
 <div class="wide">
-  <video class="cover-pic" src="video/cabinet.mp4?v=2" poster="img/cases/960/cabinet-ui.jpg?v=2" width="960" height="600" autoplay muted loop playsinline preload="metadata" aria-label="Кабинет клиента: финдиректор создаёт задачу одной строкой"></video>
-  <p class="cover-note">Запись прототипа. <a href="nf-client-cabinet/" target="_blank" rel="noopener">Открыть живой прототип ↗</a></p>
+  <video class="cover-pic" src="video/cabinet-case.mp4" poster="img/cabinet-case.jpg" width="1920" height="1200" autoplay muted loop playsinline controls preload="metadata" aria-label="Запись прототипа: финдиректор создаёт задачу, открывает её, меняет статус, добавляет чек-лист, фильтрует список и удаляет задачу"></video>
+  <p class="cover-note">Создание задачи, карточка, чек-лист, фильтр и удаление. <a href="nf-client-cabinet/" target="_blank" rel="noopener">Открыть живой прототип ↗</a></p>
 </div>
 
 <section class="wrap">
@@ -590,6 +590,8 @@ footer{padding-block:48px 72px;color:var(--muted);font-size:14px}
 
 <script>
 (function(){
+  var film = document.querySelector('.cover-pic');
+  if (film && matchMedia('(prefers-reduced-motion: reduce)').matches) { film.removeAttribute('autoplay'); film.pause(); }
   function fit(){
     document.querySelectorAll('.scheme').forEach(function(el){
       var w = +el.dataset.w, h = +el.dataset.h, inner = el.firstElementChild;
