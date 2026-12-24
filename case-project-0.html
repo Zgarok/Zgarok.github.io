@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Как я собрал дизайн-систему Project 0 с нуля сразу в коде: 125 токенов со светлой и тёмной темой, 75 компонентов, описание каждого и Storybook, который публикуется сам."><link rel="canonical" href="https://zgarok.github.io/case-project-0.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Project 0: дизайн-система с нуля сразу в коде — Сергей Степанов"><meta property="og:description" content="Как я собрал дизайн-систему Project 0 с нуля сразу в коде: 125 токенов со светлой и тёмной темой, 75 компонентов, описание каждого и Storybook, который публикуется сам."><meta property="og:url" content="https://zgarok.github.io/case-project-0.html"><meta property="og:image" content="https://zgarok.github.io/img/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Project 0: дизайн-система с нуля сразу в коде — Сергей Степанов</title>
+<meta name="description" content="Собрал систему с нуля: 125 токенов и 75 компонентов. Меняю цвет в одном файле, и он обновляется везде."><link rel="canonical" href="https://zgarok.github.io/case-project-0.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Project 0: дизайн-система сразу в коде — Сергей Степанов"><meta property="og:description" content="Собрал систему с нуля: 125 токенов и 75 компонентов. Меняю цвет в одном файле, и он обновляется везде."><meta property="og:url" content="https://zgarok.github.io/case-project-0.html"><meta property="og:image" content="https://zgarok.github.io/img/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Project 0: дизайн-система сразу в коде — Сергей Степанов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -120,6 +120,12 @@ code{font-family:'Roboto Mono',ui-monospace,monospace;font-size:.88em;background
 .doc h5{margin:0 0 8px;font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
 .doc ul{margin:0;padding-left:18px}
 @media (max-width:760px){.two{grid-template-columns:1fr}.pipe{flex-direction:column}.pipe .arrow{transform:rotate(90deg);height:20px}}
+
+.more{border:1px solid var(--line);border-radius:14px;margin:12px 0}
+.more>summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--brand,#1D23CD);list-style-position:inside}
+.more>summary:focus-visible{outline:2px solid var(--brand,#1D23CD);outline-offset:2px;border-radius:14px}
+.more-in{padding:0 20px 20px;overflow-x:auto}
+.more-in>:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -128,26 +134,24 @@ code{font-family:'Roboto Mono',ui-monospace,monospace;font-size:.88em;background
 
 <header class="hero">
   <div class="eyebrow">Project 0 · собственная дизайн-система · 2026</div>
-  <h1>Дизайн-система с нуля сразу в коде: от токенов до Storybook</h1>
-  <p class="lede">Я хотел научиться вести компоненты дизайн-системы не только в Figma, но и в Storybook и в коде. Поэтому собрал свою систему так, как её получает разработчик: токены в одном файле, компоненты на React, описание каждого и Storybook, который публикуется сам после каждого изменения.</p>
+  <h1>Дизайн-система, которую разработчик берёт сразу из кода</h1>
+  <p class="lede">Собрал систему с нуля: 125 токенов и 75 компонентов. Меняю цвет в одном файле, и он обновляется везде.</p>
   <div class="tldr">
-    <div><b>Роль</b>Автор системы. Решения по токенам, структуре, документации и приёмке мои. Код писался вместе с ИИ-агентом Claude Code, каждый компонент я проверял вручную.</div>
-    <div><b>Задача</b>Пройти весь путь дизайн-системы самому: от названий токенов до компонента, который разработчик берёт из репозитория, а не перерисовывает из макета.</div>
-    <div><b>Что сделал</b>125 токенов в формате W3C со светлой и тёмной темой, 75 компонентов в пяти слоях, 74 описания компонентов, генерацию историй и автопубликацию Storybook.</div>
-    <div><b>Результат</b>Работающий <a href="https://zgarok.github.io/project-0/">Storybook ↗</a> с 230 историями и переключателем Light / Dark / System. Первая версия и вторая итерация опубликованы 31 октября и 1 ноября 2026.</div>
+    <div><b>Роль</b>Автор системы. Код писал ИИ-агент Claude Code по моим постановкам, каждый компонент проверял я.</div>
+    <div><b>Что сделал я</b>Названия токенов, две темы, проверку контраста, правила описания и приёмку компонентов.</div>
+    <div><b>Польза для команды</b>Разработчик берёт готовый компонент, а не перерисовывает его из макета.</div>
+    <div><b>Результат</b>Работающий <a href="https://zgarok.github.io/project-0/">Storybook ↗</a> со светлой и тёмной темой.</div>
   </div>
 </header>
 
 <section>
-  <div class="kicker">Масштаб</div>
-  <h2>Что внутри системы</h2>
+  <div class="kicker">Польза</div>
+  <h2>Дизайнер принимает решения, а не перерисовывает кнопки</h2>
   <div class="metrics">
-    <div class="metric"><div class="n">125</div><div class="l">токенов в одном файле, у цветов значения для двух тем</div></div>
-    <div class="metric"><div class="n">75</div><div class="l">компонентов: от кнопки до панели трассировки агентов</div></div>
-    <div class="metric"><div class="n">230</div><div class="l">историй в Storybook, у каждого компонента своя страница</div></div>
-    <div class="metric"><div class="n">74</div><div class="l">описания компонентов: когда использовать, токены, состояния</div></div>
+    <div class="metric"><div class="n">125</div><div class="l">токенов в одном файле для светлой и тёмной темы</div></div>
+    <div class="metric"><div class="n">75</div><div class="l">компонентов: от кнопки до экранов для ИИ-агентов</div></div>
   </div>
-  <p>Цифры посчитаны по репозиторию <a href="https://github.com/Zgarok/project-0">Zgarok/project-0 ↗</a> и по собранному Storybook. Кроме компонентов, в системе 78 иконок из Tabler Icons и 20 логотипов сервисов, у каждого логотипа записан источник.</p>
+  <p>Если система начинается с токенов и описаний, ИИ быстро собирает компоненты по правилам. За дизайнером остаются решения: как назвать роль цвета, какой контраст допустим, что принять, а что вернуть на доработку.</p>
 </section>
 
 <section>
@@ -173,7 +177,7 @@ code{font-family:'Roboto Mono',ui-monospace,monospace;font-size:.88em;background
 </section>
 
 <section>
-  <div class="kicker">Шаг 1 · Токены</div>
+  <div class="kicker">Токены</div>
   <h2>Токены называют роль, а не цвет</h2>
   <p>Токены разложены по группам: цвет, типографика, отступы, радиусы, размеры, тени, фокус, иконки, прозрачность, а также отдельные палитры для графиков и подсветки кода. Названия описывают назначение: <code>color-text-secondary</code>, <code>color-bg-surface</code>, <code>space-control-padding-md</code>. Поэтому компонент не знает, какого цвета он будет, а знает только, какую роль играет элемент.</p>
   <p>У каждого цветового токена сразу два значения, для светлой и тёмной темы. Тема переключается одним атрибутом на странице, а без него система следует настройке операционной системы.</p>
@@ -185,7 +189,7 @@ code{font-family:'Roboto Mono',ui-monospace,monospace;font-size:.88em;background
 </section>
 
 <section>
-  <div class="kicker">Шаг 2 · Слои</div>
+  <div class="kicker">Слои</div>
   <h2>Пять слоёв, и самый большой — ИИ-компоненты</h2>
   <figure>
     <div class="bars" role="img" aria-label="Компоненты по слоям">
@@ -209,9 +213,10 @@ code{font-family:'Roboto Mono',ui-monospace,monospace;font-size:.88em;background
 </section>
 
 <section>
-  <div class="kicker">Шаг 3 · Документация</div>
+  <div class="kicker">Документация</div>
   <h2>У каждого компонента есть описание, по которому его можно собрать заново</h2>
   <p>Описания лежат рядом с кодом, по одному файлу на компонент, всего 74. Описание отвечает на вопросы дизайнера и разработчика: когда компонент нужен, а когда лучше взять другой, из каких токенов он собран, как ведёт себя в каждом состоянии и что нужно для доступности.</p>
+  <details class="more"><summary>Что внутри описания</summary><div class="more-in">
   <div class="two">
     <div class="doc">
       <h5>Пример: Button</h5>
@@ -233,6 +238,8 @@ code{font-family:'Roboto Mono',ui-monospace,monospace;font-size:.88em;background
       </ul>
     </div>
   </div>
+
+  </div></details>
   <figure>
     <div class="shot"><img src="img/p0-button.webp" width="1996" height="441" alt="Обзор кнопок в светлой и тёмной теме: варианты, размеры, иконки и состояния" loading="lazy"></div>
     <figcaption><b>Страница Button в Storybook, светлая и тёмная тема.</b> Варианты, размеры, кнопки с иконками и состояния загрузки и disabled на одном экране.</figcaption>
@@ -240,7 +247,7 @@ code{font-family:'Roboto Mono',ui-monospace,monospace;font-size:.88em;background
 </section>
 
 <section>
-  <div class="kicker">Шаг 4 · Темы</div>
+  <div class="kicker">Темы</div>
   <h2>Тёмная тема не рисуется отдельно</h2>
   <p>В Storybook есть переключатель Light / Dark / System. Он только меняет атрибут на странице, а значения подставляют токены. В CSS компонентов нет ни одного правила под тёмную тему, значения для неё подставляют токены. Поэтому новая тема — это правка одного файла.</p>
   <figure>
@@ -253,31 +260,21 @@ code{font-family:'Roboto Mono',ui-monospace,monospace;font-size:.88em;background
   </figure>
 </section>
 
+
+
+
+
 <section>
-  <div class="kicker">Шаг 5 · Автоматизация</div>
-  <h2>Истории и публикация не делаются руками</h2>
+  <h2>Storybook публикуется сам</h2>
+  <p>После каждого изменения сборка запускается автоматически, поэтому опубликованная версия совпадает с кодом. Следующий шаг – связать эту цепочку с рабочими проектами.</p>
+  <details class="more"><summary>Как устроена автоматизация</summary><div class="more-in">
   <p>Компоненты сначала собирались как превью с описанием. Дальше отдельный скрипт превращал каждое превью в страницу Storybook: историю, демо и описание, а из реальных свойств компонента — набор вариантов на странице. Так 75 компонентов получили 230 историй без ручного заполнения.</p>
   <p>После каждого пуша в основную ветку GitHub Actions собирает Storybook и выкладывает его на GitHub Pages. Опубликованная версия всегда совпадает с кодом в репозитории.</p>
   <h3>Две итерации</h3>
   <p><b>31 октября.</b> Первая версия: токены, компоненты, описания и Storybook с публикацией. Следом добавлен ещё один компонент, журнал действий агента.</p>
   <p><b>1 ноября.</b> Вторая итерация: 11 новых компонентов, в том числе KPI-график и выбор интеграций. Анимацию подогнал под тайминги референсов. Превью получили серую подложку, а кнопку повтора анимации я сделал иконкой в углу.</p>
+  </div></details>
 </section>
-
-<section>
-  <div class="kicker">Итог</div>
-  <h2>Что этот проект дал</h2>
-  <div class="res">
-    <div class="r-card"><div class="big">1 файл</div><p>с токенами, из которого получаются CSS, обе темы и всё, что видно в Storybook.</p></div>
-    <div class="r-card"><div class="big">75 / 74</div><p>компонентов и их описаний: у каждого компонента есть документ с токенами, состояниями и правилами.</p></div>
-    <div class="r-card"><div class="big">0 ручных</div><p>шагов публикации: Storybook собирается и выкладывается сам после каждого пуша.</p></div>
-  </div>
-  <div class="callout">Главный вывод для работы в команде: если дизайн-система начинается с токенов и описаний, ИИ-агент быстро собирает компоненты по правилам. Моя работа смещается от отрисовки к решениям: как назвать роль, какой контраст допустим, где компонент отклоняется от референса, и к приёмке результата.</div>
-  <p>Дальше — связать цепочку «дизайн-система → Storybook → GitHub» с рабочими проектами, чтобы разработчик брал компоненты из кода, а не перерисовывал их из макета. Иконки и логотипы уже лежат в репозитории отдельно в SVG для Figma.</p>
-</section>
-
-<div class="role-recap">
-  <b>Что здесь моё.</b> Структура системы и слоёв, правила именования токенов, значения для двух тем и проверка контраста, шаблон описания компонента, решения и отклонения от референсов, приёмка каждого компонента. Код компонентов, скрипт генерации историй и настройку публикации писал ИИ-агент Claude Code по моим постановкам: все коммиты в репозитории сделаны в соавторстве с ним.
-</div>
 <p style="margin:0 0 24px"><a href="https://zgarok.github.io/project-0/">Открыть Storybook ↗</a> · <a href="https://github.com/Zgarok/project-0">Репозиторий на GitHub ↗</a></p>
 <a class="back" href="index.html" style="margin:0 0 48px">← Все работы</a>
 </div>

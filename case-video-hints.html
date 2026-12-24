@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Как я собрал конвейер видеоподсказок для кабинета клиента: ролик собирается из одного файла сценария за 1–2 часа вместо рабочего дня."><link rel="canonical" href="https://zgarok.github.io/case-video-hints.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Видеоподсказки кабинета: ролик из сценария за 1–2 часа — Сергей Степанов"><meta property="og:description" content="Как я собрал конвейер видеоподсказок для кабинета клиента: ролик собирается из одного файла сценария за 1–2 часа вместо рабочего дня."><meta property="og:url" content="https://zgarok.github.io/case-video-hints.html"><meta property="og:image" content="https://zgarok.github.io/img/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Видеоподсказки кабинета: ролик из сценария за 1–2 часа — Сергей Степанов</title>
+<meta name="description" content="Пишу сценарий, а скрипты сами записывают экран, озвучивают и собирают ролик. Так сделал семь роликов для кабинета клиента."><link rel="canonical" href="https://zgarok.github.io/case-video-hints.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Сергей Степанов — продуктовый дизайнер"><meta property="og:title" content="Видеоподсказка за 1–2 часа вместо рабочего дня — Сергей Степанов"><meta property="og:description" content="Пишу сценарий, а скрипты сами записывают экран, озвучивают и собирают ролик. Так сделал семь роликов для кабинета клиента."><meta property="og:url" content="https://zgarok.github.io/case-video-hints.html"><meta property="og:image" content="https://zgarok.github.io/img/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Видеоподсказка за 1–2 часа вместо рабочего дня — Сергей Степанов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -129,6 +129,12 @@ figcaption b{color:var(--ink)}
 figure.shot{padding:0;overflow:hidden}figure.shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
 figure.shot figcaption{padding:0 20px 18px}
 @media (max-width:760px){.tl-row{grid-template-columns:1fr}.tl-track.short{width:28%;min-width:90px}.steps3{grid-template-columns:1fr}.tl-steps{grid-column:1}}
+
+.more{border:1px solid var(--line);border-radius:14px;margin:12px 0}
+.more>summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--brand,#1D23CD);list-style-position:inside}
+.more>summary:focus-visible{outline:2px solid var(--brand,#1D23CD);outline-offset:2px;border-radius:14px}
+.more-in{padding:0 20px 20px;overflow-x:auto}
+.more-in>:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -137,31 +143,22 @@ figure.shot figcaption{padding:0 20px 18px}
 
 <header class="hero">
   <div class="eyebrow">Нескучные финансы · кабинет клиента · видеоподсказки</div>
-  <h1>Как я превратил сборку видеоподсказки из рабочего дня в конвейер на 1–2 часа</h1>
-  <p class="lede">Каждый раздел кабинета клиента нужно было объяснять коротким роликом, и каждый ролик съедал день: сценарий, запись экрана, голос, субтитры, монтаж. Я собрал конвейер, в котором ролик собирается из одного файла сценария, а моя работа сводится к тексту и его согласованию.</p>
+  <h1>Видеоподсказка за 1–2 часа вместо рабочего дня</h1>
+  <p class="lede">Пишу сценарий, а скрипты сами записывают экран, озвучивают и собирают ролик. Так сделал семь роликов для кабинета клиента.</p>
   <div class="tldr">
-    <div><b>Роль</b>Продуктовый дизайнер кабинета клиента. Придумал и собрал конвейер сам, код писал вместе с ИИ-агентами (Claude и Antigravity).</div>
-    <div><b>Задача</b>Делать ролик к каждому разделу кабинета быстро и одинаково по качеству, без ручного монтажа и перезаписи голоса при каждой правке.</div>
-    <div><b>Что сделал</b>Сценарий в одном файле: реплики, действия в кабинете, произношение. Из него скрипты сами пишут экран, озвучивают, накладывают субтитры, делают обложку и собирают MP4.</div>
-    <div><b>Результат</b>Ролик от сценария до готового файла собирается за 1–2 часа вместо рабочего дня. Большая часть этого времени уходит на согласование сценария.</div>
+    <div><b>Роль</b>Продуктовый дизайнер кабинета клиента. Код писал вместе с ИИ: Claude и Antigravity.</div>
+    <div><b>Задача</b>Объяснять каждый новый раздел кабинета коротким роликом.</div>
+    <div><b>Что сделал я</b>Придумал формат сценария, правила согласования и безопасной записи. Пишу сценарии и принимаю готовые ролики.</div>
+    <div><b>Результат</b>7 роликов с 19 ноября по 1 декабря 2026 года. На каждый уходит 1–2 часа по моей оценке.</div>
   </div>
 </header>
 
-<section>
-  <div class="kicker">Словарь</div>
-  <h2>Четыре термина проекта</h2>
-  <div class="gloss">
-    <div class="g"><span class="gt">ФД</span> — финансовый директор, который ведёт клиентов «Нескучных финансов» и работает с ними в кабинете.</div>
-    <div class="g"><span class="gt">Кабинет клиента</span> — раздел платформы, где ФД и клиент ведут задачи, встречи, цели, отчёты и права доступа.</div>
-    <div class="g"><span class="gt">Видеоподсказка</span> — ролик на 1–4 минуты про один раздел кабинета: что в нём есть и куда нажимать.</div>
-    <div class="g"><span class="gt">Сценарий</span> — файл ролика: по шагам реплика диктора, что показываем на экране и что нажимаем в кабинете.</div>
-  </div>
-</section>
+
 
 <section>
   <div class="kicker">Контекст</div>
   <h2>Разделов становилось больше, а ролик по-прежнему делался руками</h2>
-  <p>В кабинете клиента почти одновременно появились новые разделы: «Отчёты», «Встречи и задачи», «Цели и УР» в меню отмечены как новые. К ним добавились уведомления и права доступа. Каждый нужно объяснить ФД и клиентам, и короткий ролик показывает это быстрее текста.</p>
+  <p>В кабинете клиента почти одновременно появились новые разделы: «Отчёты», «Встречи и задачи», «Цели и решения». К ним добавились уведомления и права доступа. Каждый нужно объяснить финдиректорам и клиентам, и короткий ролик показывает это быстрее текста.</p>
   <p>Ролики для платформы делались и раньше, но вручную: например, «Новичкам» на 6 минут или «Все подборки» на 3 минуты, записанные в 2024 году. На один ролик уходил рабочий день.</p>
   <figure>
     <div class="tl">
@@ -228,26 +225,14 @@ figure.shot figcaption{padding:0 20px 18px}
       <div class="arrow">→</div>
       <div class="col">
         <h4>Выход</h4>
-        <div class="node ok"><b>MP4 1920×1080</b><br>30 fps, субтитры вшиты, громкость −16 LUFS, первые 2 с — обложка</div>
+        <div class="node ok"><b>MP4 1920×1080</b><br>с обложкой и субтитрами</div>
       </div>
     </div>
     <div class="loop">↺ <b>Правка после согласования:</b> меняю реплику в сценарии и пересобираю. Голос, запись, тайминги и субтитры обновляются сами, монтаж вручную не нужен.</div>
-    <figcaption><b>Схема конвейера.</b> Запись экрана — Playwright, сборка — ffmpeg, голос — синтез речи. Расшифровка встречи как источник — пример ролика про уведомления, для других разделов источником был сам раздел.</figcaption>
+    <figcaption><b>Схема конвейера.</b> После согласования сценария ролик собирается без ручного монтажа.</figcaption>
   </figure>
 
-  <h3>Как устроен один шаг сценария</h3>
-  <figure>
-    <div class="code"><span class="c-k">"id"</span>: <span class="c-s">"06"</span>,
-<span class="c-k">"text"</span>: <span class="c-s">"Выберите роль. У Владельца и Админа полный доступ, у Собственника, Ген. дира и Фин. менеджера — частичный…"</span>,
-<span class="c-k">"actions"</span>: [
-  { <span class="c-k">"do"</span>: <span class="c-s">"click"</span>,     <span class="c-k">"sel"</span>: <span class="c-s">"form [class^=\"FinalSelect-inputWrap-\"]"</span> },
-  { <span class="c-k">"do"</span>: <span class="c-s">"hoverEach"</span>, <span class="c-k">"sel"</span>: <span class="c-s">"[class^=\"Option-option-\"]"</span>, <span class="c-k">"ms"</span>: <span class="c-s">650</span> },
-  { <span class="c-k">"do"</span>: <span class="c-s">"click"</span>,     <span class="c-k">"sel"</span>: <span class="c-s">"[class^=\"Option-option-\"]"</span>, <span class="c-k">"hasText"</span>: <span class="c-s">"Фин. менеджер"</span> }
-]</div>
-    <figcaption><b>Шаг сценария «Добавить пользователя в кабинет».</b> Реплика идёт и в озвучку, и в субтитры, а действия выполняет браузер. Пауза шага равна длине реплики, поэтому курсор и голос совпадают без ручной подгонки. Курсор открывает список ролей, проходит по каждой и выбирает «Фин. менеджер», пока диктор их перечисляет.</figcaption>
-  </figure>
-
-  <h3>Принципы, на которых держится конвейер</h3>
+  <h3>Пять правил, на которых всё держится</h3>
   <div class="principles">
     <div class="principle"><b>1. Сценарий — единственный источник</b>Голос, субтитры, паузы и действия на экране берутся из одного текста. Нет отдельного файла субтитров или монтажного проекта, которые могут разойтись со сценарием.</div>
     <div class="principle"><b>2. Согласование до любой работы</b>Сначала согласовывается таблица шагов: реплика, что на экране, что нажимаем. Озвучка, обложка и запись начинаются только после «ок». Это правило записано прямо в инструкции к конвейеру.</div>
@@ -257,15 +242,7 @@ figure.shot figcaption{padding:0 20px 18px}
   </div>
 </section>
 
-<section>
-  <div class="kicker">Голос</div>
-  <h2>Три итерации озвучки: от своего голоса к синтезу</h2>
-  <div class="steps3">
-    <div class="st"><div class="st-n">1</div><b>Свой голос, одним файлом</b><p>Я начитывал все реплики подряд, а скрипт резал запись по паузам в 2–3 секунды и сопоставлял куски с репликами. Если фраза записана дважды, брался последний дубль. Правка реплики всё равно требовала начитки.</p></div>
-    <div class="st"><div class="st-n">2</div><b>Локальный синтез</b><p>Piper с русским голосом прямо на компьютере. С этого шага правка реплики больше не требует записи: скрипт озвучивает сценарий заново.</p></div>
-    <div class="st"><div class="st-n">3</div><b>Облачный синтез</b><p>Yandex SpeechKit, голос «Алёна», скорость 0,95. Реплики одного ролика занимают от 700 до 3 200 символов. По тарифу API v1 (1 342 ₽ за миллион символов) озвучка самого длинного ролика стоит около 4,3 ₽.</p></div>
-  </div>
-</section>
+
 
 <section>
   <div class="kicker">Результат на экране</div>
@@ -286,7 +263,7 @@ figure.shot figcaption{padding:0 20px 18px}
 
 <section>
   <div class="kicker">Результаты</div>
-  <h2>Ролик стал дешёвым, и узким местом осталось только согласование</h2>
+  <h2>Ролик теперь легко обновить вслед за интерфейсом</h2>
   <div class="res">
     <div class="r-card"><div class="big">1–2 часа</div><p>от сценария до готового файла вместо рабочего дня раньше.</p></div>
     <div class="r-card"><div class="big">7 роликов</div><p>по разделам кабинета собраны конвейером с 19 ноября по 1 декабря 2026 года, по датам файлов.</p></div>
@@ -295,10 +272,36 @@ figure.shot figcaption{padding:0 20px 18px}
   <div class="callout">Главный эффект не в том, что ролик собирается быстро. Ролик теперь можно пересобрать, когда меняется интерфейс или формулировка, и это почти ничего не стоит. Поэтому подсказки можно держать актуальными, а не записывать один раз и забывать.</div>
 </section>
 
-<div class="role-recap">
-  <b>Что здесь моё.</b> Увидел, что ролики можно собирать из текста, и придумал формат сценария: шаг, реплика, действие, произношение. Сформулировал правила: согласование до работы, пробная запись без побочных эффектов, тестовые данные. Пишу сценарии, согласовываю их и принимаю готовые ролики. Код конвейера написан вместе с ИИ-агентами Claude и Antigravity по моим постановкам.
-</div>
-<p class="disclaimer">Время «было» и «стало» — моя оценка, отдельных замеров по этапам нет. Количество роликов и даты взяты из папки проекта. Ролики записаны в тестовом кабинете, личные данные на кадрах скрыты.</p>
+<section>
+  <h2>Подробнее</h2>
+  <details class="more"><summary>Как устроен один шаг сценария</summary><div class="more-in">
+  <figure>
+    <div class="code"><span class="c-k">"id"</span>: <span class="c-s">"06"</span>,
+<span class="c-k">"text"</span>: <span class="c-s">"Выберите роль. У Владельца и Админа полный доступ, у Собственника, Ген. дира и Фин. менеджера — частичный…"</span>,
+<span class="c-k">"actions"</span>: [
+  { <span class="c-k">"do"</span>: <span class="c-s">"click"</span>,     <span class="c-k">"sel"</span>: <span class="c-s">"form [class^=\"FinalSelect-inputWrap-\"]"</span> },
+  { <span class="c-k">"do"</span>: <span class="c-s">"hoverEach"</span>, <span class="c-k">"sel"</span>: <span class="c-s">"[class^=\"Option-option-\"]"</span>, <span class="c-k">"ms"</span>: <span class="c-s">650</span> },
+  { <span class="c-k">"do"</span>: <span class="c-s">"click"</span>,     <span class="c-k">"sel"</span>: <span class="c-s">"[class^=\"Option-option-\"]"</span>, <span class="c-k">"hasText"</span>: <span class="c-s">"Фин. менеджер"</span> }
+]</div>
+    <figcaption><b>Шаг сценария «Добавить пользователя в кабинет».</b> Реплика идёт и в озвучку, и в субтитры, а действия выполняет браузер. Пауза шага равна длине реплики, поэтому курсор и голос совпадают без ручной подгонки. Курсор открывает список ролей, проходит по каждой и выбирает «Фин. менеджер», пока диктор их перечисляет.</figcaption>
+  </figure>
+
+
+  </div></details>
+  <details class="more"><summary>Как менялась озвучка</summary><div class="more-in">
+  <div class="steps3">
+    <div class="st"><div class="st-n">1</div><b>Свой голос, одним файлом</b><p>Я начитывал все реплики подряд, а скрипт резал запись по паузам в 2–3 секунды и сопоставлял куски с репликами. Если фраза записана дважды, брался последний дубль. Правка реплики всё равно требовала начитки.</p></div>
+    <div class="st"><div class="st-n">2</div><b>Локальный синтез</b><p>Piper с русским голосом прямо на компьютере. С этого шага правка реплики больше не требует записи: скрипт озвучивает сценарий заново.</p></div>
+    <div class="st"><div class="st-n">3</div><b>Облачный синтез</b><p>Yandex SpeechKit, голос «Алёна», скорость 0,95. Реплики одного ролика занимают от 700 до 3 200 символов. По тарифу API v1 (1 342 ₽ за миллион символов) озвучка самого длинного ролика стоит около 4,3 ₽.</p></div>
+  </div>
+  </div></details>
+  <details class="more"><summary>Технические детали</summary><div class="more-in">
+  <p>Запись экрана – Playwright, сборка – ffmpeg, голос – синтез речи. Ролик 1920×1080, 30 кадров в секунду, громкость −16 LUFS.</p>
+  </div></details>
+</section>
+
+
+<p class="disclaimer">Время «было» и «стало» – моя оценка. Личные данные на кадрах скрыты.</p>
 <a class="back" href="index.html" style="margin:0 0 48px">← Все работы</a>
 </div>
 </body>
