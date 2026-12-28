@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://zgarok.github.io/sitemap.xml
+Sitemap: https://zgarok.ru/sitemap.xml
