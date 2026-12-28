@@ -450,7 +450,7 @@ td.incl{padding-left:40px!important;color:var(--text-2)}
 .gt-h{opacity:.7}
 .ie{display:inline-flex;align-items:center;gap:0;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;max-width:100%}.ie .pe{display:inline-flex;margin-left:8px;color:var(--text-2);opacity:0;transition:opacity .12s}.ie .pe svg{width:14px;height:14px}.ie:hover .pe,.ie:focus-visible .pe{opacity:1}.ie:hover .pe{color:var(--accent)}.ie:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}.ie.r .pe{order:-1;margin:0 8px 0 0}
 .ie-in{width:100%;max-width:360px;height:32px;box-sizing:border-box;border:1px solid var(--accent);border-radius:6px;padding:0 8px;font-family:var(--font-ui);font-size:14px;color:var(--text-heading);background:#fff;color-scheme:light;outline:none;box-shadow:0 0 0 3px var(--accent-bg)}.ie-in.num{font-family:var(--font-mono);text-align:right;max-width:160px}
-.art-sd>span:first-child{flex:1;min-width:0}.art-sv{flex:none;text-align:right}.art-sd.man .art-sv{position:relative}.art-sd.man .art-sv::after{content:'';position:absolute;top:-8px;right:-6px;border-style:solid;border-width:0 7px 7px 0;border-color:transparent #F59E0B transparent transparent}
+.art-nm{flex:1;min-width:0}.art-sv{flex:none;text-align:right}.art-sd.man .art-sv{position:relative}.art-sd.man .art-sv::after{content:'';position:absolute;top:-8px;right:-6px;border-style:solid;border-width:0 7px 7px 0;border-color:transparent #F59E0B transparent transparent}
 .cn-t td.v.aman{position:relative}.cn-t td.v.aman::after{content:'';position:absolute;top:0;right:0;border-style:solid;border-width:0 7px 7px 0;border-color:transparent #F59E0B transparent transparent}
 .cn-tb{justify-content:flex-start;padding:12px 16px}.cn-tb .cn-q{flex:1;max-width:360px}
 .cn-mn{position:relative;margin-left:8px}.cn-mn .fpr-v span:first-child::first-letter{text-transform:uppercase}.cn-mok{display:inline-flex;color:var(--positive,#16A34A);margin-left:6px}.mn-t h3{margin-bottom:12px}
@@ -484,10 +484,20 @@ input,textarea,select{color-scheme:light}.cn-q{background:#fff}.cn-q input{color
 #kf .ks{width:20px;height:20px;border:2px solid #D1D2F5;border-top-color:#1D23CD;border-radius:50%;animation:kfs .8s linear infinite}@keyframes kfs{to{transform:rotate(1turn)}}
 @media(max-width:640px){#kf{padding:0;place-items:end stretch}#kf .kd{border-radius:16px 16px 0 0;max-height:92vh}#kf .ki,#kf .kp{margin-left:0}#kf .kt{grid-template-columns:minmax(0,1fr) auto}#kf .kt select{grid-column:1/-1;grid-row:2}#kf .kf2{grid-template-columns:1fr}#kf select{font-size:16px}#kf .kh,#kf .kb,#kf .kz{padding-left:16px;padding-right:16px}}
 @media(prefers-reduced-motion:reduce){#kf .ks{animation-duration:3s}}
+.a-gr{width:20px;height:24px;padding:0;border:0;border-radius:4px;background:none;color:var(--text-3);display:inline-flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;flex:none}.a-gr:hover{color:var(--text-1)}.a-gr:active{cursor:grabbing}
+tr[data-ak] td:first-child{position:relative}tr[data-ak] .a-gr{position:absolute;left:18px;top:50%;transform:translateY(-50%);opacity:0}tr[data-ak]:hover .a-gr,.art-sd:hover .a-gr,.a-gr:focus-visible{opacity:1!important}
+.art-sd{position:relative}.art-sd .a-gr{position:absolute;left:-21px;top:50%;transform:translateY(-50%);opacity:0}.art-sd .ib.del{position:absolute;right:-25px;top:50%;transform:translateY(-50%);width:24px;height:24px;opacity:0}.art-sd:hover .ib.del,.art-sd .ib.del:focus-visible{opacity:1}.a-tr{display:contents}.cn-li2 .art-sd .ib.del svg{color:var(--red-text)}
+.art-r .a-gr{height:32px;margin-right:-6px}.art-r .ib{flex:none}
+@media (hover:none){tr[data-ak] .a-gr,.art-sd .a-gr,.art-sd .ib.del,tr.hv td.act .ib{opacity:1}}
+.a-mv{opacity:.45}tr.a-up td{box-shadow:inset 0 2px 0 var(--accent)}tr.a-dn td{box-shadow:inset 0 -2px 0 var(--accent)}div.a-up{box-shadow:0 -2px 0 var(--accent)}div.a-dn{box-shadow:0 2px 0 var(--accent)}
+#artund{display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px)}#artund button{flex:none;border:0;background:none;color:#fff;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+button.a-pl{border:0;padding:0;background:none;border-radius:6px;color:var(--accent);cursor:pointer;align-items:center;justify-content:center;opacity:0}button.a-pl svg{width:16px;height:16px}button.a-pl:hover{background:var(--accent-bg)}tr.cr:hover .a-pl,.a-pl:focus-visible{opacity:1}@media (hover:none){button.a-pl{opacity:1}}
+.a-nw{white-space:nowrap}
+.cor{display:flex;justify-content:flex-end;align-items:center;gap:8px}.cor i{font-style:normal;color:var(--text-3)}.cor-f{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}.mn-t .cor-f .input{width:104px;height:36px;text-align:right;background:#fff;color-scheme:light}.cor.bad .input{border-color:var(--red-border)}.cor-e{margin:6px 0 0;font-size:13px;color:var(--red-text)}.cor-e:empty{display:none}
 </style></head><body>
 <header class="top">
  <div class="logo">НФ</div>
- <div class="who"><b>Канон клиента</b><span class="desc">Тестовая версия. Таблица читается прямо в вашем браузере: мы её не получаем. После обновления страницы работа не сохранится</span></div>
+ <div class="who"><b>Карточка сделки</b><span class="desc">Тестовая версия. Таблица читается прямо в вашем браузере: мы её не получаем. После обновления страницы работа не сохранится</span></div>
  <div class="sp"></div>
  <div class="pill"><i class="dot warn" id="pillDot"></i><span id="pillText">Источник не подключён</span></div>
 </header>
@@ -744,6 +754,8 @@ function openLink(url,done,cancel){open({name:'Google Таблица',link:1,siz
   if(/\/d\/e\//.test(s))throw uerr('Это ссылка на опубликованную страницу. Откройте саму таблицу и скопируйте её адрес из строки браузера.');
   if(!q)throw uerr('Это не похоже на ссылку на Google Таблицу. Скопируйте адрес таблицы из строки браузера, он начинается с docs.google.com/spreadsheets.');
   let r;try{r=await fetch('https://docs.google.com/spreadsheets/d/'+q[1]+'/export?format=xlsx',{credentials:'omit',signal:AbortSignal.timeout(90000)});}catch(e){r=null;}
+  // Google отвечает только страницам с сайта: у файла, открытого с компьютера, адреса нет
+  if(!r&&self.origin==='null')throw uerr('Страница открыта как файл с компьютера, а Google отдаёт таблицу по ссылке только сайту. Откройте страницу на сайте или загрузите файл .xlsx.');
   if(!r||!r.ok||/html/.test(r.headers.get('content-type')||''))throw uerr('Google не открыл таблицу по этой ссылке. В таблице нажмите «Настройки доступа», выберите «Все, у кого есть ссылка» и попробуйте снова. Если доступ уже открыт, проверьте интернет или загрузите файл .xlsx.');
   const n=/filename\*=UTF-8''([^;]+)/i.exec(r.headers.get('content-disposition')||'');if(n)try{this.name=decodeURIComponent(n[1]).replace(/\.xlsx$/i,'').replace(/\s+/g,' ').trim();}catch(e){}
   return r.arrayBuffer();}},done,cancel);}
@@ -827,13 +839,13 @@ TABS.forEach(([t])=>D[t].forEach((x,i)=>{if(x.k!=='leaf'&&x.k!=='group')return;c
 
 const SRCT={gs:{n:'Google Таблица',d:'мастер-таблица, ОПиУ или любая другая'},ft:{n:'Финтабло',d:'через MCP'},xl:{n:'Excel',d:'файл .xlsx'}};
 const REPN={pl:'ОПиУ',cf:'ДДС',bs:'Баланс'};
-const S={view:'empty',per:[L,L],cmp:false,pa:[3,5],pb:[15,17],setupOnce:false,upd:null,tab:'pl',ctab:'pl',srcs:[],adding:false,addType:'xl',checking:false,panel:null,q:'',all:false,saved:null,out:{},flash:null,toast:null};
+const S={view:'empty',per:[L,L],cmp:false,pa:[3,5],pb:[15,17],setupOnce:false,upd:null,tab:'pl',ctab:'pl',srcs:[],adding:false,addType:'gs',checking:false,panel:null,q:'',all:false,saved:null,out:{},flash:null,toast:null};
 const B={};ALL.forEach(c=>B[c]={rows:[],st:'',src:null});
 // v2: детализация, ручные правки, новый клиент
 const ME='Вы';const DET={};let DSEQ=0;S.exp={};S.ovr={};S.m0=L;S.ed=null;
 const isDet=c=>c.includes('~'),PAR=c=>c.split('~')[0];
 // Статьи показателя: строки группы или несколько выбранных строк. ФД решает, подтягивать ли их, и может переименовать
-function artRows(c){const b=B[c];if(!b)return [];if(b.rows.length===1)return ROWS[b.rows[0]].kids.slice();return b.rows.length>1?b.rows.slice():[];}
+function artRows(c){const b=B[c];return b?rowArts(b):[];}
 const artClean=n=>{const p=String(n).split('/').map(x=>x.trim()).filter(Boolean);return p.length?p[p.length-1]:String(n);};
 function artGet(c){const b=B[c];if(!b)return null;const k=b.rows.join(',');if(b.art&&b.art.k===k)return b.art;return null;}
 function artInit(c){const b=B[c];let a=artGet(c);if(a)return a;const ids=artRows(c),nm={},seen={};
@@ -842,10 +854,10 @@ function artInit(c){const b=B[c];let a=artGet(c);if(a)return a;const ids=artRows
 const artN=(c,id)=>{const a=artGet(c);return a&&a.nm[id]!=null&&a.nm[id].trim()?a.nm[id]:ROWS[id].n;};
 function artSet(c,v){const a=artInit(c);a.on=v;renderPanel();}
 function artName(c,id,v){const a=artInit(c);a.nm[id]=v;renderMain();}
-function artHTML(c,compact){const ids=artRows(c);if(!ids.length)return '';const a=artInit(c),n=ids.length;
+function artHTML(c,compact){const ids=byOrd(c,artRows(c));if(!ids.length)return '';const a=artInit(c),n=ids.length;
  const q=`<div class="art-q"><div class="art-qt">Подтягивать ${n} ${plural(n,'статью','статьи','статей')} в канон?</div><div class="desc">Тогда в каноне можно раскрыть показатель и увидеть, из чего он сложился. Сумма показателя от этого не меняется.</div>
   <div class="seg2" role="radiogroup" aria-label="Подтягивать статьи"><button role="radio" aria-checked="${a.on===true}" class="${a.on===true?'on':''}" onclick="artSet('${c}',true)">Да, подтянуть</button><button role="radio" aria-checked="${a.on===false}" class="${a.on===false?'on':''}" onclick="artSet('${c}',false)">Нет, только сумму</button></div></div>`;
- const lst=a.on===true?`<div class="art-l"><div class="desc" style="margin-bottom:4px">Названия можно поменять — так статьи будут называться в каноне.</div>${ids.map(id=>{const o=ROWS[id].n,v=a.nm[id];return `<div class="art-r"><div class="art-n"><input class="input" value="${esc(v)}" aria-label="Название статьи «${esc(o)}»" oninput="artName('${c}','${id}',this.value)">${v.trim()!==o?`<span class="desc">В источнике: ${esc(o)}</span>`:''}</div><span class="num">${fmt(ROWS[id].v[CM])}</span></div>`;}).join('')}</div>`:'';
+ const lst=a.on===true?`<div class="art-l"><div class="desc" style="margin-bottom:4px">Названия можно поменять — так статьи будут называться в каноне.</div>${ids.map(id=>{const o=ROWS[id].n,v=a.nm[id];return `<div class="art-r" data-al="d" data-ak="${id}">${artGrip(c,id,n)}<div class="art-n"><input class="input" value="${esc(v)}" aria-label="Название статьи «${esc(o)}»" oninput="artName('${c}','${id}',this.value)">${v.trim()!==o?`<span class="desc">В источнике: ${esc(o)}</span>`:''}</div><span class="num">${fmt(ROWS[id].v[CM])}</span>${artDel(c,id)}</div>`;}).join('')}</div>`:'';
  return `<div class="art ${S.artNeed===c&&a.on==null?'need':''}" id="artbox">${compact?'':q}${lst}</div>`;}
 // Подтверждение: если у показателя есть статьи и ФД ещё не ответил, подтягивать ли их, — сначала спрашиваем
 function confirmTry(){const c=S.panel;if(!c)return;const ids=artRows(c);if(ids.length){const a=artInit(c);
@@ -853,8 +865,8 @@ function confirmTry(){const c=S.panel;if(!c)return;const ids=artRows(c);if(ids.l
    dlSay(`${g} ${ids.length} ${plural(ids.length,'статья','статьи','статей')}. Подтягивать их в канон? Тогда показатель можно будет раскрыть и увидеть, из чего он сложился.`,['Да, подтянуть','Нет, только сумму']);}
   renderPanel();setTimeout(()=>{const e=document.getElementById('artbox');if(e&&!S.ai)e.scrollIntoView({block:'center',behavior:'smooth'});},0);return;}}
  S.artNeed=null;confirmP();}
-function subRows(c){const b=B[c];if(!b||b.st!=='ok')return [];{const a=artGet(c);if(a&&a.on===false)return [];}if(b.rows.length===1)return ROWS[b.rows[0]].kids.slice();return b.rows.length>1?b.rows.slice():[];}
-const hasDet=c=>subRows(c).length>0||(DET[c]||[]).length>0;
+function subRows(c){const b=B[c];if(!b||b.st!=='ok')return [];{const a=artGet(c);if(a&&a.on===false)return [];}return rowArts(b);}
+const hasDet=c=>artFz(c,KM())?artFz(c,KM()).n>0:subRows(c).length>0||(DET[c]||[]).length>0;
 // Новая статья: сначала название, потом панель с источником и чатом ИИ — он ищет строки по этому названию
 function addDet(c){S.nd={c,v:'',err:false};renderNd();setTimeout(()=>{const i=document.getElementById('ndin');if(i)i.focus();},0);}
 function renderNd(){let el=document.getElementById('ndlg');if(!el){el=document.createElement('div');el.id='ndlg';document.body.appendChild(el);}
@@ -863,7 +875,7 @@ function renderNd(){let el=document.getElementById('ndlg');if(!el){el=document.c
   <div class="nd-h"><h3 id="ndt">Новая статья в «${esc(NAME[N.c])}»</h3><button class="x" aria-label="Закрыть" onclick="ndClose()">×</button></div>
   <label class="lbl" for="ndin">Название статьи</label>
   <input id="ndin" class="input ${N.err?'err':''}" placeholder="Например, «Выручка опт»" value="${esc(N.v)}" oninput="S.nd.v=this.value;if(S.nd.err){S.nd.err=false;this.classList.remove('err');document.getElementById('nderr').textContent=''}" onkeydown="if(event.key==='Enter'){event.preventDefault();ndGo()}else if(event.key==='Escape'){ndClose()}">
-  <div class="nd-e" id="nderr">${N.err?'Введите название: по нему найдём строки в источнике.':''}</div>
+  <div class="nd-e" id="nderr">${N.err?'Введите название — по нему ИИ найдёт строки в источнике.':''}</div>
   <div class="nd-b"><button class="btn btn-neutral" onclick="ndClose()">Отмена</button><button class="btn btn-primary" onclick="ndGo()">Найти строки</button></div></div>`;}
 function ndClose(){S.nd=null;renderNd();}
 function ndGo(){const N=S.nd;if(!N)return;const v=(N.v||'').trim();if(!v){N.err=true;renderNd();const i=document.getElementById('ndin');if(i)i.focus();return;}
@@ -888,11 +900,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=n=>n==null?'—':(Math.round(n)<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ru-RU').replace(/\s/g,' ');
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
 const sumN=arr=>MON.map((_,m)=>{let s=null;if(m<S.m0)return null;arr.forEach(v=>{const x=v&&v[m];if(x!=null)s=(s||0)+x;});return s;});
-const sumRows=ids=>sumN(ids.map(id=>ROWS[id].v));
+const sumRows=ids=>{const s=sumN(ids.map(id=>ROWS[id].v));return ids.ex?s.map((v,m)=>ids.ex.reduce((a,id)=>{const x=ROWS[id].v[m];return x==null?a:(a||0)-x;},v)):s;};
 const done=c=>B[c].st==='ok'||B[c].st==='na';
 const cnt=f=>ALL.filter(c=>f(B[c])).length;
 const rel=(a,b)=>{for(let x=a;x;x=ROWS[x].parent)if(x===b)return true;for(let x=b;x;x=ROWS[x].parent)if(x===a)return true;return false;};
-const usedBy=(id,except)=>INCL[PAR(except)]?undefined:ALL.find(c=>c!==except&&c!==PAR(except)&&!INCL[c]&&B[c].st==='ok'&&B[c].rows.some(r=>rel(r,id)));
+const usedBy=(id,except)=>INCL[PAR(except)]?undefined:ALL.find(c=>c!==except&&c!==PAR(except)&&!INCL[c]&&B[c].st==='ok'&&!EX(B[c]).includes(id)&&B[c].rows.some(r=>rel(r,id)));
 const SRC=id=>S.srcs.find(s=>s.id===id);
 const hasData=()=>S.srcs.some(s=>s.data);
 
@@ -904,7 +916,7 @@ function xlPick(f){if(!f)return;const c=S.panel;KFUI[typeof f==='string'?'openLi
   L=first?Math.max(...ms):Math.max(L,...ms);S.m0=first?Math.min(...ms):Math.min(S.m0,...ms);const cur=KM();if(first||F.picked||!ms.includes(cur))S.vm=F.month===MMAX()?null:F.month;CM=KM();
   S.srcs.push({id,type:F.link?'gs':'xl',data:true,name:F.name,at:new Date().toTimeString().slice(0,5)});S.adding=false;S.last=id;if(c)pickSrc(id);else render();},()=>{if(typeof f!=='string')renderPanel();});}
 const SUGI={};
-function connectSrc(){}
+function connectSrc(){if(S.addType==='gs')return lkPick();S.ftNo=true;renderPanel();}
 function applySrc(c,id){const b=B[c];b.src=id;b.rows=[];b.sug=false;b.st='';S.q='';S.last=id;
  if(SRC(id).data){const ids=isDet(c)?[]:((SUGI[id]||{})[c]||{rows:[]}).rows.slice();if(ids.length){b.rows=ids;b.sug=true;b.st='draft';}}}
 function pickSrc(id){const c=S.panel;S.pick=false;S.rm=null;S.adding=false;if(B[c].src!==id)applySrc(c,id);renderPanel();renderMain();}
@@ -954,10 +966,10 @@ function uncovered(){const sel=new Set();ALL.forEach(c=>{if(B[c].st==='ok')B[c].
  return out.filter(id=>!S.out[id]);}
 
 function nextOpen(after){const i=ALL.indexOf(after);const seq=ALL.slice(i+1).concat(ALL.slice(0,i+1));return seq.find(c=>!done(c));}
-function openInd(c){CM=KM();S.dnEd=false;S.pick=false;S.dl=null;S.ai=true;S.artNeed=null;S.panel=c;S.q='';S.all=false;S.rm=null;S.note=null;S.rechecked=null;S.adding=!S.srcs.length;S.tab=REP[c];S.toast=null;
+function openInd(c){CM=KM();artToast();S.dnEd=false;S.pick=false;S.dl=null;S.ai=true;S.artNeed=null;S.panel=c;S.q='';S.all=false;S.rm=null;S.note=null;S.rechecked=null;S.adding=!S.srcs.length;S.tab=REP[c];S.toast=null;
  if(!B[c].src&&S.srcs.length)applySrc(c,(SRC(S.last)||S.srcs[0]).id);render();}
 function closeP(){const c=S.panel;if(c&&isDet(c)&&B[c]&&B[c].st!=='ok'){DET[PAR(c)]=(DET[PAR(c)]||[]).filter(x=>x!==c);delete B[c];}S.panel=null;S.dl=null;render();}
-function toggleRow(id){const b=B[S.panel];let r=b.rows.slice();const R=ROWS[id];
+function toggleRow(id){const b=B[S.panel];rowsPlain(b);let r=b.rows.slice();const R=ROWS[id];
  if(r.includes(id))r=r.filter(x=>x!==id);else{r.push(id);
   r=r.filter(x=>x===id||!rel(x,id));}
  b.rows=r;b.sug=false;b.st=r.length?'draft':'';renderPanel();renderMain();}
@@ -1084,7 +1096,6 @@ function vList(){const t=S.tab,ok=cnt(b=>b.st==='ok'),na=cnt(b=>b.st==='na'),lef
 function vEmpty(){return `<div class="empty-st"><div class="es-ic" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
  <h1>Канон пока не настроен</h1>
  <p class="sub">Канон — это ДДС, ОПиУ и Баланс клиента в едином виде. Собирайте его постепенно: подключайте показатели к источникам по мере появления данных, недостающие цифры вводите вручную.</p>
- <p class="sub">Понадобится Google Таблица или файл Excel, где месяцы стоят в столбцах. Таблица читается прямо в вашем браузере: мы её не получаем.</p>
  <button class="btn btn-primary" onclick="goResult()">Начать собирать</button></div>`;}
 function goSetup(){CM=L;S.cfm=null;S.cfmMsg=null;S.view='list';S.panel=null;render();window.scrollTo({top:0});}
 function goResult(){S.view='result';S.setupOnce=true;S.panel=null;S.upd=new Date().toTimeString().slice(0,5);render();window.scrollTo({top:0});}
@@ -1132,7 +1143,7 @@ function askConf(x){S.cfm=x;doConf();}
 function unConf(m){delete S.conf[m];render();}
 function doConf(){const {V}=canon(),CK=checks(V),left=ALL.length-cnt(b=>b.st==='ok')-cnt(b=>b.st==='na');
  const ms=S.cfm==='all'?readyMs(CK,left):[S.cfm];const d=new Date(),at=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')} ${d.toTimeString().slice(0,5)}`;
- ms.forEach(m=>{const snap={};Object.keys(V).forEach(c=>{if(V[c])snap[c]=V[c][m];});S.conf[m]={at,snap,by:ME,src:ALL.filter(c=>B[c].st==='ok'&&B[c].rows.length),...confMeta(m)};});
+ ms.forEach(m=>{const snap={};Object.keys(V).forEach(c=>{if(V[c])snap[c]=V[c][m];});S.conf[m]={at,snap,by:ME,src:ALL.filter(c=>B[c].st==='ok'&&B[c].rows.length),...confMeta(m)};artFreeze(m);});
  S.cfm=null;S.cfmMsg=null;void(ms.length===1?`${MF[ms[0]%12][0].toUpperCase()+MF[ms[0]%12].slice(1)} ${YR(ms[0])} подтверждён.`:`Подтверждено месяцев: ${ms.length}.`);render();}
 // Значение для показа: у подтверждённого месяца — зафиксированное
 function shown(c,v,m){const k=S.conf[m];if(k)return c in k.snap?k.snap[c]:null;return v?v[m]:null;}
@@ -1235,15 +1246,74 @@ function actCell(c){if(S.conf[KM()])return '<td class="act"></td>';const b=B[c],
  return `<td class="r act"><div class="acts">${a}</div></td>`;}
 function selRow0(c){S.sel=c;S.ed=null;renderMain();}
 // Ручные поля клиента: в источниках их нет, вводит ФД (шаблоны мастер-таблиц: «Настройка» B64:C87 и B118:B141)
-S.man={};const MANF=[['staff','Количество сотрудников','чел.'],['cmin','Коридор остатков денег: минимум',''],['cmax','Коридор остатков денег: максимум','']];
+S.man={};const MANF=[['staff','Количество сотрудников','чел.'],['cor','Коридор остатков денег','']];
 function mnEdit(m,k){S.mned={m,k};renderMain();const i=document.getElementById('mnin');if(i){i.focus();i.select();}}
 function mnSave(){const E=S.mned;if(!E)return;const i=document.getElementById('mnin');S.mned=null;manSet(E.m,E.k,i?i.value:'');}
 function manSet(m,k,v){const x=parseFloat(String(v).replace(/[\s\u00a0]/g,'').replace(',','.'));(S.man[m]=S.man[m]||{});if(isNaN(x))delete S.man[m][k];else S.man[m][k]=x;renderMain();}
+// Поля коридора сохраняются на месте, без перерисовки: по Tab можно перейти из минимума в максимум
+const corErr=o=>o.cmin!=null&&o.cmax!=null&&o.cmin>o.cmax?'Минимум больше максимума. Поменяйте значения местами.':'';
+function corRow(m,o,cf){const v=k=>o[k]==null?'':fmt(o[k]);
+ if(cf)return `<tr><td>Коридор остатков денег</td><td class="r"><span class="num">${v('cmin')||'—'} – ${v('cmax')||'—'}</span></td></tr>`;
+ const f=(k,n)=>`<label class="cor-f"><span>${n}</span><input class="input num" inputmode="decimal" autocomplete="off" value="${v(k)}" placeholder="0" onfocus="this.select()" onchange="corSet(this,${m},'${k}')" onkeydown="if(event.key==='Enter')this.blur()"></label>`,e=corErr(o);
+ return `<tr><td>Коридор остатков денег</td><td class="r"><div class="cor ${e?'bad':''}">${f('cmin','Минимум')}<i>–</i>${f('cmax','Максимум')}</div><p class="cor-e" role="alert">${e}</p></td></tr>`;}
+function corSet(el,m,k){const o=S.man[m]=S.man[m]||{},r=el.value.replace(/[\s\u00a0\u202f]/g,'').replace('−','-').replace(',','.'),x=Number(r),no=r!==''&&!Number.isFinite(x);
+ if(r===''||no)delete o[k];else{o[k]=x;el.value=fmt(x);}const e=no?'Введите сумму цифрами, например 500 000.':corErr(o),b=el.closest('.cor');b.classList.toggle('bad',!!e);b.nextElementSibling.textContent=e;}
 function manHTML(m,cf){const o=S.man[m]||{},mn=o.cmin,mx=o.cmax,bad=mn!=null&&mx!=null&&mn>mx;
  return `<div class="mn-t"><h3>Вводит ФД</h3><table><thead><tr><th>Поле</th><th class="r">${MF[m%12][0].toUpperCase()+MF[m%12].slice(1)}</th></tr></thead><tbody>`
- +MANF.map(([k,n,u])=>{const ed=S.mned&&S.mned.m===m&&S.mned.k===k,vv=o[k]==null?'<span class="muted">—</span>':`<span class="num">${fmt(o[k])}</span>`;
+ +MANF.map(([k,n,u])=>{if(k==='cor')return corRow(m,o,cf);const ed=S.mned&&S.mned.m===m&&S.mned.k===k,vv=o[k]==null?'<span class="muted">—</span>':`<span class="num">${fmt(o[k])}</span>`;
   return `<tr><td>${n}, ${u}</td><td class="r">${cf?vv:ed?`<input id="mnin" class="ie-in num" inputmode="decimal" autocomplete="off" aria-label="${n}" value="${o[k]==null?'':o[k]}" placeholder="0" onkeydown="if(event.key==='Enter'){event.preventDefault();mnSave()}else if(event.key==='Escape'){event.stopPropagation();S.mned=null;renderMain()}" onblur="mnSave()">`:ieBtn(vv,o[k]==null?'Ввести':'Изменить',`mnEdit(${m},'${k}')`,'r')}</td></tr>`;}).join('')
- +`</tbody></table>${bad?'<p class="desc" style="color:var(--red-text);margin-top:8px">Минимум больше максимума. Поменяйте значения местами.</p>':''}</div>`;}
+ +`</tbody></table></div>`;}
+// ===== Статьи показателя: порядок, удаление, возврат =====
+// Удалённые статьи группы лежат в rows.ex: из суммы группы вычитается статья, поэтому месяцы, где в источнике заполнен только итог, не теряются.
+// rows.flat: статьями остаются сами строки, даже если строка одна и у неё есть вложенные
+S.ord={};
+const EX=b=>b&&b.rows.ex||[];
+function rowArts(b){return b.rows.flat||b.rows.length>1?b.rows.slice():b.rows.length?ROWS[b.rows[0]].kids.filter(id=>!EX(b).includes(id)):[];}
+function rowsPlain(b){if(b.rows.ex)b.rows=rowArts(b);} // перед правкой состава группа с удалёнными статьями раскрывается в строки
+const byOrd=(c,ids)=>{const o=S.ord[c];if(!o)return ids;const p=id=>{const i=o.indexOf(id);return i<0?1e6:i;};return ids.map((id,i)=>[id,i]).sort((a,b)=>p(a[0])-p(b[0])||a[1]-b[1]).map(x=>x[0]);};
+const artKeys=c=>byOrd(c,subRows(c).concat(DET[c]||[]));
+const artTitle=(c,k)=>isDet(k)?NAME[k]||'Новая статья':artN(c,k);
+const GRIP='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="5" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="5" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg>';
+const artGrip=(c,k,n)=>n>1?`<button class="a-gr" title="Перетащите, чтобы изменить порядок" aria-label="Переместить статью «${esc(artTitle(c,k))}», стрелки вверх и вниз" onpointerdown="artDrag(event,'${c}')" onkeydown="artMove(event,'${c}','${k}')" onclick="event.stopPropagation()">${GRIP}</button>`:'';
+const artDel=(c,k)=>ib('del','<span class="a-tr">'+TRASH+'</span>','Удалить статью',`rmArt('${c}','${k}')`);
+
+// Перерисовка с сохранением прокрутки панелей
+function artRender(){const q=['#pbody','.cn-side .sb'],y=q.map(s=>(document.querySelector(s)||{}).scrollTop||0),h=[...document.querySelectorAll('#pbody *')].filter(e=>e.scrollTop>0).map(e=>[e.className,e.scrollTop]);render();
+ q.forEach((s,i)=>{const e=document.querySelector(s);if(e)e.scrollTop=y[i];});h.forEach(([k,t])=>{const e=[...document.querySelectorAll('#pbody *')].find(e=>e.className===k&&e.scrollHeight>e.clientHeight);if(e)e.scrollTop=t;});}
+function rmArt(c,k){const b=B[c],nm=artTitle(c,k),m=KM(),val=()=>b.st==='ok'||B[c].st==='ok'?(canon().V[c]||[])[m]:sumRows(B[c].rows)[CM];
+ const was=B[c].rows.length?val():null,undo={c,k,b:{...b},det:(DET[c]||[]).slice(),ord:S.ord[c],ov:S.aovr[c]&&S.aovr[c][k],dc:B[k]};let last=false;
+ S.aed=null;S.ord[c]=artAll(c);
+ if(isDet(k)){DET[c]=(DET[c]||[]).filter(x=>x!==k);delete B[k];}
+ else{const a=artInit(c),one=b.rows.length===1&&!b.rows.flat,left=rowArts(b).filter(x=>x!==k);let r;
+  if(!left.length)r=[];else if(one){r=b.rows.slice();r.ex=EX(b).concat(k);}else{r=left;r.flat=true;}
+  if(S.aovr[c])delete S.aovr[c][k];
+  if(r.length)B[c]={...b,rows:r,sug:false,art:{...a,k:r.join(','),nm:{...a.nm}}};
+  else{last=true;B[c]={rows:[],st:'',src:b.src};}}
+ artRender();const now=B[c].rows.length?val():null,f=x=>x==null?'нет суммы':fmt(x);
+ artToast(`Статья «${esc(nm)}» удалена. `+(last?`Других строк нет, «${esc(NAME[c])}» снова не подключён`:isDet(k)||was===now?'Сумма показателя не изменилась':`«${esc(NAME[c])}»: <span class="a-nw">${f(was)} → ${f(now)}</span>`),undo);}
+const artAll=c=>byOrd(c,(B[c]?artRows(c):[]).concat(DET[c]||[]));
+function artUndo(){const u=S.artU;if(!u)return;artToast();B[u.c]=u.b;DET[u.c]=u.det;if(u.ord)S.ord[u.c]=u.ord;else delete S.ord[u.c];if(u.dc)B[u.k]=u.dc;if(u.ov)(S.aovr[u.c]=S.aovr[u.c]||{})[u.k]=u.ov;artRender();}
+// Сообщение живёт вне основной разметки: его появление и скрытие не сбивает ввод в таблице
+function artToast(t,u){clearTimeout(S.artT);S.artU=u||null;let el=document.getElementById('artund');if(!t){if(el)el.remove();return;}
+ if(!el){el=document.createElement('div');el.id='artund';el.className='cn-toast';el.setAttribute('role','status');document.body.appendChild(el);}
+ el.innerHTML=`<span>${t}</span><button onclick="artUndo()">Вернуть</button>`;S.artT=setTimeout(()=>artToast(),8000);}
+
+function artPut(c,k,to){const a=artAll(c),i=a.indexOf(k);if(i<0)return;a.splice(i,1);a.splice(Math.max(0,Math.min(a.length,to)),0,k);S.ord[c]=a;}
+function artMove(e,c,k){const d=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!d)return;e.preventDefault();e.stopPropagation();
+ const l=e.currentTarget.closest('[data-al]').dataset.al;artPut(c,k,artAll(c).indexOf(k)+d);artRender();
+ const el=[...document.querySelectorAll(`[data-al="${l}"]`)].find(x=>x.dataset.ak===k);if(el)el.querySelector('.a-gr').focus();}
+function artDrag(e,c){if(e.button)return;e.preventDefault();e.stopPropagation();const h=e.currentTarget,row=h.closest('[data-ak]'),k=row.dataset.ak,all=()=>[...document.querySelectorAll(`[data-al="${row.dataset.al}"]`)].filter(x=>x!==row);
+ let to=null,y=e.clientY,raf=0;const clear=()=>all().forEach(x=>x.classList.remove('a-up','a-dn'));
+ const mark=()=>{const o=all();clear();to=o.filter(x=>{const r=x.getBoundingClientRect();return y>r.top+r.height/2;}).length;if(!o.length)return;if(to<o.length)o[to].classList.add('a-up');else o[o.length-1].classList.add('a-dn');};
+ const tick=()=>{const p=row.closest('.sb,.dl-m,.p-body'),r=p?p.getBoundingClientRect():{top:0,bottom:innerHeight},d=y<r.top+56?-8:y>r.bottom-56?8:0;if(d){(p||window).scrollBy(0,d);mark();}raf=requestAnimationFrame(tick);};
+ const move=ev=>{if(to==null&&Math.abs(ev.clientY-e.clientY)<4)return;y=ev.clientY;row.classList.add('a-mv');if(!raf)raf=requestAnimationFrame(tick);mark();};
+ const end=ok=>{cancelAnimationFrame(raf);clear();row.classList.remove('a-mv');document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',no);document.removeEventListener('keydown',esc_,true);if(ok&&to!=null){artPut(c,k,to);artRender();}};
+ const up=()=>end(true),no=()=>end(false),esc_=ev=>{if(ev.key==='Escape'){ev.stopPropagation();end(false);}};
+ document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',no);document.addEventListener('keydown',esc_,true);}
+
+// Подтверждённый месяц хранит и список статей: правки в других месяцах его не меняют
+function artFreeze(m){const h={},ex=S.exp;S.exp=Object.fromEntries(ALL.map(c=>[c,true]));ALL.forEach(c=>{if(B[c].st==='ok'&&hasDet(c))h[c]={t:detRows1(c,m),s:artSides(c,m,true),n:artKeys(c).length};});S.exp=ex;S.conf[m].htm=h;}
+const artFz=(c,m)=>{const k=S.conf[m];return k&&k.htm?k.htm[c]||{t:'',s:'',n:0}:null;};
 function vCanon1(){const m=KM(),cf=S.conf[m],{V}=canon();S.ft=S.ft||'all';const q=(S.fq||'').trim().toLowerCase();
  const n=k=>ALL.filter(c=>lst(c)===k).length,nw=n('wait'),src=n('ok')+n('fix')+nw,man=n('man'),na=n('na'),later=n('later'),left=n('left'),rest=left+later,dn=ALL.length-rest;
  const val=c=>cf?shown(c,V[c],m):(V[c]?V[c][m]:null);const dash='<span class="muted">—</span>';
@@ -1259,7 +1329,7 @@ function vCanon1(){const m=KM(),cf=S.conf[m],{V}=canon();S.ft=S.ft||'all';const 
  const rows=TABS.map(([t,tn])=>{const it=ITEMS(t),k=it.filter(c=>!['left','later'].includes(lst(c))).length,sh=S.shut[t]&&!q&&S.ft==='all';
   const body=ORDER[t].filter(([c])=>show(c)).map(([c,nm])=>{const id='r-'+c.replace(/\./g,'_');
    if(TOT[c]){const d=DEP[c],dk=d.filter(x=>!['left','later'].includes(lst(x))).length;return `<tr class="cr tt ${S.sel===c?'sel':''}" id="${id}" onclick="selRow('${c}')"><td><span class="cn-ind"></span>${esc(nm)}</td><td class="src">${isCash(c)?cashCell(c,val):dk&&dk<d.length?`<span class="desc">${dk} из ${d.length} разобрано</span>`:''}</td><td class="r v">${(x=>x==null?dash:fmt(x))(val(c))}</td><td class="act"></td></tr>`;}
-   return (S.exp[c]&&hasDet(c)?'</tbody><tbody class="xg">':'')+`<tr class="cr ${S.exp[c]&&hasDet(c)?'xp':''} ${lst(c)==='na'?'off':''} ${S.sel===c?'sel':''} ${S.flash===c?'flash':''}" id="${id}" tabindex="0" onclick="selRow('${c}')" onkeydown="if(event.key==='Enter')selRow('${c}')"><td${INCL[c]?' class="incl"':''}>${hasDet(c)?CHEV(c):'<span class="cn-ind"></span>'}${esc(nm)}</td><td class="src">${srcCell(c)}</td>${cellV(c)}${actCell(c)}</tr>`+detRows1(c,m)+(S.exp[c]&&hasDet(c)?'</tbody><tbody>':'');}).join('');
+   return (S.exp[c]&&hasDet(c)?'</tbody><tbody class="xg">':'')+`<tr class="cr ${S.exp[c]&&hasDet(c)?'xp':''} ${lst(c)==='na'?'off':''} ${S.sel===c?'sel':''} ${S.flash===c?'flash':''}" id="${id}" tabindex="0" onclick="selRow('${c}')" onkeydown="if(event.key==='Enter')selRow('${c}')"><td${INCL[c]?' class="incl"':''}>${hasDet(c)?CHEV(c):!cf&&['ok','fix','man'].includes(lst(c))?`<button class="cn-ind a-pl" data-tip="Добавить статью" aria-label="Добавить статью в «${esc(nm)}»" onclick="event.stopPropagation();addDet('${c}')">${IC.plus}</button>`:'<span class="cn-ind"></span>'}${esc(nm)}</td><td class="src">${srcCell(c)}</td>${cellV(c)}${actCell(c)}</tr>`+detRows1(c,m)+(S.exp[c]&&hasDet(c)?'</tbody><tbody>':'');}).join('');
   if(!body)return '';
   return `<tr class="grp ${sh?'shut':''}" onclick="grpTog('${t}')"><td colspan="4"><span class="gx">${CHV}</span>${tn}<span class="gc">${k} из ${it.length} разобрано</span></td></tr>`+(sh?'':body);}).join('')||`<tr><td colspan="4" class="desc" style="padding:32px 16px;text-align:center">${q?`Ничего не нашлось по «${esc(S.fq)}»`:S.ft==='later'?'Отложенных показателей нет':'Всё разобрано'}</td></tr>`;
  const W=x=>x/ALL.length*100;
@@ -1291,16 +1361,18 @@ function artSide(c,id,m,cf){const E=S.aed&&S.aed.w==='p'&&S.aed.c===c&&S.aed.id=
  const n=E&&E.k==='n'?ieIn(nm,'Название статьи'):cf?esc(nm):ieBtn(esc(nm),`Переименовать${nm!==src0?'. В источнике: '+esc(src0):''}`,`aEd('${c}','${id}','n',${m},'p')`);
  const tip=o?` data-tip="${esc(`<b>Исправлено вручную</b><br>В источнике: ${o.was==null?'нет данных':fmt(o.was)}<br>${esc(o.by)}, ${o.at}`)}"`:'';
  const val=E&&E.k==='v'?ieIn(v==null?'':Math.round(v),`Сумма статьи «${esc(nm)}»`,1,(x=>x==null?'0':fmt(x))(aSrc(id,m))):cf?`<span class="num">${v==null?'—':fmt(v)}</span>`:ieBtn(`<span class="num">${v==null?'—':fmt(v)}</span>`,'Изменить сумму',`aEd('${c}','${id}','v',${m},'p')`,'r');
- return `<div class="art-sd ${o?'man':''}"${tip}><span>${n}</span><span class="art-sv">${val}</span></div>`;}
-function detRows1(c,m){if(!S.exp[c]||!hasDet(c))return '';const sr=subRows(c),ds=DET[c]||[],cf=S.conf[m];
- return sr.map(id=>{const E=S.aed&&S.aed.c===c&&S.aed.id===id?S.aed:null,on=k=>E&&E.k===k&&(k==='n'||E.m===m),o=S.aovr[c]&&S.aovr[c][id]&&S.aovr[c][id][m],v=aVal(c,id,m),src0=ROWS[id].n,nm=artN(c,id);
-  const nameTd=on('n')&&E.w==='t'?`<td style="padding-left:40px;padding-top:4px;padding-bottom:4px">${ieIn(nm,'Название статьи')}</td>`
-   :`<td style="padding-left:44px">${cf?esc(nm):ieBtn(esc(nm),`Переименовать${nm!==src0?'. В источнике: '+esc(src0):''}`,`aEd('${c}','${id}','n')`)}</td>`;
+ return `<div class="art-sd ${o?'man':''}" data-al="p" data-ak="${id}"${tip}>${cf?'':artGrip(c,id,artKeys(c).length)}<span class="art-nm">${n}</span><span class="art-sv">${val}</span>${cf?'':artDel(c,id)}</div>`;}
+const artSides=(c,m,cf)=>artKeys(c).filter(k=>!isDet(k)||B[k].st==='ok').map(k=>isDet(k)?`<div class="art-sd" data-al="p" data-ak="${k}">${cf?'':artGrip(c,k,artKeys(c).length)}<span class="art-nm">${tags(k)} ${esc(NAME[k])}</span><span class="num">${fmt(sumRows(B[k].rows)[m])}</span>${cf?'':artDel(c,k)}</div>`:artSide(c,k,m,cf)).join('');
+function detRows1(c,m){if(!S.exp[c]||!hasDet(c))return '';if(artFz(c,m))return artFz(c,m).t;const ks=artKeys(c),cf=S.conf[m],gr=k=>cf?'':artGrip(c,k,ks.length);
+ const rowS=id=>{const E=S.aed&&S.aed.c===c&&S.aed.id===id?S.aed:null,on=k=>E&&E.k===k&&(k==='n'||E.m===m),o=S.aovr[c]&&S.aovr[c][id]&&S.aovr[c][id][m],v=aVal(c,id,m),src0=ROWS[id].n,nm=artN(c,id);
+  const nameTd=on('n')&&E.w==='t'?`<td style="padding-left:40px;padding-top:4px;padding-bottom:4px">${gr(id)}${ieIn(nm,'Название статьи')}</td>`
+   :`<td style="padding-left:44px">${gr(id)}${cf?esc(nm):ieBtn(esc(nm),`Переименовать${nm!==src0?'. В источнике: '+esc(src0):''}`,`aEd('${c}','${id}','n')`)}</td>`;
   const tip=o?`<b>Исправлено вручную: ${fmt(o.v)}</b><br>В источнике: ${o.was==null?'нет данных':fmt(o.was)}<br>${esc(o.by)}, ${o.at}<br>Сумма показателя изменилась на ${o.v-(o.was||0)>0?'+':''}${fmt(o.v-(o.was||0))}${cf?'':'<br>Чтобы вернуть цифру из источника, очистите ячейку'}`:'';
   const valTd=on('v')&&E.w==='t'?`<td class="r v edon"><input id="aein" inputmode="decimal" autocomplete="off" aria-label="Сумма статьи «${esc(nm)}»" value="${v==null?'':Math.round(v)}" placeholder="${(x=>x==null?'0':fmt(x))(aSrc(id,m))}" onkeydown="aKey(event)" onblur="aSave()"></td>`
    :`<td class="r v ${cf?'':'ed'} ${o?'aman':''}" ${cf?'':`onclick="event.stopPropagation();aEd('${c}','${id}','v',${m})"`} ${tip?`data-tip="${esc(tip)}"`:cf?'':'title="Исправить сумму статьи"'}>${v==null?'<span class="muted">—</span>':fmt(v)}</td>`;
-  return `<tr class="sub">${nameTd}<td class="src"><span class="desc">${ROWS[id].sh}</span></td>${valTd}<td></td></tr>`;}).join('')
-  +ds.map(dc=>{const b=B[dc],v=b.st==='ok'?sumRows(b.rows)[m]:null;const s_=b.src&&SRC(b.src);return `<tr class="sub det hv"><td style="padding-left:44px">${esc(NAME[dc]||'Новая статья')}</td><td class="src">${tags(dc)}${s_&&b.st==='ok'?`<span class="cn-sn">${esc(s_.type==='ft'?'Финтабло':s_.name)}</span>`:''}</td><td class="r v">${v==null?'<span class="muted">—</span>':fmt(v)}</td><td class="act">${cf?'':ib('',IC.pen,'Изменить статью',`openInd('${dc}')`)+ib('del',TRASH,'Удалить статью',`rmDet('${dc}')`)}</td></tr>`;}).join('')
+  return `<tr class="sub hv" data-al="t-${c}" data-ak="${id}">${nameTd}<td class="src"><span class="desc">${ROWS[id].sh}</span></td>${valTd}<td class="act">${cf?'':artDel(c,id)}</td></tr>`;};
+ const rowD=dc=>{const b=B[dc],v=b.st==='ok'?sumRows(b.rows)[m]:null;const s_=b.src&&SRC(b.src);return `<tr class="sub det hv" data-al="t-${c}" data-ak="${dc}"><td style="padding-left:44px">${gr(dc)}${esc(NAME[dc]||'Новая статья')}</td><td class="src">${tags(dc)}${s_&&b.st==='ok'?`<span class="cn-sn">${esc(s_.type==='ft'?'Финтабло':s_.name)}</span>`:''}</td><td class="r v">${v==null?'<span class="muted">—</span>':fmt(v)}</td><td class="act">${cf?'':ib('',IC.pen,'Изменить статью',`openInd('${dc}')`)+artDel(c,dc)}</td></tr>`;};
+ return ks.map(k=>isDet(k)?rowD(k):rowS(k)).join('')
   +(cf?'':`<tr class="sub"><td colspan="4" style="padding-left:44px"><button class="addl" onclick="addDet('${c}')">+ Добавить статью</button></td></tr>`);}
 function sideHTML(c,V,m,val){const cf=S.conf[m],isT=!!TOT[c],b=B[c],dash='—',L_=isT?'':lst(c),MLs=MF[m%12][0].toUpperCase()+MF[m%12].slice(1)+' '+YR(m);
  const top=(sub)=>`<div class="sh2"><div class="desc">${REPN[REP[c]]}${sub?' · '+sub:''}</div><button class="x" aria-label="Закрыть" onclick="selRow('${c}')">×</button></div><h2>${esc(NAME[c])}</h2>`;
@@ -1321,11 +1393,11 @@ function sideHTML(c,V,m,val){const cf=S.conf[m],isT=!!TOT[c],b=B[c],dash='—',L
  if(S.chg&&S.chg[c]&&m===S.cm&&!o)body+=`<div class="cn-note"><div>Сумма изменилась при обновлении сегодня в ${S.chg[c].at}</div><div class="cn-sp"><span>Было</span><span class="num">${fmt(S.chg[c].was)}</span></div></div>`;
  if(o)body+=`<div class="cn-note"><div>${b.st==='ok'?'Исправлено':'Введено'} вручную · ${esc(o.by)}, ${o.at}</div>${b.st==='ok'?`<div class="cn-sp"><span>В источнике</span><span class="num">${sv==null?dash:fmt(sv)}</span></div>${can?`<button class="cn-lnk2" onclick="delete S.ovr['${c}'][${m}];renderMain()">Вернуть сумму из источника</button>`:''}`:''}</div>`;
  if(b.st==='ok'&&s){const one=b.rows.length===1,R0=ROWS[b.rows[0]];
-  body+=`<button class="cn-orig" ${cf?'disabled':''} onclick="openInd('${c}')" title="Изменить строки источника"><span class="g"><b>${one?esc(R0.n):`${b.rows.length} ${plural(b.rows.length,'строка','строки','строк')}`}</b><span class="desc">${esc(SRCN[s.type])} · ${esc(s.name)}${one?` · ${R0.sh}`:''}</span></span>${cf?'':PEN}</button>`;
+  body+=`<button class="cn-orig" ${cf?'disabled':''} onclick="openInd('${c}')" title="Изменить строки источника"><span class="g"><b>${one?esc(R0.n):`${b.rows.length} ${plural(b.rows.length,'строка','строки','строк')}`}</b><span class="desc">${esc(SRCN[s.type])} · ${esc(s.name)}${one?` · ${R0.sh}`:''}${EX(b).length?` · без ${EX(b).length} ${plural(EX(b).length,'статьи','статей','статей')}`:''}</span></span>${cf?'':PEN}</button>`;
   if(!one)body+=`<div class="cn-li2 st">${b.rows.map(id=>`<div><span>${esc(ROWS[id].n)}<span class="desc">${ROWS[id].sh}</span></span><span class="num">${fmt(ROWS[id].v[m])}</span></div>`).join('')}</div>`;
-  const sr=subRows(c),ds=(DET[c]||[]).filter(dc=>B[dc].st==='ok');
-  if(sr.length||ds.length)body+=`<details class="cn-art" ${S.exp[c]||S.sdo[c]?'open':''} ontoggle="S.sdo['${c}']=this.open"><summary>Статьи${sr.length+ds.length?` (${sr.length+ds.length})`:''}${CHV}</summary><div class="cn-li2 st">${sr.map(id=>artSide(c,id,m,cf)).join('')}${ds.map(dc=>`<div><span>${tags(dc)} ${esc(NAME[dc])}</span><span class="num">${fmt(sumRows(B[dc].rows)[m])}</span></div>`).join('')}</div></details>`;}
- else if(L_==='left'||L_==='later'||L_==='man'){if(!cf){body+=`<div class="cn-sl2">${L_==='man'?'Подключить источник':'Выберите источник'}</div>`+S.srcs.map(x=>`<button class="cn-sc" onclick="pickSrcFor('${c}','${x.id}')"><span class="ic">${SIC[x.type]}</span><span class="g"><b>${esc(x.type==='ft'?'Финтабло':x.name)}</b><span class="desc">${esc(SRCN[x.type])}</span></span>${CHR}</button>`).join('')+`<button class="cn-sc add" onclick="pickSrcFor('${c}')"><span class="ic">${IC.plus}</span><span class="g"><b>Подключить новый источник</b><span class="desc">Google Таблица или файл Excel</span></span>${CHR}</button>`;}}
+  const fz=artFz(c,m),an=fz?fz.n:artKeys(c).length;
+  if(an)body+=`<details class="cn-art" ${S.exp[c]||S.sdo[c]?'open':''} ontoggle="S.sdo['${c}']=this.open"><summary>Статьи (${an})${CHV}</summary><div class="cn-li2 st">${fz?fz.s:artSides(c,m,cf)}</div></details>`;}
+ else if(L_==='left'||L_==='later'||L_==='man'){if(!cf){body+=`<div class="cn-sl2">${L_==='man'?'Подключить источник':'Выберите источник'}</div>`+S.srcs.map(x=>`<button class="cn-sc" onclick="pickSrcFor('${c}','${x.id}')"><span class="ic">${SIC[x.type]}</span><span class="g"><b>${esc(x.type==='ft'?'Финтабло':x.name)}</b><span class="desc">${esc(SRCN[x.type])}</span></span>${CHR}</button>`).join('')+`<button class="cn-sc add" onclick="pickSrcFor('${c}')"><span class="ic">${IC.plus}</span><span class="g"><b>Подключить новый источник</b><span class="desc">Google Таблица, Финтабло или Excel</span></span>${CHR}</button>`;}}
  else if(L_==='na')body+='<p class="desc">Клиент этот показатель не ведёт. В расчётах суммы нет.</p>';
  let foot='';
  if(!cf){if(L_==='na')foot=`<button class="btn btn-neutral" onclick="setNa('${c}',0)">Вернуть в работу</button>`;
@@ -1404,11 +1476,11 @@ const qn=ids=>ids.map(id=>`«${esc(ROWS[id].n)}»`).join(', ');
 function dlSay(html,chips,cards){S.dl.msgs.push({html,chips:chips||[],cards:cards||null});}
 function dlStart(c){const b=B[c],cand=dlFind(c),rec=cand.filter(x=>x.rec).map(x=>x.id);
  S.dl={c,src:b.src,cand,msgs:[],typing:false};
- if(b.st==='ok'){dlSay(`Сейчас «${esc(NAME[c])}» собран из: ${qn(b.rows)}. Напишите, что поменять, или отметьте строки ниже.`,['Выберу сам'],cand.map(x=>x.id).concat(b.rows.filter(id=>!cand.some(x=>x.id===id))));return;}
+ if(b.st==='ok'){dlSay(`Сейчас «${esc(NAME[c])}» собран из: ${qn(b.rows)}${EX(b).length?` без ${qn(EX(b))}`:''}. Напишите, что поменять, или отметьте строки ниже.`,['Выберу сам'],cand.map(x=>x.id).concat(b.rows.filter(id=>!cand.some(x=>x.id===id))));return;}
  b.rows=rec;b.sug=!!rec.length;b.st=rec.length?'draft':'';
  const n=cand.length,no=cand.filter(x=>x.cls==='no');
  if(!n){dlSay(`Не нашёл похожую строку. Напишите, как она называется у вас, — найду по смыслу во всех листах.`,['Выберу сам']);return;}
- if(n===1&&rec.length){const G=ROWS[rec[0]];dlSay(`Нашёл одну подходящую строку — ${qn(rec)}.${G.kids.length?` Это группа из ${G.kids.length} ${plural(G.kids.length,'строки','строк','строк')}, беру её целиком. Если нужны не все, напишите, какие убрать, например «без ${esc(G.kids[0]?ROWS[G.kids[0]].n:'')}».`:''} Внизу видно, сколько получится. Если всё верно, подтвердите.`,G.kids.length?['Подтвердить','Показать строки группы','Выберу сам']:['Подтвердить','Выберу сам'],cand.map(x=>x.id));return;}
+ if(n===1&&rec.length){const G=ROWS[rec[0]];dlSay(`Нашёл одну подходящую строку — ${qn(rec)}.${G.kids.length?` Это группа из ${G.kids.length} ${plural(G.kids.length,'строки','строк','строк')}, беру её целиком. Если нужны не все, напишите, какие убрать, например «без ${esc(G.kids[0]?ROWS[G.kids[0]].n:'')}».`:''} Справа видно, как она войдёт в канон. Если всё верно, подтвердите.`,G.kids.length?['Подтвердить','Показать строки группы','Выберу сам']:['Подтвердить','Выберу сам'],cand.map(x=>x.id));return;}
  dlSay(`Нашёл ${n} ${plural(n,'похожую строку','похожие строки','похожих строк')}.${rec.length?` Беру ${qn(rec)}.`:' Какую взять?'}${no.length?` Такие же есть в ${[...new Set(no.map(x=>REPN[ROWS[x.id].t]))].join(' и ')} — их не беру.`:''} Отметьте нужные или напишите, что поменять.`,
   rec.length?['Да, так','Выберу сам']:['Выберу сам'],cand.map(x=>x.id));}
 function dlNorm(r){const out=[];r.forEach(id=>{const R=ROWS[id];if(out.includes(id))return;if(R.parent&&r.includes(R.parent))return;out.push(id);});return out;}
@@ -1422,13 +1494,13 @@ function dlChip(t){if(t==='Подтвердить'||t==='Да, так'){S.dl.msg
   dlSay(`Подтяну ${artRows(c).length} ${plural(artRows(c).length,'статью','статьи','статей')}.${ch?` В ${ch} ${plural(ch,'названии','названиях','названиях')} я убрал путь группы, например «${esc(ROWS[artRows(c).find(id=>a.nm[id]!==ROWS[id].n)].n)}» → «${esc(a.nm[artRows(c).find(id=>a.nm[id]!==ROWS[id].n)])}».`:''} Проверьте названия ниже, поправьте, если нужно, и подтвердите.`,['Подтвердить']);S.dl.msgs[S.dl.msgs.length-1].art=c;renderPanel();return;}
  if(t==='Выберу сам'){S.ai=false;S.pick=true;renderPanel();return;}
  if(t==='Показать строки группы'){const g=B[S.dl.c].rows.find(id=>ROWS[id].kids.length);if(g){const k=ROWS[g].kids;k.forEach(id=>{if(!S.dl.cand.some(y=>y.id===id))S.dl.cand.push({id,rec:true,cls:'',t:'Входит в группу «'+esc(ROWS[g].n)+'».'});});S.dl.msgs.push({me:1,html:'Показать строки группы'});dlSay(`В группе «${esc(ROWS[g].n)}» ${k.length} ${plural(k.length,'строка','строки','строк')}. Сейчас взяты все. Снимите лишние галочки или напишите, какие убрать.`,['Подтвердить','Выберу сам'],k);renderPanel();}return;}if(t==='Выберу сам'){S.pick=true;renderPanel();return;}}
-function dlToggle(id){const b=B[S.dl.c],R=ROWS[id];if(R.parent&&b.rows.includes(R.parent)){b.rows=b.rows.filter(x=>x!==R.parent).concat(ROWS[R.parent].kids.filter(k=>k!==id));b.sug=false;b.st='draft';renderPanel();renderMain();return;}toggleRow(id);}
+function dlToggle(id){const b=B[S.dl.c],R=ROWS[id];if(EX(b).length&&!b.rows.includes(id))rowsPlain(b);if(R.parent&&b.rows.includes(R.parent)){b.rows=b.rows.filter(x=>x!==R.parent).concat(ROWS[R.parent].kids.filter(k=>k!==id));b.sug=false;b.st='draft';renderPanel();renderMain();return;}toggleRow(id);}
 function dlSend(){const el=document.getElementById('dlin'),t=(el&&el.value||'').trim();if(!t||!S.dl)return;
  S.dl.msgs.push({me:1,html:esc(t)});S.dl.typing=true;renderPanel();
  setTimeout(()=>{if(!S.dl)return;S.dl.typing=false;dlReply(t);renderPanel();renderMain();const e=document.getElementById('dlin');if(e)e.focus();},650);}
 function dlReply(t){const D_=S.dl,c=D_.c,b=B[c],x=t.toLowerCase();
  if(/^(да|верно|ок|ok|подтвер|так и есть)/.test(x)){if(b.rows.length){const a=artGet(c);if(a&&a.on==null&&S.artNeed===c){dlChip(/^нет/.test(x)?'Нет, только сумму':'Да, подтянуть');D_.msgs.splice(-2,1);return;}confirmTry();return;}}
- const rp=/ддс|оплат/.test(x)?'cf':/опиу|опу|начисл/.test(x)?'pl':/баланс/.test(x)?'bs':null;
+ rowsPlain(b);const rp=/ддс|оплат/.test(x)?'cf':/опиу|опу|начисл/.test(x)?'pl':/баланс/.test(x)?'bs':null;
  const w=STEM(x).filter(y=>!CMD.has(y)&&!['оплат','начис','ддс'].includes(y));
  const neg=/(^|\s)(без|кроме|убери|убрать|не бери|не надо|не нужн|исключи)/.test(x),only=/только/.test(x),all=/(^|\s)(все|всё|обе)(\s|$)/.test(x)&&!w.length&&!rp;
  const cid=D_.cand.map(y=>y.id),pool=cid.concat(b.rows.filter(id=>!cid.includes(id)));b.rows.forEach(id=>ROWS[id].kids.forEach(k=>{if(!pool.includes(k))pool.push(k);}));
@@ -1443,20 +1515,20 @@ function dlReply(t){const D_=S.dl,c=D_.c,b=B[c],x=t.toLowerCase();
    dlSay(`Нашёл в таблице ${m.length} ${plural(m.length,'строку','строки','строк')} по запросу «${esc(t)}» и ${only?'оставил только их':'добавил'}: ${qn(m)}. За ${MF[CM%12]} ${YR(CM)} получается ${fmt(sumRows(b.rows)[CM])}. Подтвердить?`,['Подтвердить','Выберу сам'],m);return;}}
  if(!m.length){dlSay(`Не нашёл строку по «${esc(t)}». Напишите название, как в таблице, или выберите сами. Например: «без ДДС», «только пени», «добавь Инвестиции».`,['Выберу сам']);return;}
  b.rows=dlNorm(only?m:b.rows.concat(m));dlDone();}
-function dlCard(id){const x=S.dl.cand.find(y=>y.id===id)||{t:'',cls:''},R=ROWS[id],on=B[S.dl.c].rows.includes(id)||(R.parent&&B[S.dl.c].rows.includes(R.parent));
+function dlCard(id){const x=S.dl.cand.find(y=>y.id===id)||{t:'',cls:''},R=ROWS[id],on=B[S.dl.c].rows.includes(id)||(R.parent&&B[S.dl.c].rows.includes(R.parent)&&!EX(B[S.dl.c]).includes(id));
  return `<label class="dl-c ${on?'on':''}"><input type="checkbox" class="cb" ${on?'checked':''} onchange="dlToggle('${id}')"><span class="nm">${esc(R.n)}<span class="where">Лист «${R.sh}»${R.parent?` › ${esc(ROWS[R.parent].n)}`:''}${R.r?` · строка ${R.r}`:''}${R.kids.length?` · группа, ${R.kids.length} ${plural(R.kids.length,'строка','строки','строк')}`:''}</span>${x.t?`<span class="why ${x.cls}">${x.t}</span>`:''}</span><span class="num">${fmt(R.v[CM])}</span></label>`;}
 function dlHTML(){const D_=S.dl,last=D_.msgs.length-1;
  const ms=D_.msgs.map((m,i)=>m.me?`<div class="dm me"><div class="bb">${m.html}</div></div>`:`<div class="dm ai">${AIAVA}<div class="dm-b"><div class="bb">${m.html}</div>${m.cards?`<div class="dl-cs">${m.cards.map(dlCard).join('')}</div>`:''}${m.art&&i===D_.msgs.map(x=>!!x.art).lastIndexOf(true)?artHTML(m.art,1):''}${m.chips.length&&i===last&&!D_.typing?`<div class="dl-ch">${m.chips.map(t=>`<button class="btn btn-neutral sm" onclick="dlChip('${t}')">${t}</button>`).join('')}</div>`:''}</div></div>`).join('');
- return `<div class="dl-card"><div class="dl-log" aria-live="polite">${ms}${D_.typing?'<div class="dl-typ" aria-label="Помощник печатает"><i></i><i></i><i></i></div>':''}</div></div>`;}
-function dlComposer(){return `<div class="dl-in"><textarea id="dlin" class="input" rows="1" aria-label="Ответ помощнику" placeholder="Напишите, что изменить: «без ДДС», «только пени», «добавь Инвестиции»" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();dlSend()}"></textarea><button class="btn btn-primary" aria-label="Отправить" onclick="dlSend()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>`;}
+ return `<div class="dl-card"><div class="dl-log" aria-live="polite">${ms}${D_.typing?'<div class="dl-typ" aria-label="ИИ печатает"><i></i><i></i><i></i></div>':''}</div></div>`;}
+function dlComposer(){return `<div class="dl-in"><textarea id="dlin" class="input" rows="1" aria-label="Ответ ИИ" placeholder="Напишите ИИ: «без ДДС», «только пени», «добавь Инвестиции»" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();dlSend()}"></textarea><button class="btn btn-primary" aria-label="Отправить" onclick="dlSend()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>`;}
 function dlRes(btn){const b=B[S.dl.c],sel=b.rows.map(id=>ROWS[id]);
  if(!sel.length)return `<div class="dl-res"><div class="lbl">Так войдёт в канон</div><div class="desc">Пока ни одной строки. Отметьте строки слева или напишите, какую взять.</div></div>`;
  return `<div class="dl-res"><div class="lbl">Так войдёт в канон</div><ul>${sel.map(R=>`<li><span>${esc(R.n)}<span class="desc">${R.sh}${R.parent?' › '+esc(ROWS[R.parent].n):''}</span></span><span class="num">${fmt(R.v[CM])}</span></li>`).join('')}</ul>
   <div class="dl-sum"><span class="desc">${MF[CM%12][0].toUpperCase()+MF[CM%12].slice(1)} ${YR(CM)}</span><b class="num">${fmt(sumRows(b.rows)[CM])}</b></div>${btn}</div>`;}
 
 
-const AITG=()=>`<span class="aiseg" role="group" aria-label="Как выбрать строки"><button class="${S.ai?'':'on'}" aria-pressed="${!S.ai}" onclick="aiOn(false)">Вручную</button><button class="ai ${S.ai?'on':''}" aria-pressed="${!!S.ai}" onclick="aiOn(true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Чат с помощником</button></span>`;
-const BACKAI=`<button class="btn btn-ghost sm backai" onclick="aiOn(true)">${'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'}Вернуться к чату с помощником</button>`;
+const AITG=()=>`<span class="aiseg" role="group" aria-label="Как выбрать строки"><button class="${S.ai?'':'on'}" aria-pressed="${!S.ai}" onclick="aiOn(false)">Вручную</button><button class="ai ${S.ai?'on':''}" aria-pressed="${!!S.ai}" onclick="aiOn(true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Чат с ИИ</button></span>`;
+const BACKAI=`<button class="btn btn-ghost sm backai" onclick="aiOn(true)">${'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'}Вернуться к чату с ИИ</button>`;
 function aiOn(v){S.ai=v;S.pick=false;S.dl=null;renderPanel();renderMain();}
 function renderPanel(){const el=$('#drawer'),c=S.panel;if(!c){el.innerHTML='';return;}setTimeout(()=>{if(S.ai&&S.dl){const n=S.dl.msgs.length+'|'+S.dl.typing;if(S.dl.seen!==n){S.dl.seen=n;const pb=document.getElementById('pbody');if(pb)pb.scrollTop=pb.scrollHeight;}}},0);
  const b=B[c],t=REP[c],cur=b.src&&SRC(b.src);
@@ -1472,11 +1544,14 @@ function renderPanel(){const el=$('#drawer'),c=S.panel;if(!c){el.innerHTML='';re
 </button>
    <button class="rmx" title="Отключить источник" aria-label="Отключить «${nm(x)}»" onclick="S.rm='${x.id}';renderPanel()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;}).join('');
  const add=`<div class="src-add-box"><div class="src-add-h"><span class="lbl">Новый источник</span>${S.srcs.length?'<button class="rmx st" title="Закрыть" aria-label="Закрыть, не подключать" onclick="S.adding=false;renderPanel()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>':''}</div>
-    ${S.addType==='xl'?`<div class="field"><label class="lbl" for="lnk">Ссылка на Google Таблицу</label><div style="display:flex;gap:8px;margin-bottom:8px"><input id="lnk" class="input" style="flex:1;min-width:0;background:#fff;color-scheme:light" type="url" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/…" onkeydown="if(event.key==='Enter')lkPick()"><button class="btn btn-primary" style="flex:none" onclick="lkPick()">Открыть</button></div><div class="desc" style="margin-bottom:16px">В таблице включите «Настройки доступа → Все, у кого есть ссылка». Лучше дать ссылку на копию, а после теста её удалить.</div><span class="lbl">или файл Excel</span>
+  <div class="seg" role="radiogroup" aria-label="Тип источника">${Object.entries(SRCT).map(([k,x])=>`<button class="seg-b ${S.addType===k?'on':''}" role="radio" aria-checked="${S.addType===k}" onclick="S.addType='${k}';renderPanel()">${ICS[k]}${x.n}</button>`).join('')}</div>
+  ${S.addType==='xl'?`<div class="field"><span class="lbl">Файл Excel</span>
    ${S.xlName?`<div class="xlf">${ICS.xl}<span class="xlf-n">${esc(S.xlName)}</span><button class="rmx" title="Выбрать другой файл" aria-label="Убрать файл" onclick="S.xlName=null;renderPanel()" ${S.checking?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><button class="btn btn-primary" style="flex:none;margin-left:auto" onclick="connectSrc()" ${S.checking?'disabled':''}>${S.checking?'Проверяю…':'Подключить'}</button></div>`
-   :`<label class="xld" ondragover="event.preventDefault();this.classList.add('ov')" ondragleave="this.classList.remove('ov')" ondrop="event.preventDefault();event.stopPropagation();xlPick(event.dataTransfer.files[0])"><input type="file" id="fl" accept=".xlsx,.xlsm,.csv,.xls" class="sr" onchange="xlPick(this.files[0])">${ICS.xl}<span><b>Выберите файл</b> или перетащите сюда</span><span class="desc">Месяцы в столбцах, отчёты на разных листах</span></label>`}</div>`
-  :''}
-  ${S.checking?'<div class="desc">Проверяю доступ и читаю листы…</div>':''}</div>`;
+   :`<label class="xld" ondragover="event.preventDefault();this.classList.add('ov')" ondragleave="this.classList.remove('ov')" ondrop="event.preventDefault();event.stopPropagation();xlPick(event.dataTransfer.files[0])"><input type="file" id="fl" accept=".xlsx,.xlsm,.csv,.xls" class="sr" onchange="xlPick(this.files[0])">${ICS.xl}<span><b>Выберите файл</b> или перетащите сюда</span><span class="desc">.xlsx или .csv, месяцы в столбцах</span></label>`}</div>`
+  :`  <div class="field"><label class="lbl" for="lnk">${S.addType==='gs'?'Ссылка на Google-таблицу':'Токен Финтабло'}</label>
+   <div style="display:flex;gap:8px"><input class="input" id="lnk" ${S.addType==='gs'?'type="url" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/…"':'placeholder="Вставьте токен"'} ${S.checking?'disabled':''} onkeydown="if(event.key==='Enter')connectSrc()">
+   <button class="btn btn-primary" style="flex:none" onclick="connectSrc()" ${S.checking?'disabled':''}>${S.checking?'Проверяю…':'Подключить'}</button></div></div>`}
+  ${S.addType==='gs'?'<div class="desc">В таблице включите «Настройки доступа → Все, у кого есть ссылка». Лучше дать ссылку на копию, а после теста её удалить.</div>':S.addType==='ft'&&S.ftNo?'<div class="alert warn">В тестовой версии Финтабло не подключается. Выгрузите отчёты в Excel и добавьте файл.</div>':''}</div>`;
  const H=(t,items,ol)=>`<div class="hint-card"><div class="hint-h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg><span>${t}</span></div><${ol?'ol':'ul'} class="hint-ol">${items.map(x=>`<li>${x}</li>`).join('')}</${ol?'ol':'ul'}></div>`;
  const HINT_ACCESS='';
  const HINT_XL=H('Как загрузить Excel',['Подойдёт выгрузка или своя таблица: ДДС, ОПиУ, Баланс — на любых листах.','Платформа прочитает все листы и предложит строки для показателей.','<b>Файл сам не обновляется.</b> Чтобы подтянуть новые данные, загрузите новую версию файла.'],1);
@@ -1508,10 +1583,10 @@ function renderPanel(){const el=$('#drawer'),c=S.panel;if(!c){el.innerHTML='';re
     body+=sec('Получится',H('Что попадёт в канон',['Канон собираем за последний месяц в источнике.','Предыдущие месяцы показаны для сверки.']),prev);}
    else{
     const q=S.q.trim().toLowerCase(),L=Object.values(ROWS).filter(R=>R.src===b.src&&(!q||R.n.toLowerCase().includes(q)));
-    const items=L.map(R=>{const on=b.rows.includes(R.id),blk=R.parent&&b.rows.includes(R.parent),other=usedBy(R.id,c);
-     return `<label class="it ${R.parent?'child':''} ${blk?'ing':''}">${blk?'<span class="cbsp" aria-hidden="true"></span>':`<input type="checkbox" class="cb" ${on?'checked':''} onchange="toggleRow('${R.id}')">`}<span class="nm">${esc(R.n)}<span class="where">${blk?'входит в группу «'+esc(ROWS[R.parent].n)+'» · ':''}${REPN[R.t]}${R.r?` · строка ${R.r}`:''}${R.kids.length?` · группа, ${R.kids.length} ${plural(R.kids.length,'строка','строки','строк')}`:''}${other?` · уже в «${esc(NAME[other])}»`:''}</span></span><span class="num desc">${fmt(R.v[CM])}</span></label>`;}).join('')||`<div class="it nf"><span class="nm">Ничего не нашлось${q?` по «${esc(S.q)}»`:''}. Попробуйте другое слово из названия.</span><button class="btn btn-secondary sm" onclick="aiOn(true)">Спросить помощника</button></div>`;
+    const items=L.map(R=>{const on=b.rows.includes(R.id),blk=R.parent&&b.rows.includes(R.parent)&&!EX(b).includes(R.id),other=usedBy(R.id,c);
+     return `<label class="it ${R.parent?'child':''} ${blk?'ing':''}">${blk?'<span class="cbsp" aria-hidden="true"></span>':`<input type="checkbox" class="cb" ${on?'checked':''} onchange="toggleRow('${R.id}')">`}<span class="nm">${esc(R.n)}<span class="where">${blk?'входит в группу «'+esc(ROWS[R.parent].n)+'» · ':''}${REPN[R.t]}${R.r?` · строка ${R.r}`:''}${R.kids.length?` · группа, ${R.kids.length} ${plural(R.kids.length,'строка','строки','строк')}`:''}${other?` · уже в «${esc(NAME[other])}»`:''}</span></span><span class="num desc">${fmt(R.v[CM])}</span></label>`;}).join('')||`<div class="it nf"><span class="nm">Ничего не нашлось${q?` по «${esc(S.q)}»`:''}. Опишите строку словами — ИИ поищет по смыслу во всех листах.</span><button class="btn btn-secondary sm" onclick="aiOn(true)">Спросить ИИ</button></div>`;
     body+=sec(`<span>Строки из источника</span>${BACKAI}`,H('Как выбрать строки',['<b>Найдите поиском</b> и отметьте галочками.','<b>Несколько строк</b> — показатель будет их суммой.','<b>Группа</b> берётся вместе со всеми вложенными строками.','<b>Ищем во всех листах</b> источника сразу. Под строкой видно, с какого она листа.']),
-     `${!b.rows.length&&!q?`<div class="nfai"><span>Платформа не нашла подходящую строку сама. Найдите поиском или спросите помощника.</span><button class="btn btn-secondary sm" onclick="aiOn(true)">Спросить помощника</button></div>`:''}<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><input class="input" id="q" placeholder="Название строки" value="${esc(S.q)}" oninput="S.q=this.value;renderPanel();const e=document.getElementById('q');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></div><div class="list">${items}</div>`);
+     `${!b.rows.length&&!q?`<div class="nfai"><span>Платформа не нашла подходящую строку сама. Найдите поиском или спросите ИИ — он поищет по смыслу и объяснит выбор.</span><button class="btn btn-secondary sm" onclick="aiOn(true)">Спросить ИИ</button></div>`:''}<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><input class="input" id="q" placeholder="Название строки" value="${esc(S.q)}" oninput="S.q=this.value;renderPanel();const e=document.getElementById('q');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></div><div class="list">${items}</div>`);
     if(sel.length)body+=sec('Получится',H('Что попадёт в канон',['Канон собираем за последний месяц в источнике.','Предыдущие месяцы показаны для сверки.']),prev);
     if(artRows(c).length)body+=sec('Статьи',H('Статьи показателя',['<b>Да</b> — статьи попадут в канон как детализация, их можно переименовать.','<b>Нет</b> — в каноне будет только сумма.']),artHTML(c));}
   }}
@@ -1544,7 +1619,7 @@ window.addEventListener('scroll',posHead,{passive:true});
 window.addEventListener('resize',()=>stickHead($('.rtw')&&$('.rtw').scrollLeft));
 function render(){renderMain();renderPanel();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.nd){ndClose();return;}if(e.key==='Escape'&&S.panel)closeP();});
-Object.assign(window,{xlPick,lkPick,mnEdit,mnSave,dnEdit,dnSave,ndGo,ndClose,mGo,openMP,aEd,aKey,aSave,confirmTry,artSet,artName,manSet,cnRefresh,edPanel,postpone,pickSrcFor,setFt,cnQ,confNow,selRow0,selRow,grpTog,edCell1,setDN,addDet,rmDet,togExp,edCell,edKey,edSave,goSetup,goResult,goFix,S,removeSrc,recheck,openInd,closeP,connectSrc,pickSrc,toggleRow,confirmP,setNa,render,renderPanel,renderToast,addTo,save});
+Object.assign(window,{xlPick,lkPick,mnEdit,mnSave,dnEdit,dnSave,ndGo,ndClose,mGo,openMP,aEd,aKey,aSave,confirmTry,artSet,artName,manSet,cnRefresh,edPanel,postpone,pickSrcFor,setFt,cnQ,confNow,selRow0,selRow,grpTog,edCell1,setDN,addDet,rmDet,corSet,rmArt,artUndo,artMove,artDrag,togExp,edCell,edKey,edSave,goSetup,goResult,goFix,S,removeSrc,recheck,openInd,closeP,connectSrc,pickSrc,toggleRow,confirmP,setNa,render,renderPanel,renderToast,addTo,save});
 render();
 addEventListener('beforeunload',e=>{if(S.srcs.length)e.preventDefault();});
 }
